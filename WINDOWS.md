@@ -221,6 +221,21 @@ orthogonal synthetic distractors to keep the confidence-gate comparison
 repeatable; it is a retrieval latency test, not an end-to-end answer-quality
 benchmark.
 
+## Running the local agent UI
+
+After installing PyTorch and Transformers as above, launch:
+
+```powershell
+python scripts/horizonkv_agent_ui.py
+```
+
+The window loads one Hugging Face causal model for query embeddings, bounded
+retrieval refinement, and final grounded answers. Model downloads are off by
+default; check the download box before loading a model ID that is not already
+cached. Add local `.md`, `.py`, `.rst`, `.txt`, `.json`, `.yaml`, `.yml`, or
+`.toml` files, then ask a question. The SQLite retrieval index is stored in
+`%LOCALAPPDATA%\HorizonKV\agent-ui`; the model, files, and prompts stay local.
+
 ## Windows-specific implementation notes
 
 The NVMe `L4` path in `horizonkv/torch_mla.py` needed three Windows-specific
