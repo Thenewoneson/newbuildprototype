@@ -47,7 +47,7 @@ android {
         defaultConfig {
             version = "3.12"
             pip {
-                install("numpy==2.2.4")
+                install("numpy==1.26.4")
             }
         }
     }
