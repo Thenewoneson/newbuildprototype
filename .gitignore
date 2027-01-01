@@ -4,7 +4,6 @@ build/
 .kotlin/
 android/.gradle/
 android/app/build/
-android/app/src/main/python/horizonkv/
 
 # Local configuration file (sdk path, etc)
 local.properties

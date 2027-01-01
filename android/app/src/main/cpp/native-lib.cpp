@@ -1,10 +1,12 @@
 #include <jni.h>
 
 #include <algorithm>
+#include <array>
 #include <chrono>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
+#include <fstream>
 #include <memory>
 #include <mutex>
 #include <stdexcept>
@@ -12,6 +14,8 @@
 #include <utility>
 #include <vector>
 
+#include <errno.h>
+#include <fcntl.h>
 #include <sys/stat.h>
 #include <unistd.h>
 
@@ -28,6 +32,9 @@ std::vector<llama_token> g_restored_prompt_tokens;
 std::vector<uint8_t> g_prompt_state;
 uint32_t g_context_size = 2048;
 constexpr size_t kMaxPersistedStateBytes = 32u * 1024u * 1024u;
+std::string g_cache_dir;
+uint32_t g_cache_page_tokens = 2048;
+std::array<uint8_t, 32> g_cache_root{};
 
 void release_model_locked() {
     g_history.clear();
@@ -224,6 +231,158 @@ std::string token_piece(const llama_vocab * vocab, llama_token token) {
     return std::string(buffer.data(), static_cast<size_t>(count));
 }
 
+std::array<uint32_t, 64> sha256_k() {
+    return {
+        0x428a2f98u, 0x71374491u, 0xb5c0fbcfu, 0xe9b5dba5u,
+        0x3956c25bu, 0x59f111f1u, 0x923f82a4u, 0xab1c5ed5u,
+        0xd807aa98u, 0x12835b01u, 0x243185beu, 0x550c7dc3u,
+        0x72be5d74u, 0x80deb1feu, 0x9bdc06a7u, 0xc19bf174u,
+        0xe49b69c1u, 0xefbe4786u, 0x0fc19dc6u, 0x240ca1ccu,
+        0x2de92c6fu, 0x4a7484aau, 0x5cb0a9dcu, 0x76f988dau,
+        0x983e5152u, 0xa831c66du, 0xb00327c8u, 0xbf597fc7u,
+        0xc6e00bf3u, 0xd5a79147u, 0x06ca6351u, 0x14292967u,
+        0x27b70a85u, 0x2e1b2138u, 0x4d2c6dfcu, 0x53380d13u,
+        0x650a7354u, 0x766a0abbu, 0x81c2c92eu, 0x92722c85u,
+        0xa2bfe8a1u, 0xa81a664bu, 0xc24b8b70u, 0xc76c51a3u,
+        0xd192e819u, 0xd6990624u, 0xf40e3585u, 0x106aa070u,
+        0x19a4c116u, 0x1e376c08u, 0x2748774cu, 0x34b0bcb5u,
+        0x391c0cb3u, 0x4ed8aa4au, 0x5b9cca4fu, 0x682e6ff3u,
+        0x748f82eeu, 0x78a5636fu, 0x84c87814u, 0x8cc70208u,
+        0x90befffau, 0xa4506cebu, 0xbef9a3f7u, 0xc67178f2u,
+    };
+}
+
+uint32_t rotr32(uint32_t value, uint32_t bits) {
+    return (value >> bits) | (value << (32u - bits));
+}
+
+std::array<uint8_t, 32> sha256(const uint8_t * data, size_t size) {
+    std::array<uint32_t, 8> h = {
+        0x6a09e667u, 0xbb67ae85u, 0x3c6ef372u, 0xa54ff53au,
+        0x510e527fu, 0x9b05688cu, 0x1f83d9abu, 0x5be0cd19u,
+    };
+    const auto k = sha256_k();
+    size_t padded_size = size + 1;
+    while ((padded_size % 64) != 56) {
+        ++padded_size;
+    }
+    padded_size += 8;
+    std::vector<uint8_t> padded(padded_size, 0);
+    if (size > 0) {
+        std::memcpy(padded.data(), data, size);
+    }
+    padded[size] = 0x80;
+    uint64_t bit_size = static_cast<uint64_t>(size) * 8u;
+    for (size_t i = 0; i < 8; ++i) {
+        padded[padded_size - 1 - i] =
+            static_cast<uint8_t>((bit_size >> (i * 8u)) & 0xffu);
+    }
+    for (size_t chunk = 0; chunk < padded_size; chunk += 64) {
+        std::array<uint32_t, 64> w{};
+        for (size_t i = 0; i < 16; ++i) {
+            size_t offset = chunk + i * 4;
+            w[i] = (static_cast<uint32_t>(padded[offset]) << 24) |
+                (static_cast<uint32_t>(padded[offset + 1]) << 16) |
+                (static_cast<uint32_t>(padded[offset + 2]) << 8) |
+                static_cast<uint32_t>(padded[offset + 3]);
+        }
+        for (size_t i = 16; i < 64; ++i) {
+            uint32_t s0 = rotr32(w[i - 15], 7) ^ rotr32(w[i - 15], 18) ^ (w[i - 15] >> 3);
+            uint32_t s1 = rotr32(w[i - 2], 17) ^ rotr32(w[i - 2], 19) ^ (w[i - 2] >> 10);
+            w[i] = w[i - 16] + s0 + w[i - 7] + s1;
+        }
+        uint32_t a = h[0], b = h[1], c = h[2], d = h[3];
+        uint32_t e = h[4], f = h[5], g = h[6], hh = h[7];
+        for (size_t i = 0; i < 64; ++i) {
+            uint32_t s1 = rotr32(e, 6) ^ rotr32(e, 11) ^ rotr32(e, 25);
+            uint32_t ch = (e & f) ^ ((~e) & g);
+            uint32_t temp1 = hh + s1 + ch + k[i] + w[i];
+            uint32_t s0 = rotr32(a, 2) ^ rotr32(a, 13) ^ rotr32(a, 22);
+            uint32_t maj = (a & b) ^ (a & c) ^ (b & c);
+            uint32_t temp2 = s0 + maj;
+            hh = g;
+            g = f;
+            f = e;
+            e = d + temp1;
+            d = c;
+            c = b;
+            b = a;
+            a = temp1 + temp2;
+        }
+        h[0] += a; h[1] += b; h[2] += c; h[3] += d;
+        h[4] += e; h[5] += f; h[6] += g; h[7] += hh;
+    }
+    std::array<uint8_t, 32> out{};
+    for (size_t i = 0; i < 8; ++i) {
+        out[i * 4] = static_cast<uint8_t>((h[i] >> 24) & 0xffu);
+        out[i * 4 + 1] = static_cast<uint8_t>((h[i] >> 16) & 0xffu);
+        out[i * 4 + 2] = static_cast<uint8_t>((h[i] >> 8) & 0xffu);
+        out[i * 4 + 3] = static_cast<uint8_t>(h[i] & 0xffu);
+    }
+    return out;
+}
+
+std::array<uint8_t, 32> sha256(const std::string & value) {
+    return sha256(
+        reinterpret_cast<const uint8_t *>(value.data()),
+        value.size()
+    );
+}
+
+void write_le32(uint8_t * dst, uint32_t value) {
+    dst[0] = static_cast<uint8_t>(value);
+    dst[1] = static_cast<uint8_t>(value >> 8);
+    dst[2] = static_cast<uint8_t>(value >> 16);
+    dst[3] = static_cast<uint8_t>(value >> 24);
+}
+
+void write_le64(uint8_t * dst, uint64_t value) {
+    for (size_t i = 0; i < 8; ++i) {
+        dst[i] = static_cast<uint8_t>((value >> (i * 8u)) & 0xffu);
+    }
+}
+
+std::array<uint8_t, 32> cache_chain_key(
+    const std::array<uint8_t, 32> & parent,
+    const std::vector<llama_token> & tokens
+) {
+    std::vector<uint8_t> input;
+    static const uint8_t domain[] =
+        {'h','k','v','-','r','a','d','i','x','-','n','o','d','e','-','v','1',0};
+    input.insert(input.end(), domain, domain + sizeof(domain));
+    input.insert(input.end(), parent.begin(), parent.end());
+    uint8_t count[4];
+    write_le32(count, static_cast<uint32_t>(tokens.size()));
+    input.insert(input.end(), count, count + 4);
+    for (const llama_token token : tokens) {
+        uint8_t encoded[4];
+        write_le32(encoded, static_cast<uint32_t>(token));
+        input.insert(input.end(), encoded, encoded + 4);
+    }
+    return sha256(input.data(), input.size());
+}
+
+std::string cache_hex(const std::array<uint8_t, 32> & key) {
+    static constexpr char digits[] = "0123456789abcdef";
+    std::string out;
+    out.reserve(64);
+    for (uint8_t byte : key) {
+        out.push_back(digits[(byte >> 4) & 0xf]);
+        out.push_back(digits[byte & 0xf]);
+    }
+    return out;
+}
+
+bool ensure_directory(const std::string & path) {
+    if (path.empty()) {
+        return false;
+    }
+    if (mkdir(path.c_str(), 0700) == 0) {
+        return true;
+    }
+    return errno == EEXIST;
+}
+
 }  // namespace
 
 extern "C" JNIEXPORT jstring JNICALL
@@ -287,6 +446,193 @@ Java_com_thenewoneson_newway_NativeLlama_loadModel(
         return nullptr;
     } catch (const std::exception & error) {
         return env->NewStringUTF(error.what());
+    }
+}
+
+extern "C" JNIEXPORT jstring JNICALL
+Java_com_thenewoneson_newway_NativeLlama_openCache(
+    JNIEnv * env, jobject, jstring cache_dir, jstring model_identity,
+    jstring abi, jint page_tokens
+) {
+    std::lock_guard<std::mutex> lock(g_mutex);
+    try {
+        if (page_tokens < 1 || page_tokens > 32768) {
+            throw std::invalid_argument("Radix cache page size is out of range.");
+        }
+        g_cache_dir = java_string(env, cache_dir);
+        const std::string model_identity_text = java_string(env, model_identity);
+        const std::string abi_text = java_string(env, abi);
+        if (g_cache_dir.empty() || model_identity_text.empty()) {
+            throw std::invalid_argument("Cache path and model identity cannot be empty.");
+        }
+        ensure_directory(g_cache_dir);
+        ensure_directory(g_cache_dir + "/nodes");
+        g_cache_page_tokens = static_cast<uint32_t>(page_tokens);
+
+        const auto model_fingerprint = sha256(model_identity_text);
+        const std::string schema =
+            "{\"abi\":\"" + abi_text +
+            "\",\"cache_kind\":\"llama-context-state-v1\",\"runtime\":\"newway-android\"}";
+        const auto schema_hash = sha256(schema);
+
+        std::vector<uint8_t> root_input;
+        static const uint8_t root_domain[] =
+            {'h','k','v','-','r','a','d','i','x','-','v','1',0};
+        root_input.insert(root_input.end(), root_domain, root_domain + sizeof(root_domain));
+        uint8_t format_and_page[8];
+        write_le32(format_and_page, 1);
+        write_le32(format_and_page + 4, g_cache_page_tokens);
+        root_input.insert(root_input.end(), format_and_page, format_and_page + 8);
+        root_input.insert(root_input.end(), model_fingerprint.begin(), model_fingerprint.end());
+        root_input.insert(root_input.end(), schema_hash.begin(), schema_hash.end());
+        g_cache_root = sha256(root_input.data(), root_input.size());
+        return nullptr;
+    } catch (const std::exception & error) {
+        return env->NewStringUTF(error.what());
+    }
+}
+
+extern "C" JNIEXPORT jbyteArray JNICALL
+Java_com_thenewoneson_newway_NativeLlama_lookupCachedState(
+    JNIEnv * env, jobject, jintArray prompt_token_array
+) {
+    std::lock_guard<std::mutex> lock(g_mutex);
+    if (g_cache_dir.empty() || prompt_token_array == nullptr) {
+        return nullptr;
+    }
+    try {
+        const jsize count = env->GetArrayLength(prompt_token_array);
+        if (count <= 0 || count > static_cast<jsize>(g_cache_page_tokens)) {
+            return nullptr;
+        }
+        std::vector<jint> java_tokens(static_cast<size_t>(count));
+        env->GetIntArrayRegion(prompt_token_array, 0, count, java_tokens.data());
+        if (env->ExceptionCheck()) {
+            return nullptr;
+        }
+        std::vector<llama_token> tokens;
+        tokens.reserve(java_tokens.size());
+        for (jint token : java_tokens) {
+            tokens.push_back(static_cast<llama_token>(token));
+        }
+        const auto node_key = cache_chain_key(g_cache_root, tokens);
+        const std::string path =
+            g_cache_dir + "/nodes/" + cache_hex(node_key) + ".hkvnode";
+        std::ifstream file(path, std::ios::binary);
+        if (!file) {
+            return nullptr;
+        }
+        file.seekg(0, std::ios::end);
+        const std::streamoff length = file.tellg();
+        file.seekg(0, std::ios::beg);
+        if (length < 160) {
+            return nullptr;
+        }
+        std::vector<uint8_t> record(static_cast<size_t>(length));
+        file.read(reinterpret_cast<char *>(record.data()), length);
+        if (!file) {
+            return nullptr;
+        }
+        if (length < 160 || record[0] != 'H' || record[1] != 'K' ||
+            record[2] != 'V' || record[3] != 'R') {
+            return nullptr;
+        }
+        uint64_t kv_len;
+        std::memcpy(&kv_len, record.data() + 32, sizeof(kv_len));
+        if (kv_len > kMaxPersistedStateBytes ||
+            static_cast<size_t>(length) != 160u + kv_len) {
+            return nullptr;
+        }
+        const auto actual_sha = sha256(record.data() + 160, static_cast<size_t>(kv_len));
+        if (!std::equal(actual_sha.begin(), actual_sha.end(), record.begin() + 128)) {
+            return nullptr;
+        }
+        jbyteArray result = env->NewByteArray(static_cast<jsize>(kv_len));
+        if (result == nullptr) {
+            return nullptr;
+        }
+        env->SetByteArrayRegion(
+            result, 0, static_cast<jsize>(kv_len),
+            reinterpret_cast<const jbyte *>(record.data() + 160)
+        );
+        return result;
+    } catch (...) {
+        return nullptr;
+    }
+}
+
+extern "C" JNIEXPORT jboolean JNICALL
+Java_com_thenewoneson_newway_NativeLlama_storeCachedState(
+    JNIEnv * env, jobject, jintArray prompt_token_array, jbyteArray state_array
+) {
+    std::lock_guard<std::mutex> lock(g_mutex);
+    if (g_cache_dir.empty() || prompt_token_array == nullptr || state_array == nullptr) {
+        return JNI_FALSE;
+    }
+    try {
+        const jsize token_count = env->GetArrayLength(prompt_token_array);
+        const jsize state_size = env->GetArrayLength(state_array);
+        if (token_count <= 0 || token_count > static_cast<jsize>(g_cache_page_tokens) ||
+            state_size <= 0 || state_size > static_cast<jsize>(kMaxPersistedStateBytes)) {
+            return JNI_FALSE;
+        }
+        std::vector<jint> java_tokens(static_cast<size_t>(token_count));
+        env->GetIntArrayRegion(prompt_token_array, 0, token_count, java_tokens.data());
+        if (env->ExceptionCheck()) {
+            return JNI_FALSE;
+        }
+        std::vector<llama_token> tokens;
+        tokens.reserve(java_tokens.size());
+        for (jint token : java_tokens) {
+            tokens.push_back(static_cast<llama_token>(token));
+        }
+        std::vector<uint8_t> state(static_cast<size_t>(state_size));
+        env->GetByteArrayRegion(
+            state_array, 0, state_size, reinterpret_cast<jbyte *>(state.data())
+        );
+        if (env->ExceptionCheck()) {
+            return JNI_FALSE;
+        }
+        const auto node_key = cache_chain_key(g_cache_root, tokens);
+        std::array<uint8_t, 160> header{};
+        std::memcpy(header.data(), "HKVR", 4);
+        write_le32(header.data() + 4, 1);
+        write_le32(header.data() + 8, g_cache_page_tokens);
+        write_le32(header.data() + 12, static_cast<uint32_t>(tokens.size()));
+        write_le32(header.data() + 16, 0);
+        write_le32(header.data() + 20, 1);
+        write_le64(header.data() + 24, static_cast<uint64_t>(tokens.size()));
+        write_le64(header.data() + 32, static_cast<uint64_t>(state.size()));
+        write_le64(header.data() + 40, 0);
+        write_le64(header.data() + 48, 0);
+        write_le64(header.data() + 56, 0);
+        std::memcpy(header.data() + 64, node_key.data(), 32);
+        std::memcpy(header.data() + 96, g_cache_root.data(), 32);
+        const auto payload_sha = sha256(state.data(), state.size());
+        std::memcpy(header.data() + 128, payload_sha.data(), 32);
+
+        const std::string final_path =
+            g_cache_dir + "/nodes/" + cache_hex(node_key) + ".hkvnode";
+        const std::string temp_path = final_path + ".tmp";
+        std::ofstream file(temp_path, std::ios::binary | std::ios::trunc);
+        if (!file) {
+            return JNI_FALSE;
+        }
+        file.write(reinterpret_cast<const char *>(header.data()), header.size());
+        file.write(reinterpret_cast<const char *>(state.data()), state.size());
+        file.flush();
+        if (!file) {
+            std::remove(temp_path.c_str());
+            return JNI_FALSE;
+        }
+        file.close();
+        if (rename(temp_path.c_str(), final_path.c_str()) != 0) {
+            std::remove(temp_path.c_str());
+            return JNI_FALSE;
+        }
+        return JNI_TRUE;
+    } catch (...) {
+        return JNI_FALSE;
     }
 }
 

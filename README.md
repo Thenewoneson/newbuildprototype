@@ -144,13 +144,14 @@ pip install -e ".[cuda]"
 ### Android on-device chat (experimental)
 
 The [`android/`](android/) app runs CPU inference with llama.cpp and embeds the
-repository's `horizonkv` Python package through Chaquopy. It uses the existing
-`RadixColdStore` implementation to persist serialized llama.cpp prompt-context
-states in verified `.hkvnode` records, isolated by model identity and cache
-schema. On a matching prompt, the app restores that KV state and skips prompt
-prefill before continuing generation. The Android adapter is in
-[`horizonkv/android_runtime.py`](horizonkv/android_runtime.py); it does not
-implement a second radix format. To bound mobile memory use, persisted states
+repository's native HorizonKV radix format. It persistently stores serialized
+llama.cpp prompt-context states in verified `.hkvnode` records, isolated by
+model identity, ABI, and cache schema. On a matching prompt, the app restores
+that KV state and skips prompt prefill before continuing generation. The native
+bridge is in
+[`android/app/src/main/cpp/native-lib.cpp`](android/app/src/main/cpp/native-lib.cpp);
+it uses the same 160-byte header, chained SHA-256 keys, and payload checksum as
+the repository's `.hkvnode` format. To bound mobile memory use, persisted states
 are capped at 32 MiB; larger states still generate normally but are not cached.
 
 Inference and cache data stay on-device, and the app requests no network

@@ -14,9 +14,6 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
-import com.chaquo.python.PyObject
-import com.chaquo.python.Python
-import com.chaquo.python.android.AndroidPlatform
 import java.security.MessageDigest
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
@@ -38,7 +35,6 @@ class MainActivity : Activity() {
     private var modelLoaded = false
     private var busy = false
     private var transcriptText = ""
-    private var radixCache: PyObject? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -101,8 +97,8 @@ class MainActivity : Activity() {
         }
         val privacyNote = TextView(this).apply {
             text = "Inference runs on-device with llama.cpp. No model or prompt is uploaded. " +
-                "Exact prompt/response hits use HorizonKV's Python RadixColdStore. " +
-                "MLX and CUDA engines are unavailable on Android."
+                "Matching llama.cpp prompt states are persisted as HorizonKV-compatible " +
+                "SHA-256 `.hkvnode` records. MLX and CUDA engines are unavailable on Android."
             textSize = 12f
             setPadding(0, dp(8), 0, 0)
         }
@@ -173,19 +169,13 @@ class MainActivity : Activity() {
                 if (loadError != null) {
                     loadError
                 } else {
-                    if (!Python.isStarted()) {
-                        Python.start(AndroidPlatform(applicationContext))
-                    }
-                    radixCache = Python.getInstance()
-                        .getModule("horizonkv.android_runtime")
-                        .callAttr(
-                            "open_android_cache",
-                            filesDir.resolve("horizonkv-radix").absolutePath,
-                            modelIdentity,
-                            DEFAULT_CONTEXT_SIZE,
-                            Build.SUPPORTED_ABIS.firstOrNull() ?: "unknown",
-                        )
-                    null
+                    val abi = Build.SUPPORTED_ABIS.firstOrNull() ?: "unknown"
+                    NativeLlama.openCache(
+                        filesDir.resolve("horizonkv-radix").absolutePath,
+                        modelIdentity,
+                        abi,
+                        DEFAULT_CONTEXT_SIZE,
+                    )
                 }
             } catch (error: Exception) {
                 error.message ?: "Model load failed."
@@ -217,13 +207,8 @@ class MainActivity : Activity() {
         showStatus("Generating on device…")
         worker.execute {
             val result = runCatching {
-                val cache = checkNotNull(radixCache) {
-                    "HorizonKV RadixColdStore is not initialized."
-                }
                 val promptTokens = NativeLlama.promptTokens(message)
-                val cachedState = cache
-                    .callAttr("lookup_kv_state", promptTokens.toList())
-                    ?.toJava(ByteArray::class.java)
+                val cachedState = NativeLlama.lookupCachedState(promptTokens)
                 if (cachedState != null) {
                     NativeLlama.restorePromptState(promptTokens, cachedState)
                 }
@@ -232,13 +217,10 @@ class MainActivity : Activity() {
                     null
                 } else {
                     try {
-                        val stored = cache
-                            .callAttr(
-                                "store_kv_state",
-                                promptTokens.toList(),
-                                NativeLlama.snapshotPromptState(),
-                            )
-                            ?.toJava(Boolean::class.javaObjectType) == true
+                        val stored = NativeLlama.storeCachedState(
+                            promptTokens,
+                            NativeLlama.snapshotPromptState(),
+                        )
                         if (stored) null else "Prompt KV state exceeds the mobile cache limits."
                     } catch (error: Exception) {
                         "HorizonKV KV snapshot write failed: ${error.message ?: "unknown error"}"
@@ -312,10 +294,8 @@ class MainActivity : Activity() {
         }
         worker.execute {
             try {
-                radixCache?.callAttr("close")
-            } finally {
-                radixCache = null
                 NativeLlama.releaseModel()
+            } finally {
                 worker.shutdown()
             }
         }

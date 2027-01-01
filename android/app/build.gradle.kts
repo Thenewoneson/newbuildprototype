@@ -1,7 +1,6 @@
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
-    id("com.chaquo.python")
 }
 
 android {
@@ -26,7 +25,6 @@ android {
             }
         }
     }
-
     externalNativeBuild {
         cmake {
             path = file("src/main/cpp/CMakeLists.txt")
@@ -48,28 +46,4 @@ android {
             useLegacyPackaging = true
         }
     }
-}
-
-chaquopy {
-    defaultConfig {
-        version = "3.8"
-        pip {
-            install("numpy==1.24.3")
-        }
-    }
-}
-
-val horizonKvRepositoryRoot = rootProject.layout.projectDirectory.dir("..")
-val horizonKvPythonSources = layout.projectDirectory.dir("src/main/python")
-
-tasks.register<Sync>("syncHorizonKvPythonSources") {
-    from(horizonKvRepositoryRoot) {
-        include("horizonkv/**/*.py")
-        exclude("**/__pycache__/**")
-    }
-    into(horizonKvPythonSources)
-}
-
-tasks.named("preBuild") {
-    dependsOn("syncHorizonKvPythonSources")
 }
