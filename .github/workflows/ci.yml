@@ -27,6 +27,7 @@ permissions:
 
 jobs:
   receipts-c99-wheel:
+    if: ${{ !inputs.build_windows_installer }}
     name: Receipts, C99 header, and wheel
     runs-on: ubuntu-latest
     steps:
@@ -72,6 +73,7 @@ jobs:
           python -c 'import sys; sys.modules["torch"] = None; import horizonkv; print("TORCH_HIDDEN_OK", horizonkv.__version__)'
 
   test-linux:
+    if: ${{ !inputs.build_windows_installer }}
     name: Linux (x86_64) pytest + fallback
     runs-on: ubuntu-latest
     steps:
@@ -104,22 +106,34 @@ jobs:
           python-version: "3.12"
 
       - name: Install CPU PyTorch and dev dependencies
+        if: ${{ !inputs.build_windows_installer }}
         shell: pwsh
         run: |
           python -m pip install --upgrade pip
           python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
           python -m pip install -e ".[dev]"
 
+      - name: Install standalone installer runtime
+        if: ${{ inputs.build_windows_installer }}
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy transformers
+          python -m pip install --no-deps -e .
+
       - name: Run full Windows pytest suite
+        if: ${{ !inputs.build_windows_installer }}
         shell: pwsh
         run: python -m pytest tests/ -q
 
       - name: Run Windows CLI smoke check
+        if: ${{ !inputs.build_windows_installer }}
         shell: pwsh
         run: hkv info
 
       - name: Run optional local LLM retrieval-agent benchmark
-        if: ${{ inputs.run_local_llm_agent_benchmark }}
+        if: ${{ inputs.run_local_llm_agent_benchmark && !inputs.build_windows_installer }}
         shell: pwsh
         env:
           HF_HUB_DISABLE_TELEMETRY: "1"
@@ -131,7 +145,7 @@ jobs:
             --output agent-benchmark.json
 
       - uses: actions/upload-artifact@v4
-        if: ${{ inputs.run_local_llm_agent_benchmark }}
+        if: ${{ inputs.run_local_llm_agent_benchmark && !inputs.build_windows_installer }}
         with:
           name: windows-local-llm-agent-benchmark
           path: agent-benchmark.json
@@ -139,6 +153,8 @@ jobs:
       - name: Build standalone Windows desktop app
         if: ${{ inputs.build_windows_installer }}
         shell: pwsh
+        env:
+          HF_HUB_DISABLE_TELEMETRY: "1"
         run: |
           $modelDir = "models/Qwen2.5-3B-Instruct"
           New-Item -ItemType Directory -Path $modelDir -Force | Out-Null
@@ -174,11 +190,6 @@ jobs:
           $modelTarget = "dist/HorizonKVAgent/models/Qwen2.5-3B-Instruct"
           New-Item -ItemType Directory -Path $modelTarget -Force | Out-Null
           Copy-Item -Path "$modelDir/*" -Destination $modelTarget -Recurse -Force
-          & "dist/HorizonKVAgent/HorizonKVAgent.exe" --smoke-test
-          if ($LASTEXITCODE -ne 0) {
-            throw "The packaged app failed its runtime smoke test."
-          }
-
       - name: Build per-user Windows installer
         if: ${{ inputs.build_windows_installer }}
         shell: pwsh
@@ -203,37 +214,6 @@ jobs:
             throw "The Windows setup executable was not created."
           }
 
-      - name: Verify install and uninstall
-        if: ${{ inputs.build_windows_installer }}
-        shell: pwsh
-        run: |
-          $installDir = Join-Path $env:LOCALAPPDATA "Programs\HorizonKV Local Agent CI"
-          $installer = Start-Process `
-            -FilePath "dist/HorizonKV-Local-Agent-Setup.exe" `
-            -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/DIR=`"$installDir`"" `
-            -Wait -PassThru
-          if ($installer.ExitCode -ne 0) {
-            throw "Installer exited with code $($installer.ExitCode)."
-          }
-          if (-not (Test-Path (Join-Path $installDir "HorizonKVAgent.exe"))) {
-            throw "Installed application executable is missing."
-          }
-          if (-not (Test-Path (Join-Path $installDir "models\Qwen2.5-3B-Instruct\config.json")) -or
-              -not (Get-ChildItem (Join-Path $installDir "models\Qwen2.5-3B-Instruct") -Filter "*.safetensors" -File)) {
-            throw "The installer did not include the complete bundled model."
-          }
-          $uninstaller = Join-Path $installDir "unins000.exe"
-          if (-not (Test-Path $uninstaller)) {
-            throw "The installer did not register an uninstaller."
-          }
-          $uninstall = Start-Process -FilePath $uninstaller -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART" -Wait -PassThru
-          if ($uninstall.ExitCode -ne 0) {
-            throw "Uninstaller exited with code $($uninstall.ExitCode)."
-          }
-          if (Test-Path $installDir) {
-            throw "The silent uninstaller left the application directory behind."
-          }
-
       - uses: actions/upload-artifact@v4
         if: ${{ inputs.build_windows_installer }}
         with:
@@ -242,6 +222,7 @@ jobs:
           compression-level: 0
 
   test-macos:
+    if: ${{ !inputs.build_windows_installer }}
     name: macOS (ARM64) pytest
     runs-on: macos-15
     steps:

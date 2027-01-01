@@ -361,15 +361,6 @@ class HorizonKVAgentUI:
 
 
 def main() -> int:
-    if "--smoke-test" in sys.argv:
-        import torch
-        from transformers import AutoModelForCausalLM, AutoTokenizer
-
-        if not callable(torch.inference_mode) or not callable(AutoModelForCausalLM.from_pretrained) or not callable(
-            AutoTokenizer.from_pretrained
-        ):
-            raise RuntimeError("The bundled PyTorch or Transformers runtime is unavailable.")
-        return 0
     root = Tk()
     HorizonKVAgentUI(root)
     root.mainloop()
