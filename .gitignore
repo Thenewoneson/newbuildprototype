@@ -33,3 +33,47 @@ google-services.json
 
 # Android Profiling
 *.hprof
+# Python & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+# Virtual environments
+.venv/
+venv/
+env/
+# Compiled native shared libraries (source horizonkv/_native/hkv_native.zig is tracked)
+*.dylib
+*.so
+*.dll
+*.o
+*.a
+# Local data, training runs, and NVMe L4 scratch files
+runs/
+data/
+*.blk
+*.box
+*.sbox
+*.kv
+*.idx
+*.pt
+*.npz
+*.safetensors
+# OS & editor junk
+.DS_Store
+._*
+*.swp
+*.swo
+.vscode/
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+# Generated HIP sources from PyTorch ROCm cpp_extension hipify
+horizonkv/csrc/*.hip

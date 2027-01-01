@@ -1,0 +1,88 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "horizonkv"
+version = "0.9.0"
+description = "Adaptive tiered KV cache offloading, Zero-Drop Moment-Residual FlashDecode, mean-centered WHT 2/3/4-bit cold KV, and AEAD NVMe persistence for frozen Transformers, MoEs, and MLAs."
+readme = "README.md"
+license = "MIT"
+authors = [
+    { name = "Ash" },
+]
+keywords = [
+    "kv-cache",
+    "llm",
+    "long-context",
+    "mlx",
+    "pytorch",
+    "cuda",
+    "vllm",
+    "mla",
+    "nvme",
+    "quantization",
+    "zig",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "mlx>=0.24.0; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "mlx-lm>=0.24.0; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "numpy>=1.26.0",
+    "transformers>=4.45.0",
+    "datasets>=2.18.0",
+    "huggingface-hub>=0.24.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/ashhart/HKV"
+Repository = "https://github.com/ashhart/HKV"
+Issues = "https://github.com/ashhart/HKV/issues"
+Documentation = "https://github.com/ashhart/HKV/blob/main/TECHNICAL_REPORT.md"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "cryptography>=41.0",
+]
+cuda = [
+    "torch>=2.2.0",
+    "ninja>=1.11.0",
+]
+crypto = [
+    "cryptography>=41.0",
+]
+legacy-torch = [
+    "torch>=2.2.0",
+]
+
+[project.scripts]
+hkv = "horizonkv.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["horizonkv*", "palimpsest*"]
+exclude = ["tests*", "scripts*", "reports*", "runs*", "data*"]
+
+[tool.setuptools.package-data]
+"horizonkv" = ["_native/*.zig", "_native/*.h", "csrc/*.cu"]
+"horizonkv.sitehook" = ["*.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

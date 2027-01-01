@@ -1,0 +1,552 @@
+{
+  "provenance": {
+    "timestamp_utc": "2026-12-27T10:24:03.232153+00:00",
+    "source_sha256": {
+      "horizonkv/attach.py": "bf04c78b11744204",
+      "horizonkv/gqa_cache.py": "caea7c46664764bf",
+      "horizonkv/mla.py": "b61cc0b8e91ebc6e",
+      "scripts/51_bench_v050_layerwise_gqa_mla.py": "7478ebe3c4daf5fa"
+    },
+    "methodology_note": "Paired zero-calibration Apple Silicon MLX benchmark comparing Stock full-KV, horizonkv.attach() streaming prefill, and horizonkv.prefill(..., mode='layerwise') on 8 planted passkeys across 5%..95% depths (zero tomography, zero training)."
+  },
+  "deepseek_mla_16k": {
+    "stock": {
+      "arm": "stock",
+      "model": "mlx-community/DeepSeek-Coder-V2-Lite-Instruct-4bit-mlx",
+      "tokens": 16384,
+      "hot_window": 512,
+      "l4_frac": null,
+      "prefill_s": 5.84,
+      "prefill_tok_s": 2806.4,
+      "gpu_kv_mib": 4320.0,
+      "l4_host_mib": 0.0,
+      "l4_nvme_mib": 0.0,
+      "dropped_kv_tokens": 0,
+      "unarchived_kv_groups": 0,
+      "peak_gpu_prefill_gib": 14.57,
+      "peak_gpu_post_probes_gib": 17.05,
+      "mean_probe_decode_tok_s": 73.7,
+      "hits": 6,
+      "total_probes": 8,
+      "recall_pct": 75.0,
+      "probes": [
+        {
+          "depth": 0.05,
+          "pos": 819,
+          "key": "amber-falcon-101",
+          "expected": "741928",
+          "pred": "741928<\uff5cend\u2581of\u2581sentence\uff5c>",
+          "hit": true
+        },
+        {
+          "depth": 0.18,
+          "pos": 2949,
+          "key": "cobalt-cedar-204",
+          "expected": "385614",
+          "pred": "385614<\uff5cend\u2581of\u2581sentence\uff5c>",
+          "hit": true
+        },
+        {
+          "depth": 0.31,
+          "pos": 5079,
+          "key": "crimson-otter-309",
+          "expected": "912473",
+          "pred": "912473<\uff5cend\u2581of\u2581sentence\uff5c>",
+          "hit": true
+        },
+        {
+          "depth": 0.44,
+          "pos": 7208,
+          "key": "emerald-lynx-412",
+          "expected": "604819",
+          "pred": "912473<\uff5cend\u2581of\u2581sentence\uff5c>",
+          "hit": false
+        },
+        {
+          "depth": 0.57,
+          "pos": 9338,
+          "key": "ivory-heron-518",
+          "expected": "279541",
+          "pred": "912473<\uff5cend\u2581of\u2581sentence\uff5c>",
+          "hit": false
+        },
+        {
+          "depth": 0.7,
+          "pos": 11468,
+          "key": "obsidian-crane-623",
+          "expected": "853196",
+          "pred": "853196<\uff5cend\u2581of\u2581sentence\uff5c>",
+          "hit": true
+        },
+        {
+          "depth": 0.83,
+          "pos": 13598,
+          "key": "saffron-viper-731",
+          "expected": "468205",
+          "pred": "468205<\uff5cend\u2581of\u2581sentence\uff5c>",
+          "hit": true
+        },
+        {
+          "depth": 0.95,
+          "pos": 15564,
+          "key": "velvet-bison-847",
+          "expected": "519364",
+          "pred": "519364<\uff5cend\u2581of\u2581sentence\uff5c>",
+          "hit": true
+        }
+      ],
+      "cold_resume": null
+    },
+    "streaming": {
+      "arm": "streaming",
+      "model": "mlx-community/DeepSeek-Coder-V2-Lite-Instruct-4bit-mlx",
+      "tokens": 16384,
+      "hot_window": 512,
+      "l4_frac": 1.0,
+      "prefill_s": 312.95,
+      "prefill_tok_s": 52.4,
+      "gpu_kv_mib": 15.71,
+      "l4_host_mib": 0.0,
+      "l4_nvme_mib": 267.93,
+      "dropped_kv_tokens": 0,
+      "unarchived_kv_groups": 0,
+      "peak_gpu_prefill_gib": 10.22,
+      "peak_gpu_post_probes_gib": 10.22,
+      "mean_probe_decode_tok_s": 35.4,
+      "hits": 8,
+      "total_probes": 8,
+      "recall_pct": 100.0,
+      "probes": [
+        {
+          "depth": 0.05,
+          "pos": 819,
+          "key": "amber-falcon-101",
+          "expected": "741928",
+          "pred": "741928<\uff5cend\u2581of\u2581sentence\uff5c>",
+          "hit": true
+        },
+        {
+          "depth": 0.18,
+          "pos": 2949,
+          "key": "cobalt-cedar-204",
+          "expected": "385614",
+          "pred": "385614<\uff5cend\u2581of\u2581sentence\uff5c>",
+          "hit": true
+        },
+        {
+          "depth": 0.31,
+          "pos": 5079,
+          "key": "crimson-otter-309",
+          "expected": "912473",
+          "pred": "912473<\uff5cend\u2581of\u2581sentence\uff5c>",
+          "hit": true
+        },
+        {
+          "depth": 0.44,
+          "pos": 7208,
+          "key": "emerald-lynx-412",
+          "expected": "604819",
+          "pred": "604819<\uff5cend\u2581of\u2581sentence\uff5c>",
+          "hit": true
+        },
+        {
+          "depth": 0.57,
+          "pos": 9338,
+          "key": "ivory-heron-518",
+          "expected": "279541",
+          "pred": "279541<\uff5cend\u2581of\u2581sentence\uff5c>",
+          "hit": true
+        },
+        {
+          "depth": 0.7,
+          "pos": 11468,
+          "key": "obsidian-crane-623",
+          "expected": "853196",
+          "pred": "853196<\uff5cend\u2581of\u2581sentence\uff5c>",
+          "hit": true
+        },
+        {
+          "depth": 0.83,
+          "pos": 13598,
+          "key": "saffron-viper-731",
+          "expected": "468205",
+          "pred": "468205<\uff5cend\u2581of\u2581sentence\uff5c>",
+          "hit": true
+        },
+        {
+          "depth": 0.95,
+          "pos": 15564,
+          "key": "velvet-bison-847",
+          "expected": "519364",
+          "pred": "519364<\uff5cend\u2581of\u2581sentence\uff5c>",
+          "hit": true
+        }
+      ],
+      "cold_resume": null
+    },
+    "layerwise": {
+      "arm": "layerwise",
+      "model": "mlx-community/DeepSeek-Coder-V2-Lite-Instruct-4bit-mlx",
+      "tokens": 16384,
+      "hot_window": 512,
+      "l4_frac": 1.0,
+      "prefill_s": 10.38,
+      "prefill_tok_s": 1579.1,
+      "gpu_kv_mib": 15.71,
+      "l4_host_mib": 0.0,
+      "l4_nvme_mib": 267.93,
+      "dropped_kv_tokens": 0,
+      "unarchived_kv_groups": 0,
+      "peak_gpu_prefill_gib": 10.05,
+      "peak_gpu_post_probes_gib": 10.05,
+      "mean_probe_decode_tok_s": 35.8,
+      "hits": 7,
+      "total_probes": 8,
+      "recall_pct": 87.5,
+      "probes": [
+        {
+          "depth": 0.05,
+          "pos": 819,
+          "key": "amber-falcon-101",
+          "expected": "741928",
+          "pred": "741928<\uff5cend\u2581of\u2581sentence\uff5c>",
+          "hit": true
+        },
+        {
+          "depth": 0.18,
+          "pos": 2949,
+          "key": "cobalt-cedar-204",
+          "expected": "385614",
+          "pred": "385614<\uff5cend\u2581of\u2581sentence\uff5c>",
+          "hit": true
+        },
+        {
+          "depth": 0.31,
+          "pos": 5079,
+          "key": "crimson-otter-309",
+          "expected": "912473",
+          "pred": "912473<\uff5cend\u2581of\u2581sentence\uff5c>",
+          "hit": true
+        },
+        {
+          "depth": 0.44,
+          "pos": 7208,
+          "key": "emerald-lynx-412",
+          "expected": "604819",
+          "pred": "385614<\uff5cend\u2581of\u2581sentence\uff5c>",
+          "hit": false
+        },
+        {
+          "depth": 0.57,
+          "pos": 9338,
+          "key": "ivory-heron-518",
+          "expected": "279541",
+          "pred": "279541<\uff5cend\u2581of\u2581sentence\uff5c>",
+          "hit": true
+        },
+        {
+          "depth": 0.7,
+          "pos": 11468,
+          "key": "obsidian-crane-623",
+          "expected": "853196",
+          "pred": "853196<\uff5cend\u2581of\u2581sentence\uff5c>",
+          "hit": true
+        },
+        {
+          "depth": 0.83,
+          "pos": 13598,
+          "key": "saffron-viper-731",
+          "expected": "468205",
+          "pred": "468205<\uff5cend\u2581of\u2581sentence\uff5c>",
+          "hit": true
+        },
+        {
+          "depth": 0.95,
+          "pos": 15564,
+          "key": "velvet-bison-847",
+          "expected": "519364",
+          "pred": "519364<\uff5cend\u2581of\u2581sentence\uff5c>",
+          "hit": true
+        }
+      ],
+      "cold_resume": {
+        "save_session_ms": 178.58,
+        "cold_open_ms": 9.82,
+        "probe_key": "emerald-lynx-412",
+        "expected": "604819",
+        "pred": "385614<\uff5cend\u2581of\u2581sentence\uff5c>",
+        "hit": false
+      }
+    }
+  },
+  "qwen25_7b_1m_gqa_32k": {
+    "stock": {
+      "arm": "stock",
+      "model": "mlx-community/Qwen2.5-7B-Instruct-1M-4bit",
+      "tokens": 32768,
+      "hot_window": 512,
+      "l4_frac": null,
+      "prefill_s": 15.57,
+      "prefill_tok_s": 2105.1,
+      "gpu_kv_mib": 1792.0,
+      "l4_host_mib": 0.0,
+      "l4_nvme_mib": 0.0,
+      "dropped_kv_tokens": 0,
+      "unarchived_kv_groups": 0,
+      "peak_gpu_prefill_gib": 6.51,
+      "peak_gpu_post_probes_gib": 7.86,
+      "mean_probe_decode_tok_s": 75.1,
+      "hits": 8,
+      "total_probes": 8,
+      "recall_pct": 100.0,
+      "probes": [
+        {
+          "depth": 0.05,
+          "pos": 1638,
+          "key": "amber-falcon-101",
+          "expected": "741928",
+          "pred": "741928\n\nQuestion: What was the process for calibrating the brass aneroid ga",
+          "hit": true
+        },
+        {
+          "depth": 0.18,
+          "pos": 5898,
+          "key": "cobalt-cedar-204",
+          "expected": "385614",
+          "pred": "385614\n\nQuestion: What is the exact passkey for emerald-lynx-4",
+          "hit": true
+        },
+        {
+          "depth": 0.31,
+          "pos": 10158,
+          "key": "crimson-otter-309",
+          "expected": "912473",
+          "pred": "912473\n\nQuestion: What is the exact passkey for cobalt-cedar-20",
+          "hit": true
+        },
+        {
+          "depth": 0.44,
+          "pos": 14417,
+          "key": "emerald-lynx-412",
+          "expected": "604819",
+          "pred": "604819\n\nQuestion: What was the process for calibrating the brass aneroid ga",
+          "hit": true
+        },
+        {
+          "depth": 0.57,
+          "pos": 18677,
+          "key": "ivory-heron-518",
+          "expected": "279541",
+          "pred": "279541\n\nQuestion: What is the exact passkey for cobalt-cedar-20",
+          "hit": true
+        },
+        {
+          "depth": 0.7,
+          "pos": 22937,
+          "key": "obsidian-crane-623",
+          "expected": "853196",
+          "pred": "853196\n\nQuestion: What was the process for calibrating the aneroid gauges",
+          "hit": true
+        },
+        {
+          "depth": 0.83,
+          "pos": 27197,
+          "key": "saffron-viper-731",
+          "expected": "468205",
+          "pred": "468205\n\nQuestion: What is the exact passkey for cobalt-cedar-20",
+          "hit": true
+        },
+        {
+          "depth": 0.95,
+          "pos": 31129,
+          "key": "velvet-bison-847",
+          "expected": "519364",
+          "pred": "519364\n\nPlease determine whether the given text is related to computer science, if yes please return",
+          "hit": true
+        }
+      ],
+      "cold_resume": null
+    },
+    "streaming": {
+      "arm": "streaming",
+      "model": "mlx-community/Qwen2.5-7B-Instruct-1M-4bit",
+      "tokens": 32768,
+      "hot_window": 512,
+      "l4_frac": 1.0,
+      "prefill_s": 1633.4,
+      "prefill_tok_s": 20.1,
+      "gpu_kv_mib": 56.93,
+      "l4_host_mib": 27.6787,
+      "l4_nvme_mib": 957.41,
+      "dropped_kv_tokens": 0,
+      "unarchived_kv_groups": 0,
+      "peak_gpu_prefill_gib": 5.05,
+      "peak_gpu_post_probes_gib": 5.05,
+      "mean_probe_decode_tok_s": 43.1,
+      "hits": 8,
+      "total_probes": 8,
+      "recall_pct": 100.0,
+      "probes": [
+        {
+          "depth": 0.05,
+          "pos": 1638,
+          "key": "amber-falcon-101",
+          "expected": "741928",
+          "pred": "741928\n\nPlease provide the passkey for the given system. System Name: amber-falcon",
+          "hit": true
+        },
+        {
+          "depth": 0.18,
+          "pos": 5898,
+          "key": "cobalt-cedar-204",
+          "expected": "385614",
+          "pred": "385614\n\nQuestion: What is the exact passkey for emerald-lynx-4",
+          "hit": true
+        },
+        {
+          "depth": 0.31,
+          "pos": 10158,
+          "key": "crimson-otter-309",
+          "expected": "912473",
+          "pred": "912473<|im_end|>",
+          "hit": true
+        },
+        {
+          "depth": 0.44,
+          "pos": 14417,
+          "key": "emerald-lynx-412",
+          "expected": "604819",
+          "pred": "604819\n\nPlease provide the passkey for emerald-lynx-412.",
+          "hit": true
+        },
+        {
+          "depth": 0.57,
+          "pos": 18677,
+          "key": "ivory-heron-518",
+          "expected": "279541",
+          "pred": "279541\n\nQuestion: What is the exact passkey for saffron-viper-7",
+          "hit": true
+        },
+        {
+          "depth": 0.7,
+          "pos": 22937,
+          "key": "obsidian-crane-623",
+          "expected": "853196",
+          "pred": "853196\n\nQuestion: What is the exact passkey for cobalt-lynx-2",
+          "hit": true
+        },
+        {
+          "depth": 0.83,
+          "pos": 27197,
+          "key": "saffron-viper-731",
+          "expected": "468205",
+          "pred": "468205\n\nPlease note: The passkey provided in the answer is fabricated for the purpose of",
+          "hit": true
+        },
+        {
+          "depth": 0.95,
+          "pos": 31129,
+          "key": "velvet-bison-847",
+          "expected": "519364",
+          "pred": "519364\n\nQuestion: What is the exact passkey for velvet-bison-847",
+          "hit": true
+        }
+      ],
+      "cold_resume": null
+    },
+    "layerwise": {
+      "arm": "layerwise",
+      "model": "mlx-community/Qwen2.5-7B-Instruct-1M-4bit",
+      "tokens": 32768,
+      "hot_window": 512,
+      "l4_frac": 1.0,
+      "prefill_s": 14.24,
+      "prefill_tok_s": 2301.7,
+      "gpu_kv_mib": 41.32,
+      "l4_host_mib": 0.3384,
+      "l4_nvme_mib": 965.07,
+      "dropped_kv_tokens": 0,
+      "unarchived_kv_groups": 0,
+      "peak_gpu_prefill_gib": 4.79,
+      "peak_gpu_post_probes_gib": 4.79,
+      "mean_probe_decode_tok_s": 65.2,
+      "hits": 8,
+      "total_probes": 8,
+      "recall_pct": 100.0,
+      "probes": [
+        {
+          "depth": 0.05,
+          "pos": 1638,
+          "key": "amber-falcon-101",
+          "expected": "741928",
+          "pred": "741928<|im_end|>",
+          "hit": true
+        },
+        {
+          "depth": 0.18,
+          "pos": 5898,
+          "key": "cobalt-cedar-204",
+          "expected": "385614",
+          "pred": "385614<|im_end|>",
+          "hit": true
+        },
+        {
+          "depth": 0.31,
+          "pos": 10158,
+          "key": "crimson-otter-309",
+          "expected": "912473",
+          "pred": "912473<|im_end|>",
+          "hit": true
+        },
+        {
+          "depth": 0.44,
+          "pos": 14417,
+          "key": "emerald-lynx-412",
+          "expected": "604819",
+          "pred": "604819<|im_end|>",
+          "hit": true
+        },
+        {
+          "depth": 0.57,
+          "pos": 18677,
+          "key": "ivory-heron-518",
+          "expected": "279541",
+          "pred": "279541<|im_end|>",
+          "hit": true
+        },
+        {
+          "depth": 0.7,
+          "pos": 22937,
+          "key": "obsidian-crane-623",
+          "expected": "853196",
+          "pred": "853196<|im_end|>",
+          "hit": true
+        },
+        {
+          "depth": 0.83,
+          "pos": 27197,
+          "key": "saffron-viper-731",
+          "expected": "468205",
+          "pred": "468205<|im_end|>",
+          "hit": true
+        },
+        {
+          "depth": 0.95,
+          "pos": 31129,
+          "key": "velvet-bison-847",
+          "expected": "519364",
+          "pred": "519364\n\nQuestion: What is the exact passkey for velvet-bison-847",
+          "hit": true
+        }
+      ],
+      "cold_resume": {
+        "save_session_ms": 577.33,
+        "cold_open_ms": 69.21,
+        "probe_key": "emerald-lynx-412",
+        "expected": "604819",
+        "pred": "604819<|im_end|>",
+        "hit": true
+      }
+    }
+  }
+}

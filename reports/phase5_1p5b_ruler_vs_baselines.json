@@ -1,0 +1,873 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B",
+  "use_delta": true,
+  "budget_mib": 14.25,
+  "prose": {
+    "640": {
+      "PALIMPSEST-X2 (14.1MiB)": {
+        "mean_delta_pct": 0.44,
+        "mean_kl": 0.0033,
+        "per_doc_pct": [
+          0.44,
+          0.59,
+          1.06,
+          -0.06,
+          0.96,
+          -0.36
+        ],
+        "state_mib": 14.12,
+        "elapsed_s": 28.5
+      },
+      "PALIMPSEST-X2+SparseL3 (14.1MiB)": {
+        "mean_delta_pct": 0.35,
+        "mean_kl": 0.0037,
+        "per_doc_pct": [
+          0.2,
+          0.8,
+          1.0,
+          -0.43,
+          0.62,
+          -0.08
+        ],
+        "state_mib": 14.05,
+        "elapsed_s": 29.69
+      },
+      "StreamingLLM (14.1MiB, W=496)": {
+        "mean_delta_pct": 0.99,
+        "mean_kl": 0.0279,
+        "per_doc_pct": [
+          0.27,
+          0.36,
+          3.89,
+          -0.22,
+          1.81,
+          -0.2
+        ],
+        "state_mib": 14.16,
+        "elapsed_s": 8.12
+      },
+      "H2O-int8 (14.1MiB, K=830)": {
+        "mean_delta_pct": 0.1,
+        "mean_kl": 0.0016,
+        "per_doc_pct": [
+          0.16,
+          0.03,
+          0.47,
+          0.25,
+          -0.24,
+          -0.08
+        ],
+        "state_mib": 14.09,
+        "elapsed_s": 10.62
+      },
+      "Stream-SnapKV-int8 (14.1MiB)": {
+        "mean_delta_pct": 0.11,
+        "mean_kl": 0.0015,
+        "per_doc_pct": [
+          0.32,
+          -0.0,
+          0.34,
+          0.29,
+          -0.24,
+          -0.07
+        ],
+        "state_mib": 14.09,
+        "elapsed_s": 10.81
+      },
+      "Stream-PyramidKV-int8 (14.1MiB)": {
+        "mean_delta_pct": 0.35,
+        "mean_kl": 0.0035,
+        "per_doc_pct": [
+          0.18,
+          -0.0,
+          1.0,
+          0.59,
+          0.0,
+          0.36
+        ],
+        "state_mib": 14.09,
+        "elapsed_s": 10.87
+      },
+      "Offline-SnapKV (O(T)->14MiB)": {
+        "mean_delta_pct": 0.06,
+        "mean_kl": 0.0008,
+        "per_doc_pct": [
+          0.43,
+          0.18,
+          0.02,
+          0.1,
+          -0.46,
+          0.08
+        ],
+        "state_mib": 0.0,
+        "elapsed_s": 0.39
+      },
+      "Offline-PyramidKV (O(T)->14MiB)": {
+        "mean_delta_pct": 0.11,
+        "mean_kl": 0.0014,
+        "per_doc_pct": [
+          0.35,
+          0.07,
+          0.47,
+          0.23,
+          -0.63,
+          0.19
+        ],
+        "state_mib": 0.0,
+        "elapsed_s": 0.54
+      }
+    },
+    "2304": {
+      "PALIMPSEST-X2 (14.1MiB)": {
+        "mean_delta_pct": 1.42,
+        "mean_kl": 0.0296,
+        "per_doc_pct": [
+          1.89,
+          2.21,
+          0.18,
+          1.72,
+          1.77,
+          0.77
+        ],
+        "state_mib": 14.12,
+        "elapsed_s": 57.54,
+        "locked_doc234_mean_pct": 1.43
+      },
+      "PALIMPSEST-X2+SparseL3 (14.1MiB)": {
+        "mean_delta_pct": 1.49,
+        "mean_kl": 0.0309,
+        "per_doc_pct": [
+          2.91,
+          1.82,
+          0.09,
+          1.6,
+          1.72,
+          0.82
+        ],
+        "state_mib": 14.05,
+        "elapsed_s": 60.52,
+        "locked_doc234_mean_pct": 1.61
+      },
+      "StreamingLLM (14.1MiB, W=496)": {
+        "mean_delta_pct": 8.22,
+        "mean_kl": 0.153,
+        "per_doc_pct": [
+          30.75,
+          7.65,
+          3.44,
+          1.71,
+          3.17,
+          2.6
+        ],
+        "state_mib": 14.16,
+        "elapsed_s": 16.62,
+        "locked_doc234_mean_pct": 13.95
+      },
+      "H2O-int8 (14.1MiB, K=830)": {
+        "mean_delta_pct": 3.16,
+        "mean_kl": 0.0715,
+        "per_doc_pct": [
+          11.47,
+          1.22,
+          0.65,
+          1.39,
+          2.11,
+          2.11
+        ],
+        "state_mib": 14.09,
+        "elapsed_s": 21.11,
+        "locked_doc234_mean_pct": 4.45
+      },
+      "Stream-SnapKV-int8 (14.1MiB)": {
+        "mean_delta_pct": 3.48,
+        "mean_kl": 0.0581,
+        "per_doc_pct": [
+          12.56,
+          6.18,
+          0.63,
+          0.1,
+          1.05,
+          0.38
+        ],
+        "state_mib": 14.09,
+        "elapsed_s": 21.7,
+        "locked_doc234_mean_pct": 6.46
+      },
+      "Stream-PyramidKV-int8 (14.1MiB)": {
+        "mean_delta_pct": 4.09,
+        "mean_kl": 0.0747,
+        "per_doc_pct": [
+          15.72,
+          6.09,
+          0.92,
+          -0.2,
+          1.58,
+          0.4
+        ],
+        "state_mib": 14.09,
+        "elapsed_s": 21.9,
+        "locked_doc234_mean_pct": 7.58
+      },
+      "Offline-SnapKV (O(T)->14MiB)": {
+        "mean_delta_pct": 1.63,
+        "mean_kl": 0.026,
+        "per_doc_pct": [
+          3.48,
+          4.88,
+          0.73,
+          0.02,
+          1.09,
+          -0.42
+        ],
+        "state_mib": 0.0,
+        "elapsed_s": 1.28,
+        "locked_doc234_mean_pct": 3.03
+      },
+      "Offline-PyramidKV (O(T)->14MiB)": {
+        "mean_delta_pct": 2.42,
+        "mean_kl": 0.0471,
+        "per_doc_pct": [
+          6.59,
+          5.59,
+          1.15,
+          -0.32,
+          1.79,
+          -0.28
+        ],
+        "state_mib": 0.0,
+        "elapsed_s": 1.37,
+        "locked_doc234_mean_pct": 4.44
+      }
+    },
+    "4096": {
+      "PALIMPSEST-X2 (14.1MiB)": {
+        "mean_delta_pct": 2.11,
+        "mean_kl": 0.0506,
+        "per_doc_pct": [
+          3.69,
+          1.86,
+          0.78
+        ],
+        "state_mib": 14.12,
+        "elapsed_s": 29.33
+      },
+      "PALIMPSEST-X2+SparseL3 (14.1MiB)": {
+        "mean_delta_pct": 1.93,
+        "mean_kl": 0.0508,
+        "per_doc_pct": [
+          3.29,
+          1.6,
+          0.9
+        ],
+        "state_mib": 14.05,
+        "elapsed_s": 31.77
+      },
+      "StreamingLLM (14.1MiB, W=496)": {
+        "mean_delta_pct": 1.44,
+        "mean_kl": 0.0587,
+        "per_doc_pct": [
+          3.27,
+          2.07,
+          -1.02
+        ],
+        "state_mib": 14.16,
+        "elapsed_s": 8.57
+      },
+      "H2O-int8 (14.1MiB, K=830)": {
+        "mean_delta_pct": 5.32,
+        "mean_kl": 0.1207,
+        "per_doc_pct": [
+          10.95,
+          1.45,
+          3.56
+        ],
+        "state_mib": 14.09,
+        "elapsed_s": 12.85
+      },
+      "Stream-SnapKV-int8 (14.1MiB)": {
+        "mean_delta_pct": -0.08,
+        "mean_kl": 0.0241,
+        "per_doc_pct": [
+          -0.04,
+          0.71,
+          -0.91
+        ],
+        "state_mib": 14.09,
+        "elapsed_s": 11.43
+      },
+      "Stream-PyramidKV-int8 (14.1MiB)": {
+        "mean_delta_pct": 0.56,
+        "mean_kl": 0.0342,
+        "per_doc_pct": [
+          0.27,
+          1.34,
+          0.06
+        ],
+        "state_mib": 14.09,
+        "elapsed_s": 11.5
+      },
+      "Offline-SnapKV (O(T)->14MiB)": {
+        "mean_delta_pct": 0.22,
+        "mean_kl": 0.014,
+        "per_doc_pct": [
+          0.4,
+          0.59,
+          -0.33
+        ],
+        "state_mib": 0.0,
+        "elapsed_s": 1.23
+      },
+      "Offline-PyramidKV (O(T)->14MiB)": {
+        "mean_delta_pct": 0.27,
+        "mean_kl": 0.019,
+        "per_doc_pct": [
+          0.28,
+          0.87,
+          -0.34
+        ],
+        "state_mib": 0.0,
+        "elapsed_s": 1.29
+      }
+    },
+    "8192": {
+      "PALIMPSEST-X2 (14.1MiB)": {
+        "mean_delta_pct": 3.35,
+        "mean_kl": 0.0971,
+        "per_doc_pct": [
+          9.62,
+          -0.42,
+          0.85
+        ],
+        "state_mib": 14.12,
+        "elapsed_s": 32.95
+      },
+      "PALIMPSEST-X2+SparseL3 (14.1MiB)": {
+        "mean_delta_pct": 3.05,
+        "mean_kl": 0.099,
+        "per_doc_pct": [
+          9.68,
+          -1.18,
+          0.67
+        ],
+        "state_mib": 14.05,
+        "elapsed_s": 49.03
+      },
+      "StreamingLLM (14.1MiB, W=496)": {
+        "mean_delta_pct": 7.55,
+        "mean_kl": 0.1677,
+        "per_doc_pct": [
+          15.28,
+          2.27,
+          5.09
+        ],
+        "state_mib": 14.16,
+        "elapsed_s": 16.38
+      },
+      "H2O-int8 (14.1MiB, K=830)": {
+        "mean_delta_pct": 7.9,
+        "mean_kl": 0.1664,
+        "per_doc_pct": [
+          14.47,
+          6.82,
+          2.4
+        ],
+        "state_mib": 14.09,
+        "elapsed_s": 12.81
+      },
+      "Stream-SnapKV-int8 (14.1MiB)": {
+        "mean_delta_pct": 4.33,
+        "mean_kl": 0.0857,
+        "per_doc_pct": [
+          10.0,
+          1.35,
+          1.63
+        ],
+        "state_mib": 14.09,
+        "elapsed_s": 13.33
+      },
+      "Stream-PyramidKV-int8 (14.1MiB)": {
+        "mean_delta_pct": 4.89,
+        "mean_kl": 0.1002,
+        "per_doc_pct": [
+          9.54,
+          2.01,
+          3.12
+        ],
+        "state_mib": 14.09,
+        "elapsed_s": 13.3
+      },
+      "Offline-SnapKV (O(T)->14MiB)": {
+        "mean_delta_pct": 5.32,
+        "mean_kl": 0.1015,
+        "per_doc_pct": [
+          13.25,
+          1.86,
+          0.84
+        ],
+        "state_mib": 0.0,
+        "elapsed_s": 3.03
+      },
+      "Offline-PyramidKV (O(T)->14MiB)": {
+        "mean_delta_pct": 6.25,
+        "mean_kl": 0.1255,
+        "per_doc_pct": [
+          14.39,
+          2.63,
+          1.74
+        ],
+        "state_mib": 0.0,
+        "elapsed_s": 3.15
+      }
+    },
+    "16384": {
+      "PALIMPSEST-X2 (14.1MiB)": {
+        "mean_delta_pct": 7.99,
+        "mean_kl": 0.1692,
+        "per_doc_pct": [
+          5.6,
+          10.37
+        ],
+        "state_mib": 14.12,
+        "elapsed_s": 25.54
+      },
+      "PALIMPSEST-X2+SparseL3 (14.1MiB)": {
+        "mean_delta_pct": 8.32,
+        "mean_kl": 0.1745,
+        "per_doc_pct": [
+          5.94,
+          10.7
+        ],
+        "state_mib": 14.05,
+        "elapsed_s": 24.39
+      },
+      "StreamingLLM (14.1MiB, W=496)": {
+        "mean_delta_pct": 7.52,
+        "mean_kl": 0.1642,
+        "per_doc_pct": [
+          6.18,
+          8.87
+        ],
+        "state_mib": 14.16,
+        "elapsed_s": 7.82
+      },
+      "H2O-int8 (14.1MiB, K=830)": {
+        "mean_delta_pct": 8.15,
+        "mean_kl": 0.1678,
+        "per_doc_pct": [
+          5.83,
+          10.48
+        ],
+        "state_mib": 14.09,
+        "elapsed_s": 10.71
+      },
+      "Stream-SnapKV-int8 (14.1MiB)": {
+        "mean_delta_pct": 3.98,
+        "mean_kl": 0.0863,
+        "per_doc_pct": [
+          2.35,
+          5.62
+        ],
+        "state_mib": 14.09,
+        "elapsed_s": 11.19
+      },
+      "Stream-PyramidKV-int8 (14.1MiB)": {
+        "mean_delta_pct": 4.37,
+        "mean_kl": 0.0947,
+        "per_doc_pct": [
+          2.31,
+          6.43
+        ],
+        "state_mib": 14.09,
+        "elapsed_s": 12.96
+      }
+    }
+  },
+  "ruler": {
+    "4096": {
+      "PALIMPSEST-X2 (14.1MiB)": {
+        "tasks_pct": {
+          "S-NIAH": 100.0,
+          "MK-NIAH": 100.0,
+          "MV-NIAH": 100.0,
+          "VT": 33.3,
+          "MT-T1": 100.0,
+          "MT-T2": 100.0
+        },
+        "overall_pct": 88.9,
+        "state_mib": 14.12,
+        "elapsed_s": 25.8
+      },
+      "PALIMPSEST-X2+SparseL3 (14.1MiB)": {
+        "tasks_pct": {
+          "S-NIAH": 100.0,
+          "MK-NIAH": 100.0,
+          "MV-NIAH": 100.0,
+          "VT": 33.3,
+          "MT-T1": 100.0,
+          "MT-T2": 100.0
+        },
+        "overall_pct": 88.9,
+        "state_mib": 14.05,
+        "elapsed_s": 27.4
+      },
+      "StreamingLLM (14.1MiB, W=496)": {
+        "tasks_pct": {
+          "S-NIAH": 0.0,
+          "MK-NIAH": 0.0,
+          "MV-NIAH": 0.0,
+          "VT": 0.0,
+          "MT-T1": 0.0,
+          "MT-T2": 0.0
+        },
+        "overall_pct": 0.0,
+        "state_mib": 14.16,
+        "elapsed_s": 12.2
+      },
+      "H2O-int8 (14.1MiB, K=830)": {
+        "tasks_pct": {
+          "S-NIAH": 0.0,
+          "MK-NIAH": 25.0,
+          "MV-NIAH": 0.0,
+          "VT": 0.0,
+          "MT-T1": 0.0,
+          "MT-T2": 0.0
+        },
+        "overall_pct": 4.2,
+        "state_mib": 14.09,
+        "elapsed_s": 15.3
+      },
+      "Stream-SnapKV-int8 (14.1MiB)": {
+        "tasks_pct": {
+          "S-NIAH": 20.0,
+          "MK-NIAH": 0.0,
+          "MV-NIAH": 0.0,
+          "VT": 0.0,
+          "MT-T1": 0.0,
+          "MT-T2": 0.0
+        },
+        "overall_pct": 3.3,
+        "state_mib": 14.09,
+        "elapsed_s": 15.5
+      },
+      "Stream-PyramidKV-int8 (14.1MiB)": {
+        "tasks_pct": {
+          "S-NIAH": 20.0,
+          "MK-NIAH": 0.0,
+          "MV-NIAH": 11.1,
+          "VT": 0.0,
+          "MT-T1": 0.0,
+          "MT-T2": 0.0
+        },
+        "overall_pct": 5.2,
+        "state_mib": 14.09,
+        "elapsed_s": 17.3
+      },
+      "Offline-SnapKV (O(T)->14MiB)": {
+        "tasks_pct": {
+          "S-NIAH": 100.0,
+          "MK-NIAH": 100.0,
+          "MV-NIAH": 100.0,
+          "VT": 33.3,
+          "MT-T1": 100.0,
+          "MT-T2": 100.0
+        },
+        "overall_pct": 88.9,
+        "state_mib": "O(T)_prefill_then_14MiB",
+        "elapsed_s": 13.7
+      },
+      "Offline-PyramidKV (O(T)->14MiB)": {
+        "tasks_pct": {
+          "S-NIAH": 100.0,
+          "MK-NIAH": 100.0,
+          "MV-NIAH": 100.0,
+          "VT": 33.3,
+          "MT-T1": 100.0,
+          "MT-T2": 100.0
+        },
+        "overall_pct": 88.9,
+        "state_mib": "O(T)_prefill_then_14MiB",
+        "elapsed_s": 13.8
+      }
+    },
+    "16384": {
+      "PALIMPSEST-X2 (14.1MiB)": {
+        "tasks_pct": {
+          "S-NIAH": 100.0,
+          "MK-NIAH": 25.0,
+          "MV-NIAH": 88.9,
+          "VT": 0.0,
+          "MT-T1": 50.0,
+          "MT-T2": 100.0
+        },
+        "overall_pct": 60.6,
+        "state_mib": 14.12,
+        "elapsed_s": 65.6
+      },
+      "PALIMPSEST-X2+SparseL3 (14.1MiB)": {
+        "tasks_pct": {
+          "S-NIAH": 100.0,
+          "MK-NIAH": 25.0,
+          "MV-NIAH": 88.9,
+          "VT": 0.0,
+          "MT-T1": 75.0,
+          "MT-T2": 100.0
+        },
+        "overall_pct": 64.8,
+        "state_mib": 14.05,
+        "elapsed_s": 73.8
+      },
+      "StreamingLLM (14.1MiB, W=496)": {
+        "tasks_pct": {
+          "S-NIAH": 0.0,
+          "MK-NIAH": 0.0,
+          "MV-NIAH": 0.0,
+          "VT": 0.0,
+          "MT-T1": 0.0,
+          "MT-T2": 0.0
+        },
+        "overall_pct": 0.0,
+        "state_mib": 14.16,
+        "elapsed_s": 42.2
+      },
+      "H2O-int8 (14.1MiB, K=830)": {
+        "tasks_pct": {
+          "S-NIAH": 0.0,
+          "MK-NIAH": 0.0,
+          "MV-NIAH": 0.0,
+          "VT": 0.0,
+          "MT-T1": 0.0,
+          "MT-T2": 0.0
+        },
+        "overall_pct": 0.0,
+        "state_mib": 14.09,
+        "elapsed_s": 52.4
+      },
+      "Stream-SnapKV-int8 (14.1MiB)": {
+        "tasks_pct": {
+          "S-NIAH": 0.0,
+          "MK-NIAH": 0.0,
+          "MV-NIAH": 0.0,
+          "VT": 0.0,
+          "MT-T1": 0.0,
+          "MT-T2": 0.0
+        },
+        "overall_pct": 0.0,
+        "state_mib": 14.09,
+        "elapsed_s": 50.1
+      },
+      "Stream-PyramidKV-int8 (14.1MiB)": {
+        "tasks_pct": {
+          "S-NIAH": 0.0,
+          "MK-NIAH": 0.0,
+          "MV-NIAH": 0.0,
+          "VT": 0.0,
+          "MT-T1": 0.0,
+          "MT-T2": 0.0
+        },
+        "overall_pct": 0.0,
+        "state_mib": 14.09,
+        "elapsed_s": 51.6
+      },
+      "Offline-SnapKV (O(T)->14MiB)": {
+        "tasks_pct": {
+          "S-NIAH": 80.0,
+          "MK-NIAH": 50.0,
+          "MV-NIAH": 66.7,
+          "VT": 0.0,
+          "MT-T1": 100.0,
+          "MT-T2": 100.0
+        },
+        "overall_pct": 66.1,
+        "state_mib": "O(T)_prefill_then_14MiB",
+        "elapsed_s": 78.9
+      },
+      "Offline-PyramidKV (O(T)->14MiB)": {
+        "tasks_pct": {
+          "S-NIAH": 80.0,
+          "MK-NIAH": 50.0,
+          "MV-NIAH": 55.6,
+          "VT": 0.0,
+          "MT-T1": 100.0,
+          "MT-T2": 75.0
+        },
+        "overall_pct": 60.1,
+        "state_mib": "O(T)_prefill_then_14MiB",
+        "elapsed_s": 90.2
+      }
+    },
+    "32768": {
+      "PALIMPSEST-X2 (14.1MiB)": {
+        "tasks_pct": {
+          "S-NIAH": 100.0,
+          "MK-NIAH": 25.0,
+          "MV-NIAH": 33.3,
+          "VT": 0.0,
+          "MT-T1": 50.0,
+          "MT-T2": 50.0
+        },
+        "overall_pct": 43.1,
+        "state_mib": 14.12,
+        "elapsed_s": 122.4
+      },
+      "PALIMPSEST-X2+SparseL3 (14.1MiB)": {
+        "tasks_pct": {
+          "S-NIAH": 100.0,
+          "MK-NIAH": 25.0,
+          "MV-NIAH": 11.1,
+          "VT": 0.0,
+          "MT-T1": 50.0,
+          "MT-T2": 50.0
+        },
+        "overall_pct": 39.4,
+        "state_mib": 14.05,
+        "elapsed_s": 141.4
+      },
+      "StreamingLLM (14.1MiB, W=496)": {
+        "tasks_pct": {
+          "S-NIAH": 0.0,
+          "MK-NIAH": 0.0,
+          "MV-NIAH": 0.0,
+          "VT": 0.0,
+          "MT-T1": 0.0,
+          "MT-T2": 0.0
+        },
+        "overall_pct": 0.0,
+        "state_mib": 14.16,
+        "elapsed_s": 90.6
+      },
+      "H2O-int8 (14.1MiB, K=830)": {
+        "tasks_pct": {
+          "S-NIAH": 0.0,
+          "MK-NIAH": 0.0,
+          "MV-NIAH": 0.0,
+          "VT": 0.0,
+          "MT-T1": 0.0,
+          "MT-T2": 0.0
+        },
+        "overall_pct": 0.0,
+        "state_mib": 14.09,
+        "elapsed_s": 163.1
+      },
+      "Stream-SnapKV-int8 (14.1MiB)": {
+        "tasks_pct": {
+          "S-NIAH": 0.0,
+          "MK-NIAH": 0.0,
+          "MV-NIAH": 0.0,
+          "VT": 0.0,
+          "MT-T1": 0.0,
+          "MT-T2": 0.0
+        },
+        "overall_pct": 0.0,
+        "state_mib": 14.09,
+        "elapsed_s": 95.8
+      },
+      "Stream-PyramidKV-int8 (14.1MiB)": {
+        "tasks_pct": {
+          "S-NIAH": 0.0,
+          "MK-NIAH": 0.0,
+          "MV-NIAH": 0.0,
+          "VT": 0.0,
+          "MT-T1": 0.0,
+          "MT-T2": 0.0
+        },
+        "overall_pct": 0.0,
+        "state_mib": 14.09,
+        "elapsed_s": 96.2
+      },
+      "Offline-SnapKV (O(T)->14MiB)": {
+        "tasks_pct": {
+          "S-NIAH": 80.0,
+          "MK-NIAH": 100.0,
+          "MV-NIAH": 100.0,
+          "VT": 0.0,
+          "MT-T1": 75.0,
+          "MT-T2": 50.0
+        },
+        "overall_pct": 67.5,
+        "state_mib": "O(T)_prefill_then_14MiB",
+        "elapsed_s": 244.1
+      },
+      "Offline-PyramidKV (O(T)->14MiB)": {
+        "tasks_pct": {
+          "S-NIAH": 80.0,
+          "MK-NIAH": 100.0,
+          "MV-NIAH": 100.0,
+          "VT": 0.0,
+          "MT-T1": 75.0,
+          "MT-T2": 75.0
+        },
+        "overall_pct": 71.7,
+        "state_mib": "O(T)_prefill_then_14MiB",
+        "elapsed_s": 252.7
+      }
+    },
+    "65536": {
+      "PALIMPSEST-X2 (14.1MiB)": {
+        "tasks_pct": {
+          "S-NIAH": 80.0,
+          "MK-NIAH": 0.0,
+          "MT-T1": 50.0,
+          "MT-T2": 50.0
+        },
+        "overall_pct": 45.0,
+        "state_mib": 14.12,
+        "elapsed_s": 174.3
+      },
+      "PALIMPSEST-X2+SparseL3 (14.1MiB)": {
+        "tasks_pct": {
+          "S-NIAH": 60.0,
+          "MK-NIAH": 0.0,
+          "MT-T1": 50.0,
+          "MT-T2": 50.0
+        },
+        "overall_pct": 40.0,
+        "state_mib": 14.05,
+        "elapsed_s": 136.4
+      },
+      "StreamingLLM (14.1MiB, W=496)": {
+        "tasks_pct": {
+          "S-NIAH": 0.0,
+          "MK-NIAH": 0.0,
+          "MT-T1": 0.0,
+          "MT-T2": 0.0
+        },
+        "overall_pct": 0.0,
+        "state_mib": 14.16,
+        "elapsed_s": 84.1
+      },
+      "H2O-int8 (14.1MiB, K=830)": {
+        "tasks_pct": {
+          "S-NIAH": 0.0,
+          "MK-NIAH": 0.0,
+          "MT-T1": 0.0,
+          "MT-T2": 0.0
+        },
+        "overall_pct": 0.0,
+        "state_mib": 14.09,
+        "elapsed_s": 101.6
+      },
+      "Stream-SnapKV-int8 (14.1MiB)": {
+        "tasks_pct": {
+          "S-NIAH": 0.0,
+          "MK-NIAH": 0.0,
+          "MT-T1": 0.0,
+          "MT-T2": 0.0
+        },
+        "overall_pct": 0.0,
+        "state_mib": 14.09,
+        "elapsed_s": 117.1
+      },
+      "Stream-PyramidKV-int8 (14.1MiB)": {
+        "tasks_pct": {
+          "S-NIAH": 0.0,
+          "MK-NIAH": 0.0,
+          "MT-T1": 0.0,
+          "MT-T2": 0.0
+        },
+        "overall_pct": 0.0,
+        "state_mib": 14.09,
+        "elapsed_s": 132.0
+      }
+    }
+  }
+}

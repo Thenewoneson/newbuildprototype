@@ -1,0 +1,1676 @@
+{
+  "benchmark": "horizonkv_ruler_longbench_v2",
+  "version": "0.9.0",
+  "git_sha": "847dcc0",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.5",
+  "native": {
+    "loaded": true,
+    "backend": "zig",
+    "version": 600,
+    "simd": true,
+    "aead": true,
+    "radix": true,
+    "radix_abi": 1,
+    "wht": true,
+    "wht_abi": 1,
+    "eps": true,
+    "eps_abi": 1
+  },
+  "source_fingerprints": {
+    "scripts/58_bench_ruler_longbench_v2.py": "75115e6d0248482c",
+    "horizonkv/attach.py": "e98fab0c1be6da1e",
+    "horizonkv/gqa_cache.py": "3e7bb641a141b66c",
+    "horizonkv/mla.py": "de9835039529df5d",
+    "palimpsest/mlx_x0/l4_archive.py": "cdb5cc468a8ab3a6",
+    "palimpsest/mlx_x0/qwen4_hkv.py": "c574982ce094db86"
+  },
+  "suite": "both",
+  "ruler_lengths": [
+    32768
+  ],
+  "ruler_tasks": [
+    "niah_multikey_2",
+    "niah_multivalue",
+    "niah_multiquery",
+    "vt",
+    "cwe"
+  ],
+  "ruler_samples_per_task": 2,
+  "lb2_samples_per_domain": 2,
+  "models": [
+    {
+      "model_id": "mlx-community/DeepSeek-Coder-V2-Lite-Instruct-4bit-mlx",
+      "family": "mla",
+      "arms": {
+        "stock_full_kv": {
+          "config": {
+            "q_chunk": 1024
+          },
+          "ruler": [
+            {
+              "task": "niah_multikey_2",
+              "target_tokens": 32768,
+              "sample_idx": 0,
+              "depths": [
+                0.1
+              ],
+              "gold": [
+                "5964191"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 31403,
+              "gen_tokens": 9,
+              "prefill_s": 46.461,
+              "prefill_tps": 675.9,
+              "decode_tps": 12.34,
+              "peak_gpu_gib": 19.956,
+              "prediction": "5964191",
+              "gpu_kv_mib": 8302.5,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "task": "niah_multikey_2",
+              "target_tokens": 32768,
+              "sample_idx": 1,
+              "depths": [
+                0.35
+              ],
+              "gold": [
+                "2792658"
+              ],
+              "score": 0.0,
+              "prompt_tokens": 32552,
+              "gen_tokens": 9,
+              "prefill_s": 38.962,
+              "prefill_tps": 835.5,
+              "decode_tps": 24.03,
+              "peak_gpu_gib": 20.34,
+              "prediction": "5423296",
+              "gpu_kv_mib": 8640.0,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "task": "niah_multivalue",
+              "target_tokens": 32768,
+              "sample_idx": 0,
+              "depths": [
+                0.12,
+                0.37,
+                0.62,
+                0.87
+              ],
+              "gold": [
+                "5258825",
+                "6589727",
+                "8406537",
+                "5445391"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 32755,
+              "gen_tokens": 36,
+              "prefill_s": 34.836,
+              "prefill_tps": 940.3,
+              "decode_tps": 18.69,
+              "peak_gpu_gib": 25.372,
+              "prediction": "5258825, 6589727, 5445391, 8406537",
+              "gpu_kv_mib": 8707.5,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "task": "niah_multivalue",
+              "target_tokens": 32768,
+              "sample_idx": 1,
+              "depths": [
+                0.12,
+                0.37,
+                0.62,
+                0.87
+              ],
+              "gold": [
+                "7698924",
+                "5809397",
+                "6881837",
+                "9163043"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 32760,
+              "gen_tokens": 58,
+              "prefill_s": 27.725,
+              "prefill_tps": 1181.6,
+              "decode_tps": 21.48,
+              "peak_gpu_gib": 25.373,
+              "prediction": "The special magic numbers for pebble-beacon-29 mentioned in the provided text are: 7698924, 5809397, 6881837, and 9163043.",
+              "gpu_kv_mib": 8707.5,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "task": "niah_multiquery",
+              "target_tokens": 32768,
+              "sample_idx": 0,
+              "depths": [
+                0.15,
+                0.4,
+                0.65,
+                0.88
+              ],
+              "gold": [
+                "7415782",
+                "1335290",
+                "1228327",
+                "2554944"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 32746,
+              "gen_tokens": 36,
+              "prefill_s": 28.048,
+              "prefill_tps": 1167.5,
+              "decode_tps": 12.39,
+              "peak_gpu_gib": 25.369,
+              "prediction": "7415782, 1335290, 1228327, 2554944",
+              "gpu_kv_mib": 8707.5,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "task": "niah_multiquery",
+              "target_tokens": 32768,
+              "sample_idx": 1,
+              "depths": [
+                0.15,
+                0.4,
+                0.65,
+                0.88
+              ],
+              "gold": [
+                "5539490",
+                "9387973",
+                "7009854",
+                "1752734"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 32750,
+              "gen_tokens": 36,
+              "prefill_s": 27.134,
+              "prefill_tps": 1207.0,
+              "decode_tps": 29.83,
+              "peak_gpu_gib": 25.369,
+              "prediction": "5539490, 9387973, 7009854, 1752734",
+              "gpu_kv_mib": 8707.5,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "task": "vt",
+              "target_tokens": 32768,
+              "sample_idx": 0,
+              "depths": [
+                0.1,
+                0.34,
+                0.6,
+                0.84
+              ],
+              "gold": [
+                "ZTMZB",
+                "QSCCC",
+                "KJDGJ",
+                "LJLKC"
+              ],
+              "score": 0.5,
+              "prompt_tokens": 32746,
+              "gen_tokens": 96,
+              "prefill_s": 25.869,
+              "prefill_tps": 1265.8,
+              "decode_tps": 35.99,
+              "peak_gpu_gib": 25.368,
+              "prediction": "ZTMZB, GKQZT, ZUSSG, QSCCC, NXZRA, SSBDG, ZUSSG, GKQZT, ZUSSG, GKQZT, ZUSSG, GKQZT, ZUSSG, GKQZT, ZUSSG, GKQZT, ZUSSG, GKQZT, ZU",
+              "gpu_kv_mib": 8707.5,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "task": "vt",
+              "target_tokens": 32768,
+              "sample_idx": 1,
+              "depths": [
+                0.1,
+                0.34,
+                0.6,
+                0.84
+              ],
+              "gold": [
+                "UCGKV",
+                "MYBDW",
+                "DDCKF",
+                "KZFNY"
+              ],
+              "score": 0.75,
+              "prompt_tokens": 32761,
+              "gen_tokens": 96,
+              "prefill_s": 27.08,
+              "prefill_tps": 1209.8,
+              "decode_tps": 26.42,
+              "peak_gpu_gib": 25.371,
+              "prediction": "UCGKV, BJYVN, RTCPY, VQPJM, DDCKF, MYBDW, HCAJN, RTPXT, XVLAT, SJZGJ, JQMEJ, BJYVN, RTCPY, VQPJM, XVLAT, BJYVN, RTCPY, VQPJM, XVLAT, BJYVN, RTCPY, VQPJM, XVLAT, BJYVN, RT",
+              "gpu_kv_mib": 8707.5,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "task": "cwe",
+              "target_tokens": 32768,
+              "sample_idx": 0,
+              "depths": [],
+              "gold": [
+                "cw0_matrix",
+                "cw0_orchard",
+                "cw0_helmet",
+                "cw0_turbine",
+                "cw0_falcon",
+                "cw0_compass",
+                "cw0_horizon",
+                "cw0_ingot",
+                "cw0_warden",
+                "cw0_delta"
+              ],
+              "score": 0.0,
+              "prompt_tokens": 33390,
+              "gen_tokens": 120,
+              "prefill_s": 29.986,
+              "prefill_tps": 1113.5,
+              "decode_tps": 39.78,
+              "peak_gpu_gib": 20.725,
+              "prediction": "To determine the 10 most common words in the list, I will follow these steps:\n\n1. Remove duplicates from the list to avoid counting each word multiple times.\n2. Count the frequency of each word in the list.\n3. Sort the words by frequency in descending order.\n4. Select the top 10 most frequent words.\n\nPerforming these steps, the 10 most common words in the list are:\n\n1. rw0_01276\n2. rw0_01985\n3. rw",
+              "gpu_kv_mib": 8842.5,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "task": "cwe",
+              "target_tokens": 32768,
+              "sample_idx": 1,
+              "depths": [],
+              "gold": [
+                "cw1_glacier",
+                "cw1_keystone",
+                "cw1_turbine",
+                "cw1_quarry",
+                "cw1_zenith",
+                "cw1_summit",
+                "cw1_junction",
+                "cw1_island",
+                "cw1_beacon",
+                "cw1_ingot"
+              ],
+              "score": 0.0,
+              "prompt_tokens": 33450,
+              "gen_tokens": 120,
+              "prefill_s": 31.452,
+              "prefill_tps": 1063.5,
+              "decode_tps": 28.18,
+              "peak_gpu_gib": 25.703,
+              "prediction": "To determine the 10 most common words in the list, I will follow these steps:\n\n1. Remove the prefixes (e.g., \"rw1_\", \"cw1_\") from each word to isolate the actual words.\n2. Count the frequency of each word in the list.\n3. Sort the words by their frequency in descending order.\n4. Select the top 10 most common words.\n\nPerforming these steps:\n\n1. Removing prefixes:\n   - rw1_01516 becomes 0151",
+              "gpu_kv_mib": 8910.0,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            }
+          ],
+          "ruler_summary": {
+            "32768": {
+              "overall_pct": 62.5,
+              "by_task_pct": {
+                "niah_multikey_2": 50.0,
+                "niah_multivalue": 100.0,
+                "niah_multiquery": 100.0,
+                "vt": 62.5,
+                "cwe": 0.0
+              },
+              "mean_gpu_kv_mib": 8694.0,
+              "mean_l4_host_mib": 0.0,
+              "mean_l4_nvme_mib": 0.0,
+              "mean_prefill_tps": 1066.0,
+              "mean_decode_tps": 24.91,
+              "max_peak_gpu_gib": 25.703
+            }
+          },
+          "longbench_v2": [
+            {
+              "_id": "6708a096bb02136c067d1789",
+              "domain": "Code Repository Understanding",
+              "difficulty": "easy",
+              "gold": "D",
+              "extracted": "B",
+              "correct": false,
+              "prompt_tokens": 31908,
+              "gen_tokens": 8,
+              "prefill_s": 28.298,
+              "prefill_tps": 1127.6,
+              "decode_tps": 49.55,
+              "peak_gpu_gib": 20.357,
+              "prediction": "The correct answer is (B)",
+              "gpu_kv_mib": 8437.5,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "_id": "66f3ad93821e116aacb2e29f",
+              "domain": "Code Repository Understanding",
+              "difficulty": "hard",
+              "gold": "C",
+              "extracted": "A",
+              "correct": false,
+              "prompt_tokens": 39412,
+              "gen_tokens": 8,
+              "prefill_s": 43.43,
+              "prefill_tps": 907.5,
+              "decode_tps": 34.65,
+              "peak_gpu_gib": 23.125,
+              "prediction": "The correct answer is (A)",
+              "gpu_kv_mib": 10395.0,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "_id": "66f9625fbb02136c067c5456",
+              "domain": "Long In-context Learning",
+              "difficulty": "easy",
+              "gold": "B",
+              "extracted": "B",
+              "correct": true,
+              "prompt_tokens": 13706,
+              "gen_tokens": 16,
+              "prefill_s": 6.413,
+              "prefill_tps": 2137.1,
+              "decode_tps": 66.7,
+              "peak_gpu_gib": 13.415,
+              "prediction": "The correct answer is (B) Begin the proofreading and annotation step.",
+              "gpu_kv_mib": 3645.0,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "_id": "66f2aac2821e116aacb2a9de",
+              "domain": "Long In-context Learning",
+              "difficulty": "hard",
+              "gold": "B",
+              "extracted": "D",
+              "correct": false,
+              "prompt_tokens": 17534,
+              "gen_tokens": 32,
+              "prefill_s": 10.102,
+              "prefill_tps": 1735.6,
+              "decode_tps": 36.19,
+              "peak_gpu_gib": 14.954,
+              "prediction": "The correct answer is (D) Update the firmware to the latest version and lower the speed settings in Wheeled Mode to reduce the likelihood of sensor errors.",
+              "gpu_kv_mib": 4657.5,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "_id": "66ed2c87821e116aacb1f149",
+              "domain": "Long Structured Data Understanding",
+              "difficulty": "easy",
+              "gold": "A",
+              "extracted": "D",
+              "correct": false,
+              "prompt_tokens": 19933,
+              "gen_tokens": 38,
+              "prefill_s": 11.774,
+              "prefill_tps": 1693.0,
+              "decode_tps": 24.14,
+              "peak_gpu_gib": 18.681,
+              "prediction": "The correct answer is (D) Based on Table 1 in the provided document, we cannot conclude that people who identify as LGBT+ suffer less from bullying as their annual income increases.",
+              "gpu_kv_mib": 5332.5,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "_id": "671b08c8bb02136c067d4e19",
+              "domain": "Long-dialogue History Understanding",
+              "difficulty": "easy",
+              "gold": "C",
+              "extracted": "B",
+              "correct": false,
+              "prompt_tokens": 29904,
+              "gen_tokens": 11,
+              "prefill_s": 35.377,
+              "prefill_tps": 845.3,
+              "decode_tps": 23.12,
+              "peak_gpu_gib": 19.542,
+              "prediction": "The correct answer is (B) player_3",
+              "gpu_kv_mib": 7897.5,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "_id": "6719bc01bb02136c067d43fa",
+              "domain": "Long-dialogue History Understanding",
+              "difficulty": "hard",
+              "gold": "D",
+              "extracted": "A",
+              "correct": false,
+              "prompt_tokens": 27824,
+              "gen_tokens": 11,
+              "prefill_s": 37.109,
+              "prefill_tps": 749.8,
+              "decode_tps": 18.09,
+              "peak_gpu_gib": 18.782,
+              "prediction": "The correct answer is (A) player_0",
+              "gpu_kv_mib": 7357.5,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "_id": "66f37eb9821e116aacb2d295",
+              "domain": "Multi-Document QA",
+              "difficulty": "easy",
+              "gold": "B",
+              "extracted": "D",
+              "correct": false,
+              "prompt_tokens": 10701,
+              "gen_tokens": 34,
+              "prefill_s": 4.673,
+              "prefill_tps": 2290.1,
+              "decode_tps": 34.56,
+              "peak_gpu_gib": 12.451,
+              "prediction": "The correct answer is (D) The interest in fetal life trumped the pregnant woman's interest in abortion, so the Supreme Court overturned Roe v. Wade.",
+              "gpu_kv_mib": 2835.0,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "_id": "66ec356a821e116aacb1c22b",
+              "domain": "Multi-Document QA",
+              "difficulty": "hard",
+              "gold": "C",
+              "extracted": "A",
+              "correct": false,
+              "prompt_tokens": 11372,
+              "gen_tokens": 26,
+              "prefill_s": 4.888,
+              "prefill_tps": 2326.5,
+              "decode_tps": 63.14,
+              "peak_gpu_gib": 12.645,
+              "prediction": "The correct answer is (A) The truthfulness of the parties' intent in entering into the contract is of paramount importance.",
+              "gpu_kv_mib": 3037.5,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "_id": "66ec25a5821e116aacb1b5d1",
+              "domain": "Single-Document QA",
+              "difficulty": "easy",
+              "gold": "C",
+              "extracted": "B",
+              "correct": false,
+              "prompt_tokens": 15088,
+              "gen_tokens": 8,
+              "prefill_s": 7.908,
+              "prefill_tps": 1908.0,
+              "decode_tps": 51.53,
+              "peak_gpu_gib": 13.877,
+              "prediction": "The correct answer is (B)",
+              "gpu_kv_mib": 3982.5,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "_id": "66f91f2cbb02136c067c4b1e",
+              "domain": "Single-Document QA",
+              "difficulty": "hard",
+              "gold": "B",
+              "extracted": "A",
+              "correct": false,
+              "prompt_tokens": 13191,
+              "gen_tokens": 31,
+              "prefill_s": 5.999,
+              "prefill_tps": 2198.9,
+              "decode_tps": 54.01,
+              "peak_gpu_gib": 13.211,
+              "prediction": "The correct answer is (A) Matthew and Marilla ask Mrs. Spencer to pick a boy. But Mrs. Spencer want to pick a girl.",
+              "gpu_kv_mib": 3510.0,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            }
+          ],
+          "longbench_v2_summary": {
+            "correct": 1,
+            "total": 11,
+            "acc_pct": 9.09,
+            "by_domain": {
+              "Code Repository Understanding": {
+                "correct": 0,
+                "total": 2,
+                "acc_pct": 0.0
+              },
+              "Long In-context Learning": {
+                "correct": 1,
+                "total": 2,
+                "acc_pct": 50.0
+              },
+              "Long Structured Data Understanding": {
+                "correct": 0,
+                "total": 1,
+                "acc_pct": 0.0
+              },
+              "Long-dialogue History Understanding": {
+                "correct": 0,
+                "total": 2,
+                "acc_pct": 0.0
+              },
+              "Multi-Document QA": {
+                "correct": 0,
+                "total": 2,
+                "acc_pct": 0.0
+              },
+              "Single-Document QA": {
+                "correct": 0,
+                "total": 2,
+                "acc_pct": 0.0
+              }
+            },
+            "mean_prompt_tokens": 20961.2,
+            "mean_gpu_kv_mib": 5553.41,
+            "mean_l4_host_mib": 0.0,
+            "mean_l4_nvme_mib": 0.0,
+            "mean_prefill_tps": 1629.0,
+            "mean_decode_tps": 41.43
+          }
+        },
+        "hkv_drop_int8": {
+          "config": {
+            "l4_frac": 1.0,
+            "hot_window": 512,
+            "l2_slots": 256,
+            "refresh_interval": 16,
+            "cold_quant": "int8",
+            "value_residual": false,
+            "prefill_mode": "layerwise"
+          },
+          "ruler": [
+            {
+              "task": "niah_multikey_2",
+              "target_tokens": 32768,
+              "sample_idx": 0,
+              "depths": [
+                0.1
+              ],
+              "gold": [
+                "5964191"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 31403,
+              "gen_tokens": 9,
+              "prefill_s": 53.203,
+              "prefill_tps": 590.2,
+              "decode_tps": 6.65,
+              "peak_gpu_gib": 13.746,
+              "prediction": "5964191",
+              "gpu_kv_mib": 49.6,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 521.81
+            },
+            {
+              "task": "niah_multikey_2",
+              "target_tokens": 32768,
+              "sample_idx": 1,
+              "depths": [
+                0.35
+              ],
+              "gold": [
+                "2792658"
+              ],
+              "score": 0.0,
+              "prompt_tokens": 32552,
+              "gen_tokens": 8,
+              "prefill_s": 54.151,
+              "prefill_tps": 601.1,
+              "decode_tps": 6.17,
+              "peak_gpu_gib": 13.264,
+              "prediction": "452020",
+              "gpu_kv_mib": 52.33,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 541.0
+            },
+            {
+              "task": "niah_multivalue",
+              "target_tokens": 32768,
+              "sample_idx": 0,
+              "depths": [
+                0.12,
+                0.37,
+                0.62,
+                0.87
+              ],
+              "gold": [
+                "5258825",
+                "6589727",
+                "8406537",
+                "5445391"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 32755,
+              "gen_tokens": 36,
+              "prefill_s": 53.805,
+              "prefill_tps": 608.8,
+              "decode_tps": 11.84,
+              "peak_gpu_gib": 13.619,
+              "prediction": "5258825, 6589727, 5445391, 8406537",
+              "gpu_kv_mib": 41.01,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 545.06
+            },
+            {
+              "task": "niah_multivalue",
+              "target_tokens": 32768,
+              "sample_idx": 1,
+              "depths": [
+                0.12,
+                0.37,
+                0.62,
+                0.87
+              ],
+              "gold": [
+                "7698924",
+                "5809397",
+                "6881837",
+                "9163043"
+              ],
+              "score": 0.75,
+              "prompt_tokens": 32760,
+              "gen_tokens": 58,
+              "prefill_s": 52.961,
+              "prefill_tps": 618.6,
+              "decode_tps": 15.69,
+              "peak_gpu_gib": 13.289,
+              "prediction": "The special magic numbers for pebble-beacon-29 mentioned in the provided text are: 7698987, 6881837, 5809397, and 9163043.",
+              "gpu_kv_mib": 40.17,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 545.6
+            },
+            {
+              "task": "niah_multiquery",
+              "target_tokens": 32768,
+              "sample_idx": 0,
+              "depths": [
+                0.15,
+                0.4,
+                0.65,
+                0.88
+              ],
+              "gold": [
+                "7415782",
+                "1335290",
+                "1228327",
+                "2554944"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 32746,
+              "gen_tokens": 36,
+              "prefill_s": 42.361,
+              "prefill_tps": 773.0,
+              "decode_tps": 25.86,
+              "peak_gpu_gib": 11.6,
+              "prediction": "7415782, 1335290, 1228327, 2554944",
+              "gpu_kv_mib": 41.73,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 544.79
+            },
+            {
+              "task": "niah_multiquery",
+              "target_tokens": 32768,
+              "sample_idx": 1,
+              "depths": [
+                0.15,
+                0.4,
+                0.65,
+                0.88
+              ],
+              "gold": [
+                "5539490",
+                "9387973",
+                "7009854",
+                "1752734"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 32750,
+              "gen_tokens": 36,
+              "prefill_s": 34.962,
+              "prefill_tps": 936.7,
+              "decode_tps": 25.53,
+              "peak_gpu_gib": 11.61,
+              "prediction": "5539490, 9387973, 7009854, 1752734",
+              "gpu_kv_mib": 41.82,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 545.06
+            },
+            {
+              "task": "vt",
+              "target_tokens": 32768,
+              "sample_idx": 0,
+              "depths": [
+                0.1,
+                0.34,
+                0.6,
+                0.84
+              ],
+              "gold": [
+                "ZTMZB",
+                "QSCCC",
+                "KJDGJ",
+                "LJLKC"
+              ],
+              "score": 0.25,
+              "prompt_tokens": 32746,
+              "gen_tokens": 96,
+              "prefill_s": 35.261,
+              "prefill_tps": 928.7,
+              "decode_tps": 27.87,
+              "peak_gpu_gib": 11.6,
+              "prediction": "ZTMZB, NXZRA, GEDJZ, ZUSSG, SSBDG, ZUSSG, SSBDG, ZUSSG, SSBDG, ZUSSG, SSBDG, ZUSSG, SSBDG, ZUSSG, SSBDG, ZUSSG, SSBDG, ZUSSG, SSBDG, ZUSSG, SSBDG, Z",
+              "gpu_kv_mib": 47.31,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 545.87
+            },
+            {
+              "task": "vt",
+              "target_tokens": 32768,
+              "sample_idx": 1,
+              "depths": [
+                0.1,
+                0.34,
+                0.6,
+                0.84
+              ],
+              "gold": [
+                "UCGKV",
+                "MYBDW",
+                "DDCKF",
+                "KZFNY"
+              ],
+              "score": 0.25,
+              "prompt_tokens": 32761,
+              "gen_tokens": 8,
+              "prefill_s": 34.846,
+              "prefill_tps": 940.2,
+              "decode_tps": 17.64,
+              "peak_gpu_gib": 11.645,
+              "prediction": "UCGKV, BJYVN",
+              "gpu_kv_mib": 38.29,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 544.79
+            },
+            {
+              "task": "cwe",
+              "target_tokens": 32768,
+              "sample_idx": 0,
+              "depths": [],
+              "gold": [
+                "cw0_matrix",
+                "cw0_orchard",
+                "cw0_helmet",
+                "cw0_turbine",
+                "cw0_falcon",
+                "cw0_compass",
+                "cw0_horizon",
+                "cw0_ingot",
+                "cw0_warden",
+                "cw0_delta"
+              ],
+              "score": 0.0,
+              "prompt_tokens": 33390,
+              "gen_tokens": 120,
+              "prefill_s": 35.375,
+              "prefill_tps": 943.9,
+              "decode_tps": 26.46,
+              "peak_gpu_gib": 11.643,
+              "prediction": "To determine the 10 most common words in the list, I will follow these steps:\n\n1. Remove duplicates from the list.\n2. Count the frequency of each word.\n3. Sort the words by frequency in descending order.\n4. Select the top 10 most common words.\n\nPerforming these steps, the 10 most common words in the list are:\n\n1. rw0_01276\n2. rw0_01985\n3. rw0_01353\n4.",
+              "gpu_kv_mib": 49.48,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 557.23
+            },
+            {
+              "task": "cwe",
+              "target_tokens": 32768,
+              "sample_idx": 1,
+              "depths": [],
+              "gold": [
+                "cw1_glacier",
+                "cw1_keystone",
+                "cw1_turbine",
+                "cw1_quarry",
+                "cw1_zenith",
+                "cw1_summit",
+                "cw1_junction",
+                "cw1_island",
+                "cw1_beacon",
+                "cw1_ingot"
+              ],
+              "score": 0.0,
+              "prompt_tokens": 33450,
+              "gen_tokens": 120,
+              "prefill_s": 35.513,
+              "prefill_tps": 941.9,
+              "decode_tps": 26.23,
+              "peak_gpu_gib": 11.644,
+              "prediction": "To determine the 10 most common words in the list, I will follow these steps:\n\n1. Remove duplicates from the list to avoid counting each word multiple times.\n2. Count the frequency of each word in the list.\n3. Sort the words by their frequency in descending order.\n4. Select the top 10 most frequent words.\n\nPerforming these steps, the 10 most common words in the list are:\n\n1. rw1_01516\n2. rw1_00295\n3.",
+              "gpu_kv_mib": 50.32,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 558.31
+            }
+          ],
+          "ruler_summary": {
+            "32768": {
+              "overall_pct": 52.5,
+              "by_task_pct": {
+                "niah_multikey_2": 50.0,
+                "niah_multivalue": 87.5,
+                "niah_multiquery": 100.0,
+                "vt": 25.0,
+                "cwe": 0.0
+              },
+              "mean_gpu_kv_mib": 45.21,
+              "mean_l4_host_mib": 0.0,
+              "mean_l4_nvme_mib": 544.95,
+              "mean_prefill_tps": 788.3,
+              "mean_decode_tps": 18.99,
+              "max_peak_gpu_gib": 13.746
+            }
+          },
+          "longbench_v2": [
+            {
+              "_id": "6708a096bb02136c067d1789",
+              "domain": "Code Repository Understanding",
+              "difficulty": "easy",
+              "gold": "D",
+              "extracted": "B",
+              "correct": false,
+              "prompt_tokens": 31908,
+              "gen_tokens": 8,
+              "prefill_s": 32.75,
+              "prefill_tps": 974.3,
+              "decode_tps": 17.92,
+              "peak_gpu_gib": 11.553,
+              "prediction": "The correct answer is (B)",
+              "gpu_kv_mib": 46.55,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 530.19
+            },
+            {
+              "_id": "66f3ad93821e116aacb2e29f",
+              "domain": "Code Repository Understanding",
+              "difficulty": "hard",
+              "gold": "C",
+              "extracted": "A",
+              "correct": false,
+              "prompt_tokens": 39412,
+              "gen_tokens": 8,
+              "prefill_s": 50.784,
+              "prefill_tps": 776.1,
+              "decode_tps": 17.63,
+              "peak_gpu_gib": 12.259,
+              "prediction": "The correct answer is (A)",
+              "gpu_kv_mib": 45.18,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 656.99
+            },
+            {
+              "_id": "66f9625fbb02136c067c5456",
+              "domain": "Long In-context Learning",
+              "difficulty": "easy",
+              "gold": "B",
+              "extracted": "B",
+              "correct": true,
+              "prompt_tokens": 13706,
+              "gen_tokens": 16,
+              "prefill_s": 8.377,
+              "prefill_tps": 1636.1,
+              "decode_tps": 24.47,
+              "peak_gpu_gib": 9.734,
+              "prediction": "The correct answer is (B) Begin the proofreading and annotation step.",
+              "gpu_kv_mib": 45.01,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 222.78
+            },
+            {
+              "_id": "66f2aac2821e116aacb2a9de",
+              "domain": "Long In-context Learning",
+              "difficulty": "hard",
+              "gold": "B",
+              "extracted": "D",
+              "correct": false,
+              "prompt_tokens": 17534,
+              "gen_tokens": 32,
+              "prefill_s": 12.305,
+              "prefill_tps": 1424.9,
+              "decode_tps": 26.87,
+              "peak_gpu_gib": 10.128,
+              "prediction": "The correct answer is (D) Update the firmware to the latest version and lower the speed settings in Wheeled Mode to reduce the likelihood of sensor errors.",
+              "gpu_kv_mib": 52.53,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 287.67
+            },
+            {
+              "_id": "66ed2c87821e116aacb1f149",
+              "domain": "Long Structured Data Understanding",
+              "difficulty": "easy",
+              "gold": "A",
+              "extracted": "D",
+              "correct": false,
+              "prompt_tokens": 19933,
+              "gen_tokens": 38,
+              "prefill_s": 15.329,
+              "prefill_tps": 1300.3,
+              "decode_tps": 23.68,
+              "peak_gpu_gib": 10.355,
+              "prediction": "The correct answer is (D) Based on Table 1 in the provided document, we cannot conclude that people who identify as LGBT+ suffer less from bullying as their annual income increases.",
+              "gpu_kv_mib": 52.26,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 328.5
+            },
+            {
+              "_id": "671b08c8bb02136c067d4e19",
+              "domain": "Long-dialogue History Understanding",
+              "difficulty": "easy",
+              "gold": "C",
+              "extracted": "C",
+              "correct": true,
+              "prompt_tokens": 29904,
+              "gen_tokens": 11,
+              "prefill_s": 30.461,
+              "prefill_tps": 981.7,
+              "decode_tps": 21.34,
+              "peak_gpu_gib": 11.337,
+              "prediction": "The correct answer is (C) player_5",
+              "gpu_kv_mib": 48.36,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 496.39
+            },
+            {
+              "_id": "6719bc01bb02136c067d43fa",
+              "domain": "Long-dialogue History Understanding",
+              "difficulty": "hard",
+              "gold": "D",
+              "extracted": "A",
+              "correct": false,
+              "prompt_tokens": 27824,
+              "gen_tokens": 11,
+              "prefill_s": 26.783,
+              "prefill_tps": 1038.9,
+              "decode_tps": 22.05,
+              "peak_gpu_gib": 11.15,
+              "prediction": "The correct answer is (A) player_0",
+              "gpu_kv_mib": 46.06,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 461.25
+            },
+            {
+              "_id": "66f37eb9821e116aacb2d295",
+              "domain": "Multi-Document QA",
+              "difficulty": "easy",
+              "gold": "B",
+              "extracted": "D",
+              "correct": false,
+              "prompt_tokens": 10701,
+              "gen_tokens": 34,
+              "prefill_s": 5.851,
+              "prefill_tps": 1829.0,
+              "decode_tps": 26.39,
+              "peak_gpu_gib": 9.441,
+              "prediction": "The correct answer is (D) The interest in fetal life trumped the pregnant woman's interest in abortion, so the Supreme Court overturned Roe v. Wade.",
+              "gpu_kv_mib": 41.77,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 172.22
+            },
+            {
+              "_id": "66ec356a821e116aacb1c22b",
+              "domain": "Multi-Document QA",
+              "difficulty": "hard",
+              "gold": "C",
+              "extracted": "A",
+              "correct": false,
+              "prompt_tokens": 11372,
+              "gen_tokens": 26,
+              "prefill_s": 6.172,
+              "prefill_tps": 1842.5,
+              "decode_tps": 27.8,
+              "peak_gpu_gib": 9.54,
+              "prediction": "The correct answer is (A) The truthfulness of the parties' intent in entering into the contract is of paramount importance.",
+              "gpu_kv_mib": 48.86,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 183.58
+            },
+            {
+              "_id": "66ec25a5821e116aacb1b5d1",
+              "domain": "Single-Document QA",
+              "difficulty": "easy",
+              "gold": "C",
+              "extracted": "B",
+              "correct": false,
+              "prompt_tokens": 15088,
+              "gen_tokens": 8,
+              "prefill_s": 9.726,
+              "prefill_tps": 1551.4,
+              "decode_tps": 19.76,
+              "peak_gpu_gib": 9.85,
+              "prediction": "The correct answer is (B)",
+              "gpu_kv_mib": 46.46,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 246.03
+            },
+            {
+              "_id": "66f91f2cbb02136c067c4b1e",
+              "domain": "Single-Document QA",
+              "difficulty": "hard",
+              "gold": "B",
+              "extracted": "A",
+              "correct": false,
+              "prompt_tokens": 13191,
+              "gen_tokens": 31,
+              "prefill_s": 7.959,
+              "prefill_tps": 1657.3,
+              "decode_tps": 17.93,
+              "peak_gpu_gib": 9.639,
+              "prediction": "The correct answer is (A) Matthew and Marilla ask Mrs. Spencer to pick a boy. But Mrs. Spencer want to pick a girl.",
+              "gpu_kv_mib": 48.93,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 214.4
+            }
+          ],
+          "longbench_v2_summary": {
+            "correct": 2,
+            "total": 11,
+            "acc_pct": 18.18,
+            "by_domain": {
+              "Code Repository Understanding": {
+                "correct": 0,
+                "total": 2,
+                "acc_pct": 0.0
+              },
+              "Long In-context Learning": {
+                "correct": 1,
+                "total": 2,
+                "acc_pct": 50.0
+              },
+              "Long Structured Data Understanding": {
+                "correct": 0,
+                "total": 1,
+                "acc_pct": 0.0
+              },
+              "Long-dialogue History Understanding": {
+                "correct": 1,
+                "total": 2,
+                "acc_pct": 50.0
+              },
+              "Multi-Document QA": {
+                "correct": 0,
+                "total": 2,
+                "acc_pct": 0.0
+              },
+              "Single-Document QA": {
+                "correct": 0,
+                "total": 2,
+                "acc_pct": 0.0
+              }
+            },
+            "mean_prompt_tokens": 20961.2,
+            "mean_gpu_kv_mib": 47.45,
+            "mean_l4_host_mib": 0.0,
+            "mean_l4_nvme_mib": 345.45,
+            "mean_prefill_tps": 1364.8,
+            "mean_decode_tps": 22.35
+          }
+        },
+        "hkv_v08_res_wht4": {
+          "config": {
+            "l4_frac": 1.0,
+            "hot_window": 512,
+            "l2_slots": 256,
+            "refresh_interval": 16,
+            "cold_quant": "wht4",
+            "value_residual": true,
+            "prefill_mode": "layerwise"
+          },
+          "ruler": [
+            {
+              "task": "niah_multikey_2",
+              "target_tokens": 32768,
+              "sample_idx": 0,
+              "depths": [
+                0.1
+              ],
+              "gold": [
+                "5964191"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 31403,
+              "gen_tokens": 9,
+              "prefill_s": 37.225,
+              "prefill_tps": 843.6,
+              "decode_tps": 15.65,
+              "peak_gpu_gib": 11.535,
+              "prediction": "5964191",
+              "gpu_kv_mib": 48.64,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 292.81
+            },
+            {
+              "task": "niah_multikey_2",
+              "target_tokens": 32768,
+              "sample_idx": 1,
+              "depths": [
+                0.35
+              ],
+              "gold": [
+                "2792658"
+              ],
+              "score": 0.0,
+              "prompt_tokens": 32552,
+              "gen_tokens": 9,
+              "prefill_s": 36.96,
+              "prefill_tps": 880.7,
+              "decode_tps": 16.04,
+              "peak_gpu_gib": 11.571,
+              "prediction": "5423296",
+              "gpu_kv_mib": 51.36,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 303.73
+            },
+            {
+              "task": "niah_multivalue",
+              "target_tokens": 32768,
+              "sample_idx": 0,
+              "depths": [
+                0.12,
+                0.37,
+                0.62,
+                0.87
+              ],
+              "gold": [
+                "5258825",
+                "6589727",
+                "8406537",
+                "5445391"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 32755,
+              "gen_tokens": 36,
+              "prefill_s": 36.838,
+              "prefill_tps": 889.2,
+              "decode_tps": 19.59,
+              "peak_gpu_gib": 11.624,
+              "prediction": "5258825, 6589727, 8406537, 5445391",
+              "gpu_kv_mib": 42.15,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 305.86
+            },
+            {
+              "task": "niah_multivalue",
+              "target_tokens": 32768,
+              "sample_idx": 1,
+              "depths": [
+                0.12,
+                0.37,
+                0.62,
+                0.87
+              ],
+              "gold": [
+                "7698924",
+                "5809397",
+                "6881837",
+                "9163043"
+              ],
+              "score": 0.75,
+              "prompt_tokens": 32760,
+              "gen_tokens": 58,
+              "prefill_s": 36.674,
+              "prefill_tps": 893.3,
+              "decode_tps": 24.11,
+              "peak_gpu_gib": 11.638,
+              "prediction": "The special magic numbers for pebble-beacon-29 mentioned in the provided text are: 7698987, 5809397, 6881837, and 9163043.",
+              "gpu_kv_mib": 39.95,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 306.16
+            },
+            {
+              "task": "niah_multiquery",
+              "target_tokens": 32768,
+              "sample_idx": 0,
+              "depths": [
+                0.15,
+                0.4,
+                0.65,
+                0.88
+              ],
+              "gold": [
+                "7415782",
+                "1335290",
+                "1228327",
+                "2554944"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 32746,
+              "gen_tokens": 36,
+              "prefill_s": 36.555,
+              "prefill_tps": 895.8,
+              "decode_tps": 21.83,
+              "peak_gpu_gib": 11.6,
+              "prediction": "7415782, 1335290, 1228327, 2554944",
+              "gpu_kv_mib": 40.28,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 305.7
+            },
+            {
+              "task": "niah_multiquery",
+              "target_tokens": 32768,
+              "sample_idx": 1,
+              "depths": [
+                0.15,
+                0.4,
+                0.65,
+                0.88
+              ],
+              "gold": [
+                "5539490",
+                "9387973",
+                "7009854",
+                "1752734"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 32750,
+              "gen_tokens": 36,
+              "prefill_s": 36.315,
+              "prefill_tps": 901.8,
+              "decode_tps": 21.67,
+              "peak_gpu_gib": 11.61,
+              "prediction": "5539490, 9387973, 7009854, 1752734",
+              "gpu_kv_mib": 40.47,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 305.86
+            },
+            {
+              "task": "vt",
+              "target_tokens": 32768,
+              "sample_idx": 0,
+              "depths": [
+                0.1,
+                0.34,
+                0.6,
+                0.84
+              ],
+              "gold": [
+                "ZTMZB",
+                "QSCCC",
+                "KJDGJ",
+                "LJLKC"
+              ],
+              "score": 0.5,
+              "prompt_tokens": 32746,
+              "gen_tokens": 96,
+              "prefill_s": 36.24,
+              "prefill_tps": 903.6,
+              "decode_tps": 24.94,
+              "peak_gpu_gib": 11.6,
+              "prediction": "ZTMZB, ZUSSG, NXZRA, GKQZT, QSCCC, ZUSSG, SSBDG, ZUSSG, ZUSSG, ZUSSG, ZUSSG, ZUSSG, ZUSSG, ZUSSG, ZUSSG, ZUSSG, ZUSSG, ZUSSG, ZUSSG, ZUSS",
+              "gpu_kv_mib": 43.55,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 306.31
+            },
+            {
+              "task": "vt",
+              "target_tokens": 32768,
+              "sample_idx": 1,
+              "depths": [
+                0.1,
+                0.34,
+                0.6,
+                0.84
+              ],
+              "gold": [
+                "UCGKV",
+                "MYBDW",
+                "DDCKF",
+                "KZFNY"
+              ],
+              "score": 0.25,
+              "prompt_tokens": 32761,
+              "gen_tokens": 8,
+              "prefill_s": 36.202,
+              "prefill_tps": 905.0,
+              "decode_tps": 16.47,
+              "peak_gpu_gib": 11.645,
+              "prediction": "UCGKV, BJYVN",
+              "gpu_kv_mib": 38.36,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 305.7
+            },
+            {
+              "task": "cwe",
+              "target_tokens": 32768,
+              "sample_idx": 0,
+              "depths": [],
+              "gold": [
+                "cw0_matrix",
+                "cw0_orchard",
+                "cw0_helmet",
+                "cw0_turbine",
+                "cw0_falcon",
+                "cw0_compass",
+                "cw0_horizon",
+                "cw0_ingot",
+                "cw0_warden",
+                "cw0_delta"
+              ],
+              "score": 0.0,
+              "prompt_tokens": 33390,
+              "gen_tokens": 120,
+              "prefill_s": 37.423,
+              "prefill_tps": 892.2,
+              "decode_tps": 23.89,
+              "peak_gpu_gib": 11.643,
+              "prediction": "To determine the 10 most common words in the list, I will follow these steps:\n\n1. Remove duplicates from the list to avoid counting the same word multiple times.\n2. Count the frequency of each word in the list.\n3. Sort the words by their frequency in descending order.\n4. Select the top 10 most frequent words.\n\nPerforming these steps, the 10 most common words in the list are:\n\n1. rw0_01276\n2. rw0_01985\n3",
+              "gpu_kv_mib": 49.18,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 312.68
+            },
+            {
+              "task": "cwe",
+              "target_tokens": 32768,
+              "sample_idx": 1,
+              "depths": [],
+              "gold": [
+                "cw1_glacier",
+                "cw1_keystone",
+                "cw1_turbine",
+                "cw1_quarry",
+                "cw1_zenith",
+                "cw1_summit",
+                "cw1_junction",
+                "cw1_island",
+                "cw1_beacon",
+                "cw1_ingot"
+              ],
+              "score": 0.0,
+              "prompt_tokens": 33450,
+              "gen_tokens": 120,
+              "prefill_s": 37.549,
+              "prefill_tps": 890.8,
+              "decode_tps": 23.16,
+              "peak_gpu_gib": 11.644,
+              "prediction": "To determine the 10 most common words in the list, I will follow these steps:\n\n1. Remove duplicates from the list to avoid counting each word multiple times.\n2. Count the frequency of each word in the list.\n3. Sort the words by their frequency in descending order.\n4. Select the top 10 most frequent words.\n\nPerforming these steps, the 10 most common words in the list are:\n\n1. rw1_01516\n2. rw1_00295\n3.",
+              "gpu_kv_mib": 50.55,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 313.29
+            }
+          ],
+          "ruler_summary": {
+            "32768": {
+              "overall_pct": 55.0,
+              "by_task_pct": {
+                "niah_multikey_2": 50.0,
+                "niah_multivalue": 87.5,
+                "niah_multiquery": 100.0,
+                "vt": 37.5,
+                "cwe": 0.0
+              },
+              "mean_gpu_kv_mib": 44.45,
+              "mean_l4_host_mib": 0.0,
+              "mean_l4_nvme_mib": 305.81,
+              "mean_prefill_tps": 889.6,
+              "mean_decode_tps": 20.73,
+              "max_peak_gpu_gib": 11.645
+            }
+          },
+          "longbench_v2": [
+            {
+              "_id": "6708a096bb02136c067d1789",
+              "domain": "Code Repository Understanding",
+              "difficulty": "easy",
+              "gold": "D",
+              "extracted": "B",
+              "correct": false,
+              "prompt_tokens": 31908,
+              "gen_tokens": 58,
+              "prefill_s": 34.392,
+              "prefill_tps": 927.8,
+              "decode_tps": 23.34,
+              "peak_gpu_gib": 11.553,
+              "prediction": "The correct answer is (B) Copy 1: pi1(400), pi2(400), pi3(100). Copy 2: pi3(400), pi2(300), pi1(200)",
+              "gpu_kv_mib": 49.96,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 297.97
+            },
+            {
+              "_id": "66f3ad93821e116aacb2e29f",
+              "domain": "Code Repository Understanding",
+              "difficulty": "hard",
+              "gold": "C",
+              "extracted": "A",
+              "correct": false,
+              "prompt_tokens": 39412,
+              "gen_tokens": 8,
+              "prefill_s": 51.478,
+              "prefill_tps": 765.6,
+              "decode_tps": 16.02,
+              "peak_gpu_gib": 12.259,
+              "prediction": "The correct answer is (A)",
+              "gpu_kv_mib": 45.31,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 368.67
+            },
+            {
+              "_id": "66f9625fbb02136c067c5456",
+              "domain": "Long In-context Learning",
+              "difficulty": "easy",
+              "gold": "B",
+              "extracted": "B",
+              "correct": true,
+              "prompt_tokens": 13706,
+              "gen_tokens": 16,
+              "prefill_s": 8.756,
+              "prefill_tps": 1565.3,
+              "decode_tps": 27.08,
+              "peak_gpu_gib": 9.734,
+              "prediction": "The correct answer is (B) Begin the proofreading and annotation step.",
+              "gpu_kv_mib": 45.31,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 125.01
+            },
+            {
+              "_id": "66f2aac2821e116aacb2a9de",
+              "domain": "Long In-context Learning",
+              "difficulty": "hard",
+              "gold": "B",
+              "extracted": "D",
+              "correct": false,
+              "prompt_tokens": 17534,
+              "gen_tokens": 32,
+              "prefill_s": 12.763,
+              "prefill_tps": 1373.8,
+              "decode_tps": 27.02,
+              "peak_gpu_gib": 10.128,
+              "prediction": "The correct answer is (D) Update the firmware to the latest version and lower the speed settings in Wheeled Mode to reduce the likelihood of sensor errors.",
+              "gpu_kv_mib": 52.38,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 161.42
+            },
+            {
+              "_id": "66ed2c87821e116aacb1f149",
+              "domain": "Long Structured Data Understanding",
+              "difficulty": "easy",
+              "gold": "A",
+              "extracted": "D",
+              "correct": false,
+              "prompt_tokens": 19933,
+              "gen_tokens": 38,
+              "prefill_s": 15.837,
+              "prefill_tps": 1258.7,
+              "decode_tps": 22.7,
+              "peak_gpu_gib": 10.355,
+              "prediction": "The correct answer is (D) Based on Table 1 in the provided document, we cannot conclude that people who identify as LGBT+ suffer less from bullying as their annual income increases.",
+              "gpu_kv_mib": 52.57,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 184.33
+            },
+            {
+              "_id": "671b08c8bb02136c067d4e19",
+              "domain": "Long-dialogue History Understanding",
+              "difficulty": "easy",
+              "gold": "C",
+              "extracted": "C",
+              "correct": true,
+              "prompt_tokens": 29904,
+              "gen_tokens": 11,
+              "prefill_s": 30.859,
+              "prefill_tps": 969.1,
+              "decode_tps": 19.85,
+              "peak_gpu_gib": 11.337,
+              "prediction": "The correct answer is (C) player_5",
+              "gpu_kv_mib": 48.62,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 278.55
+            },
+            {
+              "_id": "6719bc01bb02136c067d43fa",
+              "domain": "Long-dialogue History Understanding",
+              "difficulty": "hard",
+              "gold": "D",
+              "extracted": "A",
+              "correct": false,
+              "prompt_tokens": 27824,
+              "gen_tokens": 11,
+              "prefill_s": 28.55,
+              "prefill_tps": 974.6,
+              "decode_tps": 19.33,
+              "peak_gpu_gib": 11.15,
+              "prediction": "The correct answer is (A) player_0",
+              "gpu_kv_mib": 46.13,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 258.82
+            },
+            {
+              "_id": "66f37eb9821e116aacb2d295",
+              "domain": "Multi-Document QA",
+              "difficulty": "easy",
+              "gold": "B",
+              "extracted": "D",
+              "correct": false,
+              "prompt_tokens": 10701,
+              "gen_tokens": 34,
+              "prefill_s": 6.454,
+              "prefill_tps": 1658.1,
+              "decode_tps": 25.32,
+              "peak_gpu_gib": 9.441,
+              "prediction": "The correct answer is (D) The interest in fetal life trumped the pregnant woman's interest in abortion, so the Supreme Court overturned Roe v. Wade.",
+              "gpu_kv_mib": 42.13,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 96.64
+            },
+            {
+              "_id": "66ec356a821e116aacb1c22b",
+              "domain": "Multi-Document QA",
+              "difficulty": "hard",
+              "gold": "C",
+              "extracted": "A",
+              "correct": false,
+              "prompt_tokens": 11372,
+              "gen_tokens": 26,
+              "prefill_s": 7.229,
+              "prefill_tps": 1573.1,
+              "decode_tps": 25.26,
+              "peak_gpu_gib": 9.54,
+              "prediction": "The correct answer is (A) The truthfulness of the parties' intent in entering into the contract is of paramount importance.",
+              "gpu_kv_mib": 49.08,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 103.01
+            },
+            {
+              "_id": "66ec25a5821e116aacb1b5d1",
+              "domain": "Single-Document QA",
+              "difficulty": "easy",
+              "gold": "C",
+              "extracted": "B",
+              "correct": false,
+              "prompt_tokens": 15088,
+              "gen_tokens": 8,
+              "prefill_s": 10.69,
+              "prefill_tps": 1411.4,
+              "decode_tps": 19.18,
+              "peak_gpu_gib": 9.85,
+              "prediction": "The correct answer is (B)",
+              "gpu_kv_mib": 46.82,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 138.06
+            },
+            {
+              "_id": "66f91f2cbb02136c067c4b1e",
+              "domain": "Single-Document QA",
+              "difficulty": "hard",
+              "gold": "B",
+              "extracted": "A",
+              "correct": false,
+              "prompt_tokens": 13191,
+              "gen_tokens": 31,
+              "prefill_s": 8.809,
+              "prefill_tps": 1497.5,
+              "decode_tps": 27.73,
+              "peak_gpu_gib": 9.639,
+              "prediction": "The correct answer is (A) Matthew and Marilla ask Mrs. Spencer to pick a boy. But Mrs. Spencer want to pick a girl.",
+              "gpu_kv_mib": 48.94,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 120.31
+            }
+          ],
+          "longbench_v2_summary": {
+            "correct": 2,
+            "total": 11,
+            "acc_pct": 18.18,
+            "by_domain": {
+              "Code Repository Understanding": {
+                "correct": 0,
+                "total": 2,
+                "acc_pct": 0.0
+              },
+              "Long In-context Learning": {
+                "correct": 1,
+                "total": 2,
+                "acc_pct": 50.0
+              },
+              "Long Structured Data Understanding": {
+                "correct": 0,
+                "total": 1,
+                "acc_pct": 0.0
+              },
+              "Long-dialogue History Understanding": {
+                "correct": 1,
+                "total": 2,
+                "acc_pct": 50.0
+              },
+              "Multi-Document QA": {
+                "correct": 0,
+                "total": 2,
+                "acc_pct": 0.0
+              },
+              "Single-Document QA": {
+                "correct": 0,
+                "total": 2,
+                "acc_pct": 0.0
+              }
+            },
+            "mean_prompt_tokens": 20961.2,
+            "mean_gpu_kv_mib": 47.93,
+            "mean_l4_host_mib": 0.0,
+            "mean_l4_nvme_mib": 193.89,
+            "mean_prefill_tps": 1270.5,
+            "mean_decode_tps": 22.98
+          }
+        }
+      }
+    }
+  ],
+  "total_wall_s": 1892.56
+}

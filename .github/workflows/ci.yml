@@ -1,0 +1,130 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  receipts-c99-wheel:
+    name: Receipts, C99 header, and wheel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build and verification tools
+        run: python -m pip install --upgrade pip build twine numpy
+
+      - name: Verify all 24 README benchmark receipts
+        run: python -O scripts/verify_receipts.py
+
+      - name: Verify C99 native ABI header syntax
+        run: cc -x c -std=c99 -Wall -Wextra -Werror -fsyntax-only horizonkv/_native/hkv_native.h
+
+      - name: Build sdist and wheel and check PyPI metadata
+        run: |
+          python -m build
+          twine check dist/*
+          python - <<'PY'
+          import glob, zipfile
+          whls = glob.glob("dist/horizonkv-*.whl")
+          assert len(whls) == 1, whls
+          with zipfile.ZipFile(whls[0]) as z:
+              names = z.namelist()
+          zigs = [n for n in names if n.endswith(".zig")]
+          hs = [n for n in names if n.endswith(".h")]
+          cus = [n for n in names if n.endswith(".cu")]
+          bins = [n for n in names if n.endswith((".dylib", ".so", ".dll", ".pyd"))]
+          print(f"Wheel OK: {whls[0]} (zigs={len(zigs)}, hs={len(hs)}, cus={len(cus)}, bins={len(bins)})")
+          assert len(zigs) == 4, zigs
+          assert len(hs) == 1, hs
+          assert len(cus) == 1, cus
+          assert len(bins) == 0, bins
+          PY
+
+      - name: Verify torch-hidden package import
+        run: |
+          python -m pip install --no-deps dist/horizonkv-*.whl
+          python -c 'import sys; sys.modules["torch"] = None; import horizonkv; print("TORCH_HIDDEN_OK", horizonkv.__version__)'
+
+  test-linux:
+    name: Linux (x86_64) pytest + fallback
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install CPU PyTorch and dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[dev]"
+
+      - name: Run full pytest suite (Python/NumPy/Torch)
+        run: python -m pytest tests/ -q
+
+      - name: Run CLI verify-handoff smoke check
+        run: hkv info
+
+  test-windows:
+    name: Windows (x86_64) pytest
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install CPU PyTorch and dev dependencies
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[dev]"
+
+      - name: Run full Windows pytest suite
+        shell: pwsh
+        run: python -m pytest tests/ -q
+
+      - name: Run Windows CLI smoke check
+        shell: pwsh
+        run: hkv info
+
+  test-macos:
+    name: macOS (ARM64) pytest
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install non-Metal macOS dependencies (GitHub VM has no Metal GPU)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install torch numpy transformers datasets huggingface-hub pytest cryptography
+          python -m pip install --no-deps -e .
+
+      - name: Run macOS POSIX pytest suite
+        run: python -m pytest tests/ -q
+
+      - name: Run macOS CLI smoke check
+        run: hkv info

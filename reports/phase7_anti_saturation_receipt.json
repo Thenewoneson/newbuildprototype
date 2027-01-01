@@ -1,0 +1,148 @@
+{
+  "model": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+  "context_len": 65536,
+  "n_probes": 20,
+  "densities": {
+    "50": {
+      "Teacher full-KV (bf16)": {
+        "recall_pct": 100.0,
+        "hits": 20,
+        "total_probes": 20,
+        "gpu_state_mib": 8192.0,
+        "l4_host_mib": 0.0,
+        "prefill_tok_s": 1255.2,
+        "query_s_total": 18.77
+      },
+      "PALIMPSEST-X3+L4 (56MiB GPU)": {
+        "recall_pct": 95.0,
+        "hits": 19,
+        "total_probes": 20,
+        "gpu_state_mib": 56.61,
+        "l4_host_mib": 2101.69,
+        "prefill_tok_s": 1202.3,
+        "query_s_total": 27.45
+      },
+      "PALIMPSEST-X3 (56MiB O(1))": {
+        "recall_pct": 0.0,
+        "hits": 0,
+        "total_probes": 20,
+        "gpu_state_mib": 56.61,
+        "l4_host_mib": 0.0,
+        "prefill_tok_s": 1708.1,
+        "query_s_total": 14.52
+      },
+      "H2O-int8 (56.4MiB)": {
+        "recall_pct": 0.0,
+        "hits": 0,
+        "total_probes": 20,
+        "gpu_state_mib": 56.26,
+        "l4_host_mib": 0.0,
+        "prefill_tok_s": 1784.6,
+        "query_s_total": 13.89
+      },
+      "Stream-PyramidKV-int8": {
+        "recall_pct": 0.0,
+        "hits": 0,
+        "total_probes": 20,
+        "gpu_state_mib": 56.26,
+        "l4_host_mib": 0.0,
+        "prefill_tok_s": 1812.6,
+        "query_s_total": 14.1
+      }
+    },
+    "200": {
+      "Teacher full-KV (bf16)": {
+        "recall_pct": 100.0,
+        "hits": 20,
+        "total_probes": 20,
+        "gpu_state_mib": 8192.0,
+        "l4_host_mib": 0.0,
+        "prefill_tok_s": 1002.2,
+        "query_s_total": 20.76
+      },
+      "PALIMPSEST-X3+L4 (56MiB GPU)": {
+        "recall_pct": 90.0,
+        "hits": 18,
+        "total_probes": 20,
+        "gpu_state_mib": 56.61,
+        "l4_host_mib": 2101.69,
+        "prefill_tok_s": 988.1,
+        "query_s_total": 28.5
+      },
+      "PALIMPSEST-X3 (56MiB O(1))": {
+        "recall_pct": 5.0,
+        "hits": 1,
+        "total_probes": 20,
+        "gpu_state_mib": 56.61,
+        "l4_host_mib": 0.0,
+        "prefill_tok_s": 1476.2,
+        "query_s_total": 15.19
+      },
+      "H2O-int8 (56.4MiB)": {
+        "recall_pct": 0.0,
+        "hits": 0,
+        "total_probes": 20,
+        "gpu_state_mib": 56.26,
+        "l4_host_mib": 0.0,
+        "prefill_tok_s": 1638.3,
+        "query_s_total": 14.03
+      },
+      "Stream-PyramidKV-int8": {
+        "recall_pct": 0.0,
+        "hits": 0,
+        "total_probes": 20,
+        "gpu_state_mib": 56.26,
+        "l4_host_mib": 0.0,
+        "prefill_tok_s": 1710.2,
+        "query_s_total": 14.14
+      }
+    },
+    "500": {
+      "Teacher full-KV (bf16)": {
+        "recall_pct": 95.0,
+        "hits": 19,
+        "total_probes": 20,
+        "gpu_state_mib": 8192.0,
+        "l4_host_mib": 0.0,
+        "prefill_tok_s": 1024.6,
+        "query_s_total": 19.37
+      },
+      "PALIMPSEST-X3+L4 (56MiB GPU)": {
+        "recall_pct": 95.0,
+        "hits": 19,
+        "total_probes": 20,
+        "gpu_state_mib": 56.61,
+        "l4_host_mib": 2101.69,
+        "prefill_tok_s": 1031.0,
+        "query_s_total": 27.98
+      },
+      "PALIMPSEST-X3 (56MiB O(1))": {
+        "recall_pct": 0.0,
+        "hits": 0,
+        "total_probes": 20,
+        "gpu_state_mib": 56.61,
+        "l4_host_mib": 0.0,
+        "prefill_tok_s": 1521.6,
+        "query_s_total": 14.83
+      },
+      "H2O-int8 (56.4MiB)": {
+        "recall_pct": 0.0,
+        "hits": 0,
+        "total_probes": 20,
+        "gpu_state_mib": 56.26,
+        "l4_host_mib": 0.0,
+        "prefill_tok_s": 1683.2,
+        "query_s_total": 13.91
+      },
+      "Stream-PyramidKV-int8": {
+        "recall_pct": 0.0,
+        "hits": 0,
+        "total_probes": 20,
+        "gpu_state_mib": 56.26,
+        "l4_host_mib": 0.0,
+        "prefill_tok_s": 1737.9,
+        "query_s_total": 14.1
+      }
+    }
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "model": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+  "ep_slots": 116000,
+  "w_med": 256,
+  "memory_and_speed": {
+    "teacher_bf16_fullkv": {
+      "32768": {
+        "sessions": 1,
+        "peak_mib": 20573.6,
+        "active_mib": 19420.9,
+        "kv_state_mib": 4100.0,
+        "prefill_s_per_session": 28.16,
+        "prefill_tok_s": 1163.8,
+        "decode_tok_s": 23.6
+      },
+      "65536": {
+        "sessions": 1,
+        "peak_mib": 24653.8,
+        "active_mib": 23517.0,
+        "kv_state_mib": 8196.0,
+        "prefill_s_per_session": 73.5,
+        "prefill_tok_s": 891.6,
+        "decode_tok_s": 20.1
+      },
+      "131072": {
+        "sessions": 1,
+        "peak_mib": 32846.0,
+        "active_mib": 31709.3,
+        "kv_state_mib": 16388.0,
+        "prefill_s_per_session": 258.75,
+        "prefill_tok_s": 506.6,
+        "decode_tok_s": 11.4
+      },
+      "131072_B3": {
+        "sessions": 3,
+        "peak_mib": 64994.0,
+        "active_mib": 64493.3,
+        "kv_state_mib": 49155.0,
+        "prefill_s_per_session": 268.35,
+        "prefill_tok_s": 488.4,
+        "decode_tok_s": 14.1
+      }
+    },
+    "x2_bf16": {
+      "32768": {
+        "sessions": 1,
+        "peak_mib": 15830.2,
+        "active_mib": 15431.8,
+        "kv_state_mib": 56.38,
+        "prefill_s_per_session": 28.63,
+        "prefill_tok_s": 1144.7,
+        "decode_tok_s": 7.6
+      },
+      "65536": {
+        "sessions": 1,
+        "peak_mib": 15830.2,
+        "active_mib": 15432.0,
+        "kv_state_mib": 56.38,
+        "prefill_s_per_session": 57.74,
+        "prefill_tok_s": 1134.9,
+        "decode_tok_s": 7.7
+      },
+      "131072": {
+        "sessions": 1,
+        "peak_mib": 15830.3,
+        "active_mib": 15432.1,
+        "kv_state_mib": 56.38,
+        "prefill_s_per_session": 118.37,
+        "prefill_tok_s": 1107.3,
+        "decode_tok_s": 7.4
+      },
+      "131072_B3": {
+        "sessions": 3,
+        "peak_mib": 15830.4,
+        "active_mib": 15563.1,
+        "kv_state_mib": 169.13,
+        "prefill_s_per_session": 130.06,
+        "prefill_tok_s": 1007.8,
+        "decode_tok_s": 6.9
+      }
+    },
+    "x2_int4": {
+      "32768": {
+        "sessions": 1,
+        "peak_mib": 5306.9,
+        "active_mib": 4924.4,
+        "kv_state_mib": 56.38,
+        "prefill_s_per_session": 29.21,
+        "prefill_tok_s": 1122.0,
+        "decode_tok_s": 8.4
+      },
+      "65536": {
+        "sessions": 1,
+        "peak_mib": 5307.2,
+        "active_mib": 4924.8,
+        "kv_state_mib": 56.38,
+        "prefill_s_per_session": 59.59,
+        "prefill_tok_s": 1099.8,
+        "decode_tok_s": 8.2
+      },
+      "131072": {
+        "sessions": 1,
+        "peak_mib": 5307.6,
+        "active_mib": 4924.9,
+        "kv_state_mib": 56.38,
+        "prefill_s_per_session": 124.03,
+        "prefill_tok_s": 1056.7,
+        "decode_tok_s": 8.1
+      },
+      "131072_B3": {
+        "sessions": 3,
+        "peak_mib": 5307.4,
+        "active_mib": 5055.9,
+        "kv_state_mib": 169.13,
+        "prefill_s_per_session": 122.53,
+        "prefill_tok_s": 1069.7,
+        "decode_tok_s": 7.3
+      }
+    }
+  },
+  "longbench": {
+    "hotpotqa": {
+      "Teacher full-KV (bf16)": {
+        "score_pct": 54.5,
+        "elapsed_s": 198.8
+      },
+      "PALIMPSEST-X2 bf16 (56.4MiB)": {
+        "score_pct": 25.83,
+        "elapsed_s": 253.4
+      },
+      "PALIMPSEST-X2 int4 (56.4MiB)": {
+        "score_pct": 42.42,
+        "elapsed_s": 243.8
+      },
+      "Stream-PyramidKV-int8 (56.4MiB)": {
+        "score_pct": 33.68,
+        "elapsed_s": 191.4
+      },
+      "Stream-SnapKV-int8 (56.4MiB)": {
+        "score_pct": 28.68,
+        "elapsed_s": 197.8
+      },
+      "H2O-int8 (56.4MiB, K=706)": {
+        "score_pct": 40.33,
+        "elapsed_s": 194.8
+      },
+      "StreamingLLM (56.0MiB, W=432)": {
+        "score_pct": 13.14,
+        "elapsed_s": 173.2
+      }
+    },
+    "2wikimqa": {
+      "Teacher full-KV (bf16)": {
+        "score_pct": 42.33,
+        "elapsed_s": 98.4
+      },
+      "PALIMPSEST-X2 bf16 (56.4MiB)": {
+        "score_pct": 28.33,
+        "elapsed_s": 141.0
+      },
+      "PALIMPSEST-X2 int4 (56.4MiB)": {
+        "score_pct": 38.1,
+        "elapsed_s": 137.4
+      },
+      "Stream-PyramidKV-int8 (56.4MiB)": {
+        "score_pct": 25.33,
+        "elapsed_s": 120.0
+      },
+      "Stream-SnapKV-int8 (56.4MiB)": {
+        "score_pct": 28.38,
+        "elapsed_s": 127.7
+      },
+      "H2O-int8 (56.4MiB, K=706)": {
+        "score_pct": 39.17,
+        "elapsed_s": 115.5
+      },
+      "StreamingLLM (56.0MiB, W=432)": {
+        "score_pct": 11.56,
+        "elapsed_s": 108.6
+      }
+    },
+    "qasper": {
+      "Teacher full-KV (bf16)": {
+        "score_pct": 38.49,
+        "elapsed_s": 76.0
+      },
+      "PALIMPSEST-X2 bf16 (56.4MiB)": {
+        "score_pct": 29.73,
+        "elapsed_s": 120.6
+      },
+      "PALIMPSEST-X2 int4 (56.4MiB)": {
+        "score_pct": 30.7,
+        "elapsed_s": 109.4
+      },
+      "Stream-PyramidKV-int8 (56.4MiB)": {
+        "score_pct": 23.63,
+        "elapsed_s": 97.8
+      },
+      "Stream-SnapKV-int8 (56.4MiB)": {
+        "score_pct": 23.73,
+        "elapsed_s": 85.7
+      },
+      "H2O-int8 (56.4MiB, K=706)": {
+        "score_pct": 33.62,
+        "elapsed_s": 92.9
+      },
+      "StreamingLLM (56.0MiB, W=432)": {
+        "score_pct": 12.48,
+        "elapsed_s": 68.3
+      }
+    },
+    "multifieldqa_en": {
+      "Teacher full-KV (bf16)": {
+        "score_pct": 59.53,
+        "elapsed_s": 86.5
+      },
+      "PALIMPSEST-X2 bf16 (56.4MiB)": {
+        "score_pct": 40.24,
+        "elapsed_s": 134.6
+      },
+      "PALIMPSEST-X2 int4 (56.4MiB)": {
+        "score_pct": 31.27,
+        "elapsed_s": 131.1
+      },
+      "Stream-PyramidKV-int8 (56.4MiB)": {
+        "score_pct": 34.51,
+        "elapsed_s": 102.4
+      },
+      "Stream-SnapKV-int8 (56.4MiB)": {
+        "score_pct": 44.68,
+        "elapsed_s": 101.0
+      },
+      "H2O-int8 (56.4MiB, K=706)": {
+        "score_pct": 38.49,
+        "elapsed_s": 104.9
+      },
+      "StreamingLLM (56.0MiB, W=432)": {
+        "score_pct": 22.34,
+        "elapsed_s": 88.9
+      }
+    },
+    "passage_retrieval_en": {
+      "Teacher full-KV (bf16)": {
+        "score_pct": 100.0,
+        "elapsed_s": 150.1
+      },
+      "PALIMPSEST-X2 bf16 (56.4MiB)": {
+        "score_pct": 40.0,
+        "elapsed_s": 193.1
+      },
+      "PALIMPSEST-X2 int4 (56.4MiB)": {
+        "score_pct": 35.0,
+        "elapsed_s": 201.6
+      },
+      "Stream-PyramidKV-int8 (56.4MiB)": {
+        "score_pct": 5.0,
+        "elapsed_s": 188.0
+      },
+      "Stream-SnapKV-int8 (56.4MiB)": {
+        "score_pct": 10.0,
+        "elapsed_s": 188.4
+      },
+      "H2O-int8 (56.4MiB, K=706)": {
+        "score_pct": 10.0,
+        "elapsed_s": 187.8
+      },
+      "StreamingLLM (56.0MiB, W=432)": {
+        "score_pct": 0.0,
+        "elapsed_s": 168.1
+      }
+    }
+  },
+  "prose": {},
+  "ruler": {}
+}

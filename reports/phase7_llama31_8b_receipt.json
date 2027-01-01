@@ -1,0 +1,735 @@
+{
+  "model": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+  "architecture": "PALIMPSEST-X3 (65% L2_ep + 35% L2_hh + L1_med + Metal FlashDecode) & X3+L4 (50% grp exact-int8 Per-Head Top-K Union + Layer-by-Layer Flash Prefill)",
+  "memory_and_speed": {
+    "teacher_bf16_fullkv": {
+      "32768": {
+        "sessions": 1,
+        "peak_mib": 20573.6,
+        "active_mib": 19420.9,
+        "kv_state_mib": 4100.0,
+        "prefill_s_per_session": 28.16,
+        "prefill_tok_s": 1163.8,
+        "decode_tok_s": 23.6
+      },
+      "65536": {
+        "sessions": 1,
+        "peak_mib": 24653.8,
+        "active_mib": 23517.0,
+        "kv_state_mib": 8196.0,
+        "prefill_s_per_session": 73.5,
+        "prefill_tok_s": 891.6,
+        "decode_tok_s": 20.1
+      },
+      "131072": {
+        "sessions": 1,
+        "peak_mib": 32846.0,
+        "active_mib": 31709.3,
+        "kv_state_mib": 16388.0,
+        "prefill_s_per_session": 258.75,
+        "prefill_tok_s": 506.6,
+        "decode_tok_s": 11.4
+      },
+      "131072_B3": {
+        "sessions": 3,
+        "peak_mib": 64994.0,
+        "active_mib": 64493.3,
+        "kv_state_mib": 49155.0,
+        "prefill_s_per_session": 268.35,
+        "prefill_tok_s": 488.4,
+        "decode_tok_s": 14.1
+      }
+    },
+    "x3_bf16": {
+      "32768": {
+        "sessions": 1,
+        "peak_mib": 15810.5,
+        "active_mib": 15460.9,
+        "kv_state_mib": 56.61,
+        "prefill_s_per_session": 24.98,
+        "prefill_tok_s": 1312.0,
+        "decode_tok_s": 27.1
+      },
+      "65536": {
+        "sessions": 1,
+        "peak_mib": 15812.6,
+        "active_mib": 15461.0,
+        "kv_state_mib": 56.61,
+        "prefill_s_per_session": 50.95,
+        "prefill_tok_s": 1286.2,
+        "decode_tok_s": 26.8
+      },
+      "131072": {
+        "sessions": 1,
+        "peak_mib": 15812.9,
+        "active_mib": 15461.3,
+        "kv_state_mib": 56.61,
+        "prefill_s_per_session": 102.4,
+        "prefill_tok_s": 1280.0,
+        "decode_tok_s": 26.4
+      },
+      "131072_B3": {
+        "sessions": 3,
+        "peak_mib": 15810.8,
+        "active_mib": 15593.2,
+        "kv_state_mib": 169.84,
+        "prefill_s_per_session": 110.82,
+        "prefill_tok_s": 1182.7,
+        "decode_tok_s": 23.6
+      }
+    },
+    "x3_int4": {
+      "32768": {
+        "sessions": 1,
+        "peak_mib": 5287.5,
+        "active_mib": 4953.5,
+        "kv_state_mib": 56.61,
+        "prefill_s_per_session": 29.17,
+        "prefill_tok_s": 1123.4,
+        "decode_tok_s": 51.9
+      },
+      "65536": {
+        "sessions": 1,
+        "peak_mib": 5288.7,
+        "active_mib": 4953.6,
+        "kv_state_mib": 56.61,
+        "prefill_s_per_session": 58.03,
+        "prefill_tok_s": 1129.4,
+        "decode_tok_s": 51.7
+      },
+      "131072": {
+        "sessions": 1,
+        "peak_mib": 5288.6,
+        "active_mib": 4953.9,
+        "kv_state_mib": 56.61,
+        "prefill_s_per_session": 116.58,
+        "prefill_tok_s": 1124.3,
+        "decode_tok_s": 51.4
+      },
+      "131072_B3": {
+        "sessions": 3,
+        "peak_mib": 5288.0,
+        "active_mib": 5085.7,
+        "kv_state_mib": 169.84,
+        "prefill_s_per_session": 115.86,
+        "prefill_tok_s": 1131.3,
+        "decode_tok_s": 44.4
+      }
+    }
+  },
+  "longbench": {
+    "hotpotqa": {
+      "Teacher full-KV (bf16)": {
+        "score_pct": 54.5,
+        "elapsed_s": 198.8
+      },
+      "Stream-PyramidKV-int8 (56.4MiB)": {
+        "score_pct": 33.68,
+        "elapsed_s": 191.4
+      },
+      "Stream-SnapKV-int8 (56.4MiB)": {
+        "score_pct": 28.68,
+        "elapsed_s": 197.8
+      },
+      "H2O-int8 (56.4MiB, K=706)": {
+        "score_pct": 40.33,
+        "elapsed_s": 194.8
+      },
+      "StreamingLLM (56.0MiB, W=432)": {
+        "score_pct": 13.14,
+        "elapsed_s": 173.2
+      },
+      "PALIMPSEST-X3 bf16 (56.6MiB O(1))": {
+        "score_pct": 48.72,
+        "gpu_state_mib": 56.61,
+        "l4_host_mean_mib": 0.0,
+        "elapsed_s": 181.1
+      },
+      "PALIMPSEST-X3+L4 bf16 (56.6MiB GPU)": {
+        "score_pct": 52.83,
+        "gpu_state_mib": 56.61,
+        "l4_host_mean_mib": 407.8,
+        "elapsed_s": 161.3
+      },
+      "PALIMPSEST-X3+L4 int4 (56.6MiB GPU)": {
+        "score_pct": 43.33,
+        "gpu_state_mib": 56.61,
+        "l4_host_mean_mib": 407.8,
+        "elapsed_s": 165.2
+      }
+    },
+    "2wikimqa": {
+      "Teacher full-KV (bf16)": {
+        "score_pct": 42.33,
+        "elapsed_s": 98.4
+      },
+      "Stream-PyramidKV-int8 (56.4MiB)": {
+        "score_pct": 25.33,
+        "elapsed_s": 120.0
+      },
+      "Stream-SnapKV-int8 (56.4MiB)": {
+        "score_pct": 28.38,
+        "elapsed_s": 127.7
+      },
+      "H2O-int8 (56.4MiB, K=706)": {
+        "score_pct": 39.17,
+        "elapsed_s": 115.5
+      },
+      "StreamingLLM (56.0MiB, W=432)": {
+        "score_pct": 11.56,
+        "elapsed_s": 108.6
+      },
+      "PALIMPSEST-X3 bf16 (56.6MiB O(1))": {
+        "score_pct": 36.54,
+        "gpu_state_mib": 56.61,
+        "l4_host_mean_mib": 0.0,
+        "elapsed_s": 116.7
+      },
+      "PALIMPSEST-X3+L4 bf16 (56.6MiB GPU)": {
+        "score_pct": 59.83,
+        "gpu_state_mib": 56.61,
+        "l4_host_mean_mib": 248.4,
+        "elapsed_s": 102.0
+      },
+      "PALIMPSEST-X3+L4 int4 (56.6MiB GPU)": {
+        "score_pct": 48.17,
+        "gpu_state_mib": 56.61,
+        "l4_host_mean_mib": 248.4,
+        "elapsed_s": 108.5
+      }
+    },
+    "qasper": {
+      "Teacher full-KV (bf16)": {
+        "score_pct": 38.49,
+        "elapsed_s": 76.0
+      },
+      "Stream-PyramidKV-int8 (56.4MiB)": {
+        "score_pct": 23.63,
+        "elapsed_s": 97.8
+      },
+      "Stream-SnapKV-int8 (56.4MiB)": {
+        "score_pct": 23.73,
+        "elapsed_s": 85.7
+      },
+      "H2O-int8 (56.4MiB, K=706)": {
+        "score_pct": 33.62,
+        "elapsed_s": 92.9
+      },
+      "StreamingLLM (56.0MiB, W=432)": {
+        "score_pct": 12.48,
+        "elapsed_s": 68.3
+      },
+      "PALIMPSEST-X3 bf16 (56.6MiB O(1))": {
+        "score_pct": 31.59,
+        "gpu_state_mib": 56.61,
+        "l4_host_mean_mib": 0.0,
+        "elapsed_s": 82.3
+      },
+      "PALIMPSEST-X3+L4 bf16 (56.6MiB GPU)": {
+        "score_pct": 37.88,
+        "gpu_state_mib": 56.61,
+        "l4_host_mean_mib": 149.5,
+        "elapsed_s": 78.1
+      },
+      "PALIMPSEST-X3+L4 int4 (56.6MiB GPU)": {
+        "score_pct": 34.16,
+        "gpu_state_mib": 56.61,
+        "l4_host_mean_mib": 149.5,
+        "elapsed_s": 70.5
+      }
+    },
+    "multifieldqa_en": {
+      "Teacher full-KV (bf16)": {
+        "score_pct": 59.53,
+        "elapsed_s": 86.5
+      },
+      "Stream-PyramidKV-int8 (56.4MiB)": {
+        "score_pct": 34.51,
+        "elapsed_s": 102.4
+      },
+      "Stream-SnapKV-int8 (56.4MiB)": {
+        "score_pct": 44.68,
+        "elapsed_s": 101.0
+      },
+      "H2O-int8 (56.4MiB, K=706)": {
+        "score_pct": 38.49,
+        "elapsed_s": 104.9
+      },
+      "StreamingLLM (56.0MiB, W=432)": {
+        "score_pct": 22.34,
+        "elapsed_s": 88.9
+      },
+      "PALIMPSEST-X3 bf16 (56.6MiB O(1))": {
+        "score_pct": 38.91,
+        "gpu_state_mib": 56.61,
+        "l4_host_mean_mib": 0.0,
+        "elapsed_s": 94.8
+      },
+      "PALIMPSEST-X3+L4 bf16 (56.6MiB GPU)": {
+        "score_pct": 57.19,
+        "gpu_state_mib": 56.61,
+        "l4_host_mean_mib": 185.7,
+        "elapsed_s": 84.6
+      },
+      "PALIMPSEST-X3+L4 int4 (56.6MiB GPU)": {
+        "score_pct": 50.55,
+        "gpu_state_mib": 56.61,
+        "l4_host_mean_mib": 185.7,
+        "elapsed_s": 81.2
+      }
+    },
+    "passage_retrieval_en": {
+      "Teacher full-KV (bf16)": {
+        "score_pct": 100.0,
+        "elapsed_s": 150.1
+      },
+      "Stream-PyramidKV-int8 (56.4MiB)": {
+        "score_pct": 5.0,
+        "elapsed_s": 188.0
+      },
+      "Stream-SnapKV-int8 (56.4MiB)": {
+        "score_pct": 10.0,
+        "elapsed_s": 188.4
+      },
+      "H2O-int8 (56.4MiB, K=706)": {
+        "score_pct": 10.0,
+        "elapsed_s": 187.8
+      },
+      "StreamingLLM (56.0MiB, W=432)": {
+        "score_pct": 0.0,
+        "elapsed_s": 168.1
+      },
+      "PALIMPSEST-X3 bf16 (56.6MiB O(1))": {
+        "score_pct": 35.0,
+        "gpu_state_mib": 56.61,
+        "l4_host_mean_mib": 0.0,
+        "elapsed_s": 170.6
+      },
+      "PALIMPSEST-X3+L4 bf16 (56.6MiB GPU)": {
+        "score_pct": 100.0,
+        "gpu_state_mib": 56.61,
+        "l4_host_mean_mib": 387.0,
+        "elapsed_s": 163.4
+      },
+      "PALIMPSEST-X3+L4 int4 (56.6MiB GPU)": {
+        "score_pct": 100.0,
+        "gpu_state_mib": 56.61,
+        "l4_host_mean_mib": 387.0,
+        "elapsed_s": 157.0
+      }
+    },
+    "repobench-p": {
+      "Teacher full-KV (bf16)": {
+        "score_pct": 39.67,
+        "elapsed_s": 146.2
+      },
+      "Stream-PyramidKV-int8 (56.4MiB)": {
+        "score_pct": 35.74,
+        "elapsed_s": 159.8
+      },
+      "Stream-SnapKV-int8 (56.4MiB)": {
+        "score_pct": 32.19,
+        "elapsed_s": 164.9
+      },
+      "H2O-int8 (56.4MiB, K=706)": {
+        "score_pct": 41.99,
+        "elapsed_s": 166.7
+      },
+      "StreamingLLM (56.0MiB, W=432)": {
+        "score_pct": 46.75,
+        "elapsed_s": 146.5
+      },
+      "PALIMPSEST-X3 bf16 (56.6MiB O(1))": {
+        "score_pct": 42.78,
+        "gpu_state_mib": 56.61,
+        "l4_host_mean_mib": 0.0,
+        "elapsed_s": 178.6
+      },
+      "PALIMPSEST-X3+L4 bf16 (56.6MiB GPU)": {
+        "score_pct": 40.98,
+        "gpu_state_mib": 56.61,
+        "l4_host_mean_mib": 313.0,
+        "elapsed_s": 172.1
+      },
+      "PALIMPSEST-X3+L4 int4 (56.6MiB GPU)": {
+        "score_pct": 46.59,
+        "gpu_state_mib": 56.61,
+        "l4_host_mean_mib": 313.0,
+        "elapsed_s": 154.4
+      }
+    }
+  },
+  "prose": {
+    "2304": {
+      "PALIMPSEST-X3 bf16 (56.6MiB)": {
+        "mean_delta_pct": 0.17,
+        "mean_kl": 0.0185,
+        "per_doc_pct": [
+          0.56,
+          -0.62,
+          0.57
+        ],
+        "state_mib": 56.61
+      },
+      "PALIMPSEST-X3 int4 (56.6MiB)": {
+        "mean_delta_pct": 3.03,
+        "mean_kl": 0.0625,
+        "per_doc_pct": [
+          2.69,
+          2.26,
+          4.13
+        ],
+        "state_mib": 56.61
+      },
+      "H2O-int8 (56.4MiB)": {
+        "mean_delta_pct": 2.65,
+        "mean_kl": 0.0595,
+        "per_doc_pct": [
+          4.32,
+          1.86,
+          1.75
+        ],
+        "state_mib": 56.26
+      },
+      "Stream-PyramidKV-int8 (56.4MiB)": {
+        "mean_delta_pct": 3.47,
+        "mean_kl": 0.0614,
+        "per_doc_pct": [
+          6.16,
+          2.71,
+          1.53
+        ],
+        "state_mib": 56.26
+      }
+    },
+    "8192": {
+      "PALIMPSEST-X3 bf16 (56.6MiB)": {
+        "mean_delta_pct": 3.55,
+        "mean_kl": 0.0685,
+        "per_doc_pct": [
+          9.86,
+          0.2,
+          0.58
+        ],
+        "state_mib": 56.61
+      },
+      "PALIMPSEST-X3 int4 (56.6MiB)": {
+        "mean_delta_pct": 7.18,
+        "mean_kl": 0.1297,
+        "per_doc_pct": [
+          13.9,
+          5.61,
+          2.02
+        ],
+        "state_mib": 56.61
+      },
+      "H2O-int8 (56.4MiB)": {
+        "mean_delta_pct": 8.51,
+        "mean_kl": 0.1717,
+        "per_doc_pct": [
+          12.28,
+          10.43,
+          2.83
+        ],
+        "state_mib": 56.26
+      },
+      "Stream-PyramidKV-int8 (56.4MiB)": {
+        "mean_delta_pct": 6.13,
+        "mean_kl": 0.111,
+        "per_doc_pct": [
+          14.44,
+          2.32,
+          1.61
+        ],
+        "state_mib": 56.26
+      }
+    },
+    "32768": {
+      "PALIMPSEST-X3 bf16 (56.6MiB)": {
+        "mean_delta_pct": 4.29,
+        "mean_kl": 0.0882,
+        "per_doc_pct": [
+          2.17,
+          6.42
+        ],
+        "state_mib": 56.61
+      },
+      "PALIMPSEST-X3 int4 (56.6MiB)": {
+        "mean_delta_pct": 8.07,
+        "mean_kl": 0.1539,
+        "per_doc_pct": [
+          6.05,
+          10.1
+        ],
+        "state_mib": 56.61
+      },
+      "H2O-int8 (56.4MiB)": {
+        "mean_delta_pct": 7.44,
+        "mean_kl": 0.1679,
+        "per_doc_pct": [
+          5.98,
+          8.91
+        ],
+        "state_mib": 56.26
+      },
+      "Stream-PyramidKV-int8 (56.4MiB)": {
+        "mean_delta_pct": 2.27,
+        "mean_kl": 0.0771,
+        "per_doc_pct": [
+          0.16,
+          4.38
+        ],
+        "state_mib": 56.26
+      }
+    }
+  },
+  "ruler": {
+    "16384": {
+      "Teacher full-KV (bf16)": {
+        "tasks_pct": {
+          "S-NIAH": 100.0,
+          "MK-NIAH": 100.0,
+          "MV-NIAH": 100.0,
+          "VT": 50.0,
+          "MT-T1": 100.0,
+          "MT-T2": 100.0
+        },
+        "overall_pct": 91.7,
+        "elapsed_s": 123.2
+      },
+      "PALIMPSEST-X3 bf16 (56.6MiB O(1))": {
+        "tasks_pct": {
+          "S-NIAH": 100.0,
+          "MK-NIAH": 100.0,
+          "MV-NIAH": 100.0,
+          "VT": 50.0,
+          "MT-T1": 100.0,
+          "MT-T2": 100.0
+        },
+        "overall_pct": 91.7,
+        "elapsed_s": 161.8
+      },
+      "PALIMPSEST-X3+L4 bf16 (56.6MiB GPU)": {
+        "tasks_pct": {
+          "S-NIAH": 100.0,
+          "MK-NIAH": 100.0,
+          "MV-NIAH": 100.0,
+          "VT": 50.0,
+          "MT-T1": 100.0,
+          "MT-T2": 100.0
+        },
+        "overall_pct": 91.7,
+        "elapsed_s": 153.9
+      },
+      "PALIMPSEST-X3+L4 int4 (56.6MiB GPU)": {
+        "tasks_pct": {
+          "S-NIAH": 100.0,
+          "MK-NIAH": 100.0,
+          "MV-NIAH": 100.0,
+          "VT": 100.0,
+          "MT-T1": 100.0,
+          "MT-T2": 100.0
+        },
+        "overall_pct": 100.0,
+        "elapsed_s": 150.0
+      },
+      "Stream-PyramidKV-int8 (56.4MiB)": {
+        "tasks_pct": {
+          "S-NIAH": 0.0,
+          "MK-NIAH": 0.0,
+          "MV-NIAH": 0.0,
+          "VT": 0.0,
+          "MT-T1": 0.0,
+          "MT-T2": 0.0
+        },
+        "overall_pct": 0.0,
+        "elapsed_s": 140.9
+      },
+      "H2O-int8 (56.4MiB)": {
+        "tasks_pct": {
+          "S-NIAH": 0.0,
+          "MK-NIAH": 0.0,
+          "MV-NIAH": 0.0,
+          "VT": 0.0,
+          "MT-T1": 0.0,
+          "MT-T2": 0.0
+        },
+        "overall_pct": 0.0,
+        "elapsed_s": 147.5
+      }
+    },
+    "32768": {
+      "Teacher full-KV (bf16)": {
+        "tasks_pct": {
+          "S-NIAH": 100.0,
+          "MK-NIAH": 66.7,
+          "MV-NIAH": 100.0,
+          "VT": 100.0,
+          "MT-T1": 100.0,
+          "MT-T2": 100.0
+        },
+        "overall_pct": 94.5,
+        "elapsed_s": 326.8
+      },
+      "PALIMPSEST-X3 bf16 (56.6MiB O(1))": {
+        "tasks_pct": {
+          "S-NIAH": 100.0,
+          "MK-NIAH": 66.7,
+          "MV-NIAH": 100.0,
+          "VT": 0.0,
+          "MT-T1": 100.0,
+          "MT-T2": 100.0
+        },
+        "overall_pct": 77.8,
+        "elapsed_s": 321.3
+      },
+      "PALIMPSEST-X3+L4 bf16 (56.6MiB GPU)": {
+        "tasks_pct": {
+          "S-NIAH": 100.0,
+          "MK-NIAH": 100.0,
+          "MV-NIAH": 100.0,
+          "VT": 50.0,
+          "MT-T1": 100.0,
+          "MT-T2": 100.0
+        },
+        "overall_pct": 91.7,
+        "elapsed_s": 338.2
+      },
+      "PALIMPSEST-X3+L4 int4 (56.6MiB GPU)": {
+        "tasks_pct": {
+          "S-NIAH": 100.0,
+          "MK-NIAH": 100.0,
+          "MV-NIAH": 100.0,
+          "VT": 50.0,
+          "MT-T1": 100.0,
+          "MT-T2": 100.0
+        },
+        "overall_pct": 91.7,
+        "elapsed_s": 346.8
+      },
+      "Stream-PyramidKV-int8 (56.4MiB)": {
+        "tasks_pct": {
+          "S-NIAH": 0.0,
+          "MK-NIAH": 0.0,
+          "MV-NIAH": 0.0,
+          "VT": 0.0,
+          "MT-T1": 0.0,
+          "MT-T2": 0.0
+        },
+        "overall_pct": 0.0,
+        "elapsed_s": 273.3
+      },
+      "H2O-int8 (56.4MiB)": {
+        "tasks_pct": {
+          "S-NIAH": 0.0,
+          "MK-NIAH": 0.0,
+          "MV-NIAH": 0.0,
+          "VT": 0.0,
+          "MT-T1": 0.0,
+          "MT-T2": 0.0
+        },
+        "overall_pct": 0.0,
+        "elapsed_s": 284.0
+      }
+    },
+    "65536": {
+      "Teacher full-KV (bf16)": {
+        "tasks_pct": {
+          "S-NIAH": 100.0,
+          "MK-NIAH": 100.0,
+          "MT-T1": 100.0,
+          "MT-T2": 100.0
+        },
+        "overall_pct": 100.0,
+        "elapsed_s": 577.8
+      },
+      "PALIMPSEST-X3 bf16 (56.6MiB O(1))": {
+        "tasks_pct": {
+          "S-NIAH": 100.0,
+          "MK-NIAH": 100.0,
+          "MT-T1": 100.0,
+          "MT-T2": 50.0
+        },
+        "overall_pct": 87.5,
+        "elapsed_s": 397.2
+      },
+      "PALIMPSEST-X3+L4 bf16 (56.6MiB GPU)": {
+        "tasks_pct": {
+          "S-NIAH": 100.0,
+          "MK-NIAH": 100.0,
+          "MT-T1": 100.0,
+          "MT-T2": 100.0
+        },
+        "overall_pct": 100.0,
+        "elapsed_s": 572.6
+      },
+      "PALIMPSEST-X3+L4 int4 (56.6MiB GPU)": {
+        "tasks_pct": {
+          "S-NIAH": 100.0,
+          "MK-NIAH": 100.0,
+          "MT-T1": 100.0,
+          "MT-T2": 100.0
+        },
+        "overall_pct": 100.0,
+        "elapsed_s": 605.5
+      },
+      "Stream-PyramidKV-int8 (56.4MiB)": {
+        "tasks_pct": {
+          "S-NIAH": 0.0,
+          "MK-NIAH": 0.0,
+          "MT-T1": 0.0,
+          "MT-T2": 0.0
+        },
+        "overall_pct": 0.0,
+        "elapsed_s": 344.9
+      }
+    },
+    "131072": {
+      "Teacher full-KV (bf16)": {
+        "tasks_pct": {
+          "S-NIAH": 100.0,
+          "MT-T1": 100.0,
+          "MT-T2": 100.0
+        },
+        "overall_pct": 100.0,
+        "elapsed_s": 826.3
+      },
+      "PALIMPSEST-X3 bf16 (56.6MiB O(1))": {
+        "tasks_pct": {
+          "S-NIAH": 40.0,
+          "MT-T1": 0.0,
+          "MT-T2": 0.0
+        },
+        "overall_pct": 13.3,
+        "elapsed_s": 523.0
+      },
+      "PALIMPSEST-X3+L4 bf16 (56.6MiB GPU)": {
+        "tasks_pct": {
+          "S-NIAH": 100.0,
+          "MT-T1": 100.0,
+          "MT-T2": 100.0
+        },
+        "overall_pct": 100.0,
+        "elapsed_s": 1217.5
+      },
+      "PALIMPSEST-X3+L4 int4 (56.6MiB GPU)": {
+        "tasks_pct": {
+          "S-NIAH": 100.0,
+          "MT-T1": 100.0,
+          "MT-T2": 100.0
+        },
+        "overall_pct": 100.0,
+        "elapsed_s": 1252.6
+      },
+      "Stream-PyramidKV-int8 (56.4MiB)": {
+        "tasks_pct": {
+          "S-NIAH": 0.0,
+          "MT-T1": 0.0,
+          "MT-T2": 0.0
+        },
+        "overall_pct": 0.0,
+        "elapsed_s": 453.9
+      }
+    }
+  }
+}

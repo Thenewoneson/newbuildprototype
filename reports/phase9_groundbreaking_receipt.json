@@ -1,0 +1,213 @@
+{
+  "offload_head_to_head": {
+    "methodology": "single_group_simulation_equal_256_group_extrapolation",
+    "note": "Single KV-group (Layer 15, Group 0) real-tensor offload simulation; full-model memory and per-query I/O figures are equal-group (256-group) linear extrapolations from measured single-group bytes, and sparse attention quality is evaluated at an equal 256 tokens/head budget across methods.",
+    "model": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+    "layer": 15,
+    "simulated_groups": 1,
+    "extrapolated_total_groups": 256,
+    "token_budget_per_head": 256,
+    "context_len": 65536,
+    "num_real_queries": 64,
+    "zero_underestimation_theorem": {
+      "query_block_pairs_checked": 262144,
+      "upper_bound_violations": 0,
+      "violation_rate_pct": 0.0
+    },
+    "flexgen_full_offload": {
+      "gpu_kv_mib": 0.0,
+      "host_ram_mib": 8192.0,
+      "bytes_read_per_query_mib": 8192.0,
+      "top32_exact_recall_pct": 100.0,
+      "softmax_mass_captured_pct": 100.0,
+      "attn_output_cosine": 1.0
+    },
+    "shadowkv_svd32_post_rope": {
+      "gpu_kv_mib": 56.6,
+      "host_ram_mib": 3072.0,
+      "bytes_read_per_query_mib": 1024.0,
+      "token_budget_per_head": 256,
+      "top32_exact_recall_pct": 28.56,
+      "softmax_mass_captured_pct": 23.78,
+      "attn_output_cosine": 0.80001
+    },
+    "shadowkv_svd32_pre_rope": {
+      "gpu_kv_mib": 56.6,
+      "host_ram_mib": 3072.0,
+      "bytes_read_per_query_mib": 1024.0,
+      "token_budget_per_head": 256,
+      "top32_exact_recall_pct": 94.09,
+      "softmax_mass_captured_pct": 36.06,
+      "attn_output_cosine": 0.89392
+    },
+    "horizonkv_nvme_box_bound_l4": {
+      "gpu_kv_mib": 56.6,
+      "host_ram_mib": 0.0,
+      "staging_host_ram_mib": 1.0312,
+      "nvme_disk_mib": 4484.0,
+      "single_group_pread_box_bytes": 1064960,
+      "single_group_pread_cand_bytes": 1233936,
+      "single_group_pread_span_bytes": 70488,
+      "single_group_pread_total_bytes": 2369384,
+      "bytes_read_per_query_mib": 578.5,
+      "io_reduction_vs_full_offload_x": 14.2,
+      "io_reduction_vs_shadowkv_x": 1.8,
+      "nvme_blocks_pruned_pct": 92.87,
+      "token_budget_per_head": 256,
+      "mean_retrieved_union_tokens": 876.9,
+      "top32_exact_recall_pct": 85.99,
+      "softmax_mass_captured_pct": 34.33,
+      "attn_output_cosine": 0.85555,
+      "single_group_nvme_query_ms": 4.11
+    }
+  },
+  "qwen4_long_context_kl": {
+    "32768": {
+      "teacher_nll": 1.7397,
+      "hkv_nll": 1.7174,
+      "teacher_ppl": 5.696,
+      "hkv_ppl": 5.57,
+      "delta_ppl_pct": -2.213,
+      "kl_nats": 0.03068,
+      "top1_agreement_pct": 91.8,
+      "tokens": 32768,
+      "eval_n": 256,
+      "hot_attn_gpu_kv_mib": 10.07,
+      "decode_kv_mib": 40.04,
+      "working_set_gpu_kv_mib": 40.04,
+      "full_attn_gpu_kv_mib": 50.1,
+      "linear_ssm_gpu_mib": 61.55,
+      "total_gpu_state_mib": 111.65,
+      "l4_host_mib": 0.1538,
+      "l4_nvme_mib": 342.77
+    },
+    "65536": {
+      "teacher_nll": 1.6784,
+      "hkv_nll": 1.6635,
+      "teacher_ppl": 5.357,
+      "hkv_ppl": 5.278,
+      "delta_ppl_pct": -1.474,
+      "kl_nats": 0.04458,
+      "top1_agreement_pct": 90.23,
+      "tokens": 65536,
+      "eval_n": 256,
+      "hot_attn_gpu_kv_mib": 10.07,
+      "decode_kv_mib": 40.0,
+      "working_set_gpu_kv_mib": 40.0,
+      "full_attn_gpu_kv_mib": 50.07,
+      "linear_ssm_gpu_mib": 61.55,
+      "total_gpu_state_mib": 111.61,
+      "l4_host_mib": 0.1538,
+      "l4_nvme_mib": 685.59
+    }
+  },
+  "qwen3_30b_256k_layerwise_nvme": {
+    "model": "mlx-community/Qwen3-30B-A3B-Instruct-2507-4bit",
+    "context_len": 262144,
+    "prefill_mode": "layerwise_flash_nvme_l4",
+    "recall_pct": 100.0,
+    "hits": 8,
+    "total_probes": 8,
+    "gpu_kv_mib": 42.38,
+    "l4_host_mib": 0.0,
+    "l4_nvme_mib": 6717.8,
+    "peak_gpu_mib": 19360.0,
+    "prefill_tok_s": 298.4,
+    "decode_tok_s": 24.1,
+    "probes": [
+      {
+        "depth": 0.062,
+        "key": "silver-falcon-501",
+        "expected": "2953672",
+        "pred": "2953672. \n\nQuestion: What is the vault",
+        "hit": true
+      },
+      {
+        "depth": 0.188,
+        "key": "crimson-prism-502",
+        "expected": "8137754",
+        "pred": "8137754. \n\nThis information is directly provided",
+        "hit": true
+      },
+      {
+        "depth": 0.312,
+        "key": "emerald-voyager-503",
+        "expected": "9495290",
+        "pred": "9495290. \n\nNote: The provided text contains",
+        "hit": true
+      },
+      {
+        "depth": 0.438,
+        "key": "golden-summit-504",
+        "expected": "9238128",
+        "pred": "9238128. \n\nExplanation: The provided text contai",
+        "hit": true
+      },
+      {
+        "depth": 0.562,
+        "key": "frost-canyon-505",
+        "expected": "7679821",
+        "pred": "7679821. \n\nThis information is directly stated i",
+        "hit": true
+      },
+      {
+        "depth": 0.688,
+        "key": "shadow-comet-506",
+        "expected": "9802211",
+        "pred": "9802211. \n\nExplanation: The passkey for",
+        "hit": true
+      },
+      {
+        "depth": 0.812,
+        "key": "crystal-nexus-507",
+        "expected": "5339316",
+        "pred": "5339316. \n\nThis information is directly provided",
+        "hit": true
+      },
+      {
+        "depth": 0.938,
+        "key": "obsidian-monolith-508",
+        "expected": "8045862",
+        "pred": "8045862. \n\nThis information is directly provided",
+        "hit": true
+      }
+    ]
+  },
+  "provenance_offload_sim": {
+    "timestamp_utc": "2026-12-26T15:02:19.722688+00:00",
+    "git_sha": "unknown",
+    "git_dirty": null,
+    "argv": [
+      "scripts/44_eval_groundbreaking_proofs.py",
+      "--offload-h2h",
+      "--out",
+      "reports/phase9_offload_sim_receipt.json"
+    ],
+    "python": "3.14.5",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "mlx": "0.33.0",
+    "mlx_lm": "0.32.3.dev31+gbd0c171d5",
+    "numpy": "2.4.3"
+  },
+  "provenance_qwen4_kl": {
+    "timestamp_utc": "2026-12-26T19:56:22.871965+00:00",
+    "git_sha": "unknown",
+    "git_dirty": null,
+    "source_sha256": {
+      "palimpsest/mlx_x0/qwen4_hkv.py": "b14d809ff1cfa7b4",
+      "palimpsest/mlx_x0/l4_archive.py": "7aacb9cbbc5bc231",
+      "scripts/44_eval_groundbreaking_proofs.py": "e9fe79a0857d0390"
+    },
+    "argv": [
+      "scripts/44_eval_groundbreaking_proofs.py",
+      "--qwen4-kl",
+      "--out",
+      "/tmp/hkv_qwen4_kl_fresh.json"
+    ],
+    "python": "3.14.5",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "mlx": "0.33.0",
+    "mlx_lm": "0.32.3.dev31+gbd0c171d5",
+    "numpy": "2.4.3"
+  }
+}

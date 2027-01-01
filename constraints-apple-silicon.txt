@@ -1,0 +1,12 @@
+# Verified Apple Silicon (macOS arm64) environment for reproducing all MLX + Qwen4 receipts.
+# Verified installable via `pip install -e . -c constraints-apple-silicon.txt` (pip >= 23.0;
+# tested on Python 3.14 with mlx 0.33.0, mlx-lm 0.32.3.dev31+gbd0c171d5, transformers 5.27.1,
+# numpy 2.4.3, huggingface-hub 2.8.0, datasets 5.0.0).
+#
+# Notes:
+#   - Standard GQA and DeepSeek MLA work on released PyPI `mlx-lm>=0.32.0`.
+#   - Qwen4-35B-A3B (`qwen4_exp`) requires the development `mlx-lm` commit pinned below.
+mlx==0.33.0
+mlx-lm @ git+https://github.com/ml-explore/mlx-lm.git@bd0c171d51c5791b9640688ae23b915cf3fdf4b5
+transformers==5.27.1
+numpy>=2.0.0

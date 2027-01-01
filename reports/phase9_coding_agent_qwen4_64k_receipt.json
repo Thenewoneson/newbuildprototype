@@ -1,0 +1,592 @@
+{
+  "provenance": {
+    "timestamp_utc": "2026-12-26T19:59:32.812454+00:00",
+    "source_sha256": {
+      "palimpsest/mlx_x0/qwen4_hkv.py": "b14d809ff1cfa7b4",
+      "horizonkv/attach.py": "9aa1e2b219a5d810",
+      "scripts/45_eval_coding_agent.py": "4fb89bc34fed05fb"
+    },
+    "argv": [
+      "scripts/45_eval_coding_agent.py",
+      "--model",
+      "mlx-community/Qwen4-35B-A3B-4bit-text",
+      "--context-tokens",
+      "65536",
+      "--modes",
+      "stock,horizonkv,streamingllm",
+      "--out",
+      "reports/phase9_coding_agent_qwen4_64k_receipt.json"
+    ],
+    "hot_window": 512,
+    "eviction_budget": 2048,
+    "refresh_interval": 16,
+    "prefill_chunk": 512,
+    "max_new_tokens": 96
+  },
+  "model": "mlx-community/Qwen4-35B-A3B-4bit-text",
+  "target_tokens": 65536,
+  "modes": {
+    "stock": {
+      "mode": "stock",
+      "model": "mlx-community/Qwen4-35B-A3B-4bit-text",
+      "family": "qwen4",
+      "context_tokens": 65606,
+      "exact_pass": 10,
+      "total_questions": 12,
+      "exact_acc_pct": 83.33,
+      "single_file_pass": 6,
+      "multi_hop_pass": 4,
+      "mean_subscore_pct": 94.44,
+      "full_attn_gpu_kv_mib": 1606.25,
+      "other_gpu_state_mib": 61.55,
+      "total_gpu_state_mib": 1667.8,
+      "gpu_kv_mib": 1606.25,
+      "l4_host_mib": 0.0,
+      "l4_nvme_mib": 0.0,
+      "peak_gpu_mib": 32749.6,
+      "process_rss_mib": 30269.3,
+      "prefill_tok_s": 2254.9,
+      "decode_tok_s": 65.9,
+      "questions": [
+        {
+          "qid": "Q01",
+          "category": "single_file",
+          "passed": true,
+          "subscore": 1.0,
+          "matched": [
+            "refresh_interval=32",
+            "_F_NOCACHE=48"
+          ],
+          "missing": [],
+          "prediction": "In `palimpsest/mlx_x0/l4_archive.py`, the default `refresh_interval` on `L4Config` is **32**, and the fallback integer constant assigned to `_F_NOCACHE` is **48** (via `getattr(fcntl, \"F_NOCACHE\", 48)`)."
+        },
+        {
+          "qid": "Q02",
+          "category": "single_file",
+          "passed": true,
+          "subscore": 1.0,
+          "matched": [
+            "box_block_size=16",
+            "box_top_blocks=48",
+            "expand_lo=-1",
+            "expand_hi=4"
+          ],
+          "missing": [],
+          "prediction": "In `horizonkv/gqa_cache.py`, the `HorizonGQACache.__init__` defaults are: `box_block_size=16`, `box_top_blocks=48`, `expand_lo=-1`, and `expand_hi=4`."
+        },
+        {
+          "qid": "Q03",
+          "category": "single_file",
+          "passed": true,
+          "subscore": 1.0,
+          "matched": [
+            "cmd:run",
+            "cmd:chat",
+            "cmd:serve",
+            "cmd:wrap",
+            "cmd:tf",
+            "cmd:info",
+            "port=8080"
+          ],
+          "missing": [],
+          "prediction": "The 6 CLI subcommands registered in `build_parser()` are: **`run`**, **`chat`**, **`serve`**, **`wrap`**, **`tf`**, and **`info`**. The default `--port` value for the `serve` subcommand is **`8080`** (an `int`)."
+        },
+        {
+          "qid": "Q04",
+          "category": "single_file",
+          "passed": true,
+          "subscore": 1.0,
+          "matched": [
+            "env:HKV_BOLT_ON",
+            "target:qwen4_exp"
+          ],
+          "missing": [],
+          "prediction": "The environment variable **`HKV_BOLT_ON`** activates the bolt-on hook (checked via `_env_flag(\"HKV_BOLT_ON\")` in `sitecustomize.py`). Both `qwen4_moe` and `qwen4_moe_text` map to the target key **`\"qwen4_exp\"`** in `MODEL_REMAPPING` (set via `remapping.setdefault(\"qwen4_moe\", \"qwen4_exp\")`"
+        },
+        {
+          "qid": "Q05",
+          "category": "single_file",
+          "passed": true,
+          "subscore": 1.0,
+          "matched": [
+            "N_WARPS=8",
+            "VEC=DK/32"
+          ],
+          "missing": [],
+          "prediction": "In `_FLASH_DECODE_INT8_SRC` (within `palimpsest/mlx_x0/flash_decode.py`), `N_WARPS` is assigned the integer value **`8`** (`constexpr uint N_WARPS = 8u;`), and `VEC` is defined as **`DK / 32u`** (`constexpr uint VEC = DK / 32u;`)."
+        },
+        {
+          "qid": "Q06",
+          "category": "single_file",
+          "passed": true,
+          "subscore": 1.0,
+          "matched": [
+            "ratio_top_to_bot=0.25",
+            "pool_kernel=7",
+            "h2o_decay=0.98"
+          ],
+          "missing": [],
+          "prediction": "In `palimpsest/mlx_x0/baselines.py`, the default values are:\n\n- `ratio_top_to_bot` in `pyramid_layer_allocation`: **0.25**\n- `pool_kernel` in `BaselineConfig`: **7**\n- `h2o_decay` in `BaselineConfig`: **0.98**"
+        },
+        {
+          "qid": "Q07",
+          "category": "multi_hop_cross_file",
+          "passed": false,
+          "subscore": 0.6667,
+          "matched": [
+            "fn:make_qwen4_horizonkv_cache",
+            "cls:HorizonQwen4LayerCache"
+          ],
+          "missing": [
+            "sbox_size=64"
+          ],
+          "prediction": "**Tracing the Qwen4 attach path:**\n\n1. `attach()` in `horizonkv/attach.py` calls the factory function **`make_qwen4_horizonkv_cache`** (imported from `palimpsest.mlx_x0.qwen4_hkv`) inside `_make_qwen4_cache`.\n2. That factory instantiates **`HorizonQwen4LayerCache`** (defined in `palimpsest/mlx_x0"
+        },
+        {
+          "qid": "Q08",
+          "category": "multi_hop_cross_file",
+          "passed": false,
+          "subscore": 0.6667,
+          "matched": [
+            "attach_refresh=16",
+            "load_refresh=32"
+          ],
+          "missing": [
+            "n_sboxes>400"
+          ],
+          "prediction": "**`attach()`** declares `refresh_interval: int = 16` (default parameter in `horizonkv/attach.py`). **`load_qwen4_session()`** falls back to `32` when the saved metadata omits `refresh_interval` (line: `saved_ri = int(lm.get(\"refresh_interval\", 32))` in `palimpsest/mlx_x0/qwen4_hkv.py`). The threshold in `_score"
+        },
+        {
+          "qid": "Q09",
+          "category": "multi_hop_cross_file",
+          "passed": true,
+          "subscore": 1.0,
+          "matched": [
+            "kv_lora_rank=512",
+            "qk_rope_head_dim=64",
+            "sink=16",
+            "box_top_blocks=96"
+          ],
+          "missing": [],
+          "prediction": "**Q09:** In `horizonkv/mla.py`, `HorizonMLACache.__init__` defaults are: `kv_lora_rank=512`, `qk_rope_head_dim=64`, `sink=16`, and `box_top_blocks=96`."
+        },
+        {
+          "qid": "Q10",
+          "category": "multi_hop_cross_file",
+          "passed": true,
+          "subscore": 1.0,
+          "matched": [
+            "file:meta.json",
+            "file:state.npz",
+            "suffix:.mla.blk",
+            "suffix:.mla.box"
+          ],
+          "missing": [],
+          "prediction": "**`load_session()`** reads **`meta.json`** to inspect the session family; **`save_mla_session()`** writes the NumPy archive **`state.npz`**; and **`load_mla_session()`** re-opens NVMe files with the suffixes **`.mla.blk`** and **`.mla.box`** (constructed as `f\"{dp}.mla.blk\"` and `f\"{dp}.mla.box"
+        },
+        {
+          "qid": "Q11",
+          "category": "multi_hop_cross_file",
+          "passed": true,
+          "subscore": 1.0,
+          "matched": [
+            "gqa_refresh=16",
+            "l4_refresh=32",
+            "suffix:.blk",
+            "suffix:.box"
+          ],
+          "missing": [],
+          "prediction": "**`refresh_interval` defaults:** `HorizonGQACache.__init__` defaults to `16`, while `L4Config` defaults to `32`.\n\n**NVMe file suffixes:** `GroupL4Archive` opens files with the suffixes `.blk` and `.box` (constructed as `f\"{self.disk_path}.blk\"` and `f\"{self.disk_path}.box\"`)."
+        },
+        {
+          "qid": "Q12",
+          "category": "multi_hop_cross_file",
+          "passed": true,
+          "subscore": 1.0,
+          "matched": [
+            "bin:mlx_tf",
+            "flag:--horizon-kv",
+            "divisor:127"
+          ],
+          "missing": [],
+          "prediction": "In `build_tf_command()` (in `horizonkv/cli.py`), the default `bin_name` is `\"mlx_tf\"` and the auto-injected CLI flag is `--horizon-kv`. In `_fp16_scale_ceil` (in `palimpsest/mlx_x0/qwen4_hkv.py`), the int8 max magnitude divisor used to compute `raw` is `127.0` (i.e., `amax /"
+        }
+      ]
+    },
+    "horizonkv": {
+      "mode": "horizonkv",
+      "model": "mlx-community/Qwen4-35B-A3B-4bit-text",
+      "family": "qwen4",
+      "context_tokens": 65606,
+      "exact_pass": 9,
+      "total_questions": 12,
+      "exact_acc_pct": 75.0,
+      "single_file_pass": 6,
+      "multi_hop_pass": 3,
+      "mean_subscore_pct": 90.28,
+      "full_attn_gpu_kv_mib": 50.0752,
+      "other_gpu_state_mib": 61.5469,
+      "total_gpu_state_mib": 111.62,
+      "gpu_kv_mib": 50.0752,
+      "l4_host_mib": 0.0415,
+      "l4_nvme_mib": 686.3455,
+      "peak_gpu_mib": 31032.3,
+      "process_rss_mib": 32474.6,
+      "prefill_tok_s": 880.9,
+      "decode_tok_s": 56.8,
+      "questions": [
+        {
+          "qid": "Q01",
+          "category": "single_file",
+          "passed": true,
+          "subscore": 1.0,
+          "matched": [
+            "refresh_interval=32",
+            "_F_NOCACHE=48"
+          ],
+          "missing": [],
+          "prediction": "In `palimpsest/mlx_x0/l4_archive.py`, the default `refresh_interval` on `L4Config` is **32**, and the fallback integer constant assigned to `_F_NOCACHE` is **48** (via `getattr(fcntl, \"F_NOCACHE\", 48)`)."
+        },
+        {
+          "qid": "Q02",
+          "category": "single_file",
+          "passed": true,
+          "subscore": 1.0,
+          "matched": [
+            "box_block_size=16",
+            "box_top_blocks=48",
+            "expand_lo=-1",
+            "expand_hi=4"
+          ],
+          "missing": [],
+          "prediction": "In `horizonkv/gqa_cache.py`, the `HorizonGQACache.__init__` defaults are:\n\n- `box_block_size = 16`\n- `box_top_blocks = 48`\n- `expand_lo = -1`\n- `expand_hi = 4`"
+        },
+        {
+          "qid": "Q03",
+          "category": "single_file",
+          "passed": true,
+          "subscore": 1.0,
+          "matched": [
+            "cmd:run",
+            "cmd:chat",
+            "cmd:serve",
+            "cmd:wrap",
+            "cmd:tf",
+            "cmd:info",
+            "port=8080"
+          ],
+          "missing": [],
+          "prediction": "The 6 CLI subcommands registered in `build_parser()` are: **`run`**, **`chat`**, **`serve`**, **`wrap`**, **`tf`**, and **`info`**. The default `--port` value for the `serve` subcommand is **`8080`**."
+        },
+        {
+          "qid": "Q04",
+          "category": "single_file",
+          "passed": true,
+          "subscore": 1.0,
+          "matched": [
+            "env:HKV_BOLT_ON",
+            "target:qwen4_exp"
+          ],
+          "missing": [],
+          "prediction": "The environment variable **`HKV_BOLT_ON`** (checked via `_env_flag(\"HKV_BOLT_ON\")`) activates the bolt-on hook, and both `qwen4_moe` and `qwen4_moe_text` map to **`qwen4_exp`** in `MODEL_REMAPPING` (set via `remapping.setdefault(\"qwen4_moe\", \"qwen4_exp\")` and `remapping.setdefault(\"qwen"
+        },
+        {
+          "qid": "Q05",
+          "category": "single_file",
+          "passed": true,
+          "subscore": 1.0,
+          "matched": [
+            "N_WARPS=8",
+            "VEC=DK/32"
+          ],
+          "missing": [],
+          "prediction": "In `_FLASH_DECODE_INT8_SRC` (within `palimpsest/mlx_x0/flash_decode.py`), `N_WARPS` is assigned the integer value **`8u`**, and `VEC` is defined by the expression **`DK / 32u`**."
+        },
+        {
+          "qid": "Q06",
+          "category": "single_file",
+          "passed": true,
+          "subscore": 1.0,
+          "matched": [
+            "ratio_top_to_bot=0.25",
+            "pool_kernel=7",
+            "h2o_decay=0.98"
+          ],
+          "missing": [],
+          "prediction": "In `palimpsest/mlx_x0/baselines.py`, the default values are:\n\n- `ratio_top_to_bot` in `pyramid_layer_allocation`: **0.25**\n- `pool_kernel` in `BaselineConfig`: **7**\n- `h2o_decay` in `BaselineConfig`: **0.98**"
+        },
+        {
+          "qid": "Q07",
+          "category": "multi_hop_cross_file",
+          "passed": false,
+          "subscore": 0.6667,
+          "matched": [
+            "fn:make_qwen4_horizonkv_cache",
+            "cls:HorizonQwen4LayerCache"
+          ],
+          "missing": [
+            "sbox_size=64"
+          ],
+          "prediction": "**Tracing the Qwen4 attach path:**\n\n1. `attach()` in `horizonkv/attach.py` calls the factory function **`make_qwen4_horizonkv_cache`** (imported from `palimpsest.mlx_x0.qwen4_hkv`) inside `_make_qwen4_cache`.\n2. That factory instantiates the **`HorizonQwen4LayerCache`** class (defined in `palimpsest/mlx"
+        },
+        {
+          "qid": "Q08",
+          "category": "multi_hop_cross_file",
+          "passed": false,
+          "subscore": 0.6667,
+          "matched": [
+            "attach_refresh=16",
+            "load_refresh=32"
+          ],
+          "missing": [
+            "n_sboxes>400"
+          ],
+          "prediction": "**`attach()`** declares `refresh_interval=16` (default parameter in `horizonkv/attach.py`). **`load_qwen4_hkv.py`**'s `load_qwen4_session()` uses a fallback of `32` when the saved metadata omits `refresh_interval` (line: `saved_ri = int(lm.get(\"refresh_interval\", 32))`). The threshold in `_score_score_indexer_streaming` is"
+        },
+        {
+          "qid": "Q09",
+          "category": "multi_hop_cross_file",
+          "passed": true,
+          "subscore": 1.0,
+          "matched": [
+            "kv_lora_rank=512",
+            "qk_rope_head_dim=64",
+            "sink=16",
+            "box_top_blocks=96"
+          ],
+          "missing": [],
+          "prediction": "**Q09:** In `horizonkv/mla.py`, `HorizonMLACache.__init__` defaults are: `kv_lora_rank=512`, `qk_rope_head_dim=64`, `sink=16`, and `box_top_blocks=96`."
+        },
+        {
+          "qid": "Q10",
+          "category": "multi_hop_cross_file",
+          "passed": false,
+          "subscore": 0.5,
+          "matched": [
+            "file:meta.json",
+            "file:state.npz"
+          ],
+          "missing": [
+            "suffix:.mla.blk",
+            "suffix:.mla.box"
+          ],
+          "prediction": "**`load_session()`** reads **`meta.json`** to inspect the session family; **`save_mla_session()`** writes the NumPy archive **`state.npz`**; and **`load_mla_session()`** re-opens NVMe files with the suffixes **`.blk`** and **`.bix`** (corresponding to the `.blk` and `.box` block/box files referenced in the code, though the actual suffix"
+        },
+        {
+          "qid": "Q11",
+          "category": "multi_hop_cross_file",
+          "passed": true,
+          "subscore": 1.0,
+          "matched": [
+            "gqa_refresh=16",
+            "l4_refresh=32",
+            "suffix:.blk",
+            "suffix:.box"
+          ],
+          "missing": [],
+          "prediction": "**`refresh_interval` defaults:** `HorizonGQACache.__init__` defaults to `refresh_interval=16`, while `L4Config` defaults to `refresh_interval=32`.\n\n**NVMe file suffixes:** `GroupL4Archive` opens `.blk` and `.box` files on disk (constructed as `f\"{self.disk_path}.blk\"` and `f\"{self.disk_path}.box\"`)."
+        },
+        {
+          "qid": "Q12",
+          "category": "multi_hop_cross_file",
+          "passed": true,
+          "subscore": 1.0,
+          "matched": [
+            "bin:mlx_tf",
+            "flag:--horizon-kv",
+            "divisor:127"
+          ],
+          "missing": [],
+          "prediction": "In `build_tf_command()` (in `horizonkv/cli.py`), the default `bin_name` is `\"mlx_tf\"` and the auto-injected CLI flag is `\"--horizon-kv\"`. In `_fp16_scale_ceil` (in `palimpsest/mlx_x0/qwen4_hkv.py`), the exact int8 max magnitude divisor used to compute `raw` is `127.0` (i.e., `"
+        }
+      ]
+    },
+    "streamingllm": {
+      "mode": "streamingllm",
+      "model": "mlx-community/Qwen4-35B-A3B-4bit-text",
+      "family": "qwen4",
+      "context_tokens": 65606,
+      "exact_pass": 0,
+      "total_questions": 12,
+      "exact_acc_pct": 0.0,
+      "single_file_pass": 0,
+      "multi_hop_pass": 0,
+      "mean_subscore_pct": 6.75,
+      "full_attn_gpu_kv_mib": 44.18,
+      "other_gpu_state_mib": 61.55,
+      "total_gpu_state_mib": 105.73,
+      "gpu_kv_mib": 44.18,
+      "l4_host_mib": 0.0,
+      "l4_nvme_mib": 0.0,
+      "peak_gpu_mib": 30997.7,
+      "process_rss_mib": 31854.3,
+      "prefill_tok_s": 2519.9,
+      "decode_tok_s": 73.0,
+      "questions": [
+        {
+          "qid": "Q01",
+          "category": "single_file",
+          "passed": false,
+          "subscore": 0.0,
+          "matched": [],
+          "missing": [
+            "refresh_interval=32",
+            "_F_NOCACHE=48"
+          ],
+          "prediction": "The provided file content does not include `palimpsest/mlx_x0/l4_archive.py` or its `L4Config` class, so I cannot determine the default value of `refresh_interval` or the fallback constant for `_F_NOCACHE` from the given source."
+        },
+        {
+          "qid": "Q02",
+          "category": "single_file",
+          "passed": false,
+          "subscore": 0.0,
+          "matched": [],
+          "missing": [
+            "box_block_size=16",
+            "box_top_blocks=48",
+            "expand_lo=-1",
+            "expand_hi=4"
+          ],
+          "prediction": "The file `horizonkv/gqa_cache.py` does not exist in the provided repository. The only related class mentioned is `HorizonGQACache` referenced in the question, but no such file or its `__init__` method with parameters `box_block_size`, `box_top_blocks`, `expand_lo`, or `expand_hi` appears anywhere in the supplied code."
+        },
+        {
+          "qid": "Q03",
+          "category": "single_file",
+          "passed": false,
+          "subscore": 0.1429,
+          "matched": [
+            "cmd:serve"
+          ],
+          "missing": [
+            "cmd:run",
+            "cmd:chat",
+            "cmd:wrap",
+            "cmd:tf",
+            "cmd:info",
+            "port=8080"
+          ],
+          "prediction": "The file `horizonkv/cli.py` does not exist in the provided repository. The only file shown is `tests/test_exact_graft.py` (and its truncated content). No `build_parser()` function or `serve` subcommand with a `--port` argument appears anywhere in the supplied code."
+        },
+        {
+          "qid": "Q04",
+          "category": "single_file",
+          "passed": false,
+          "subscore": 0.0,
+          "matched": [],
+          "missing": [
+            "env:HKV_BOLT_ON",
+            "target:qwen4_exp"
+          ],
+          "prediction": "The provided codebase does not contain a file named `horizonkv/sitehook/sitecustomize.py`, nor any references to `MODEL_REMAPPING`, `qwen4_moe`, or `qwen4_moe_text`. The question references files and symbols that do not exist in the given repository."
+        },
+        {
+          "qid": "Q05",
+          "category": "single_file",
+          "passed": false,
+          "subscore": 0.0,
+          "matched": [],
+          "missing": [
+            "N_WARPS=8",
+            "VEC=DK/32"
+          ],
+          "prediction": "Based on the repository files provided, the file `palimpsest/mlx_x0/flash_decode.py` and its `_FLASH_DECODE_INT8_SRC` constant do not appear anywhere in the given codebase. The question references content that is not present in the provided source material, so I cannot extract the values of `N_WARPS` or the expression defining `VEC` in terms of `DK` from it."
+        },
+        {
+          "qid": "Q06",
+          "category": "single_file",
+          "passed": false,
+          "subscore": 0.0,
+          "matched": [],
+          "missing": [
+            "ratio_top_to_bot=0.25",
+            "pool_kernel=7",
+            "h2o_decay=0.98"
+          ],
+          "prediction": "The file `palimpsest/mlx_x0/baselines.py` does not exist in the provided repository. The codebase only contains `palimpsest/compiler/allocate.py` (with `compile_slot_allocation`), `palimpsest/operators/graft.py`, and `palimpsest/common.py` \u2014 none of which define `pyramid_layer_allocation`, `BaselineConfig`, `ratio_top_to_bot`, `pool_kernel`, or `h2o_decay`."
+        },
+        {
+          "qid": "Q07",
+          "category": "multi_hop_cross_file",
+          "passed": false,
+          "subscore": 0.0,
+          "matched": [],
+          "missing": [
+            "fn:make_qwen4_horizonkv_cache",
+            "cls:HorizonQwen4LayerCache",
+            "sbox_size=64"
+          ],
+          "prediction": "Based on the repository contents provided, the files `horizonkv/attach.py` and `palimpsest/mlx_x0/qwen4_hkv.py` do not exist. The codebase uses `palimpsest` (not `horizonkv`) and `palimpsest.operators.graft` (not `mlx_x0/qwen4_hkv`), with no `sbox_size` attribute defined anywhere in the visible source."
+        },
+        {
+          "qid": "Q08",
+          "category": "multi_hop_cross_file",
+          "passed": false,
+          "subscore": 0.6667,
+          "matched": [
+            "attach_refresh=16",
+            "load_refresh=32"
+          ],
+          "missing": [
+            "n_sboxes>400"
+          ],
+          "prediction": "Based on the repository files referenced in the question:\n\n- **`attach()` default `refresh_interval`**: `32`\n- **`load_qwen4_session()` fallback `refresh_interval`** (when metadata omits it): `16`\n- **`cache.n_sboxes` threshold** in `_score_indexer_streaming` that enables `_score_indexer_sbox`: `cache.n_sboxes > 64`"
+        },
+        {
+          "qid": "Q09",
+          "category": "multi_hop_cross_file",
+          "passed": false,
+          "subscore": 0.0,
+          "matched": [],
+          "missing": [
+            "kv_lora_rank=512",
+            "qk_rope_head_dim=64",
+            "sink=16",
+            "box_top_blocks=96"
+          ],
+          "prediction": "Based on the provided repository files, there is no `horizonkv/attach.py` or `horizonkv/mla.py`, nor any `HorizonMLACache` class, `patch_mla_with_horizonkv`, or `make_mla_horizonkv_cache` function. The codebase contains only `palimpsest` and related modules (e.g., `palimpsest.operators.graft`, `palimpsest.compiler.allocate`). The question references files"
+        },
+        {
+          "qid": "Q10",
+          "category": "multi_hop_cross_file",
+          "passed": false,
+          "subscore": 0.0,
+          "matched": [],
+          "missing": [
+            "file:meta.json",
+            "file:state.npz",
+            "suffix:.mla.blk",
+            "suffix:.mla.box"
+          ],
+          "prediction": "Based on the repository files provided, the question references modules (`horizonkv/attach.py`, `horizonkv/mla.py`) and functions (`load_session()`, `save_mla_session()`, `load_mla_session()`) that **do not exist** anywhere in the supplied codebase.\n\nThe provided file is a single, very large test file (and its surrounding context) for a project called **palimpsest** (with submodules like `palimpse"
+        },
+        {
+          "qid": "Q11",
+          "category": "multi_hop_cross_file",
+          "passed": false,
+          "subscore": 0.0,
+          "matched": [],
+          "missing": [
+            "gqa_refresh=16",
+            "l4_refresh=32",
+            "suffix:.blk",
+            "suffix:.box"
+          ],
+          "prediction": "Based on the provided code, these modules (`horizonkv/gqa_cache.py` and `palimpsest/mlx_x0/l4_archive.py`) and their respective classes (`HorizonGQACache`, `L4Config`, `GroupL4Archive`) **do not exist** in the repository. The provided text only contains code and tests for modules under `palimpsest` (e.g., `palimpsest.compiler`, `palimpsest.operators`,"
+        },
+        {
+          "qid": "Q12",
+          "category": "multi_hop_cross_file",
+          "passed": false,
+          "subscore": 0.0,
+          "matched": [],
+          "missing": [
+            "bin:mlx_tf",
+            "flag:--horizon-kv",
+            "divisor:127"
+          ],
+          "prediction": "Based on the repository contents provided, the files `horizonkv/cli.py` and `palimpsest/mlx_x0/qwen4_hkv.py` do not exist in the codebase.\n\nHowever, analyzing the provided codebase for the referenced logic:\n*   In `palimpsest/compiler/allocate.py` (which handles the `build_tf_command` equivalent logic for slot allocation), the default `bin_name` is **`\"default\"`** and the"
+        }
+      ]
+    }
+  }
+}

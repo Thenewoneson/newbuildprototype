@@ -1,0 +1,3038 @@
+{
+  "summary": {
+    "model": "Qwen/Qwen2.5-1.5B",
+    "n_layers": 28,
+    "n_q": 12,
+    "n_kv": 2,
+    "d_h": 128,
+    "seq_len": 2048,
+    "n_prose": 8,
+    "n_needle": 8
+  },
+  "heads": [
+    {
+      "layer": 0,
+      "head": 0,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.07372,
+      "prose_peak": 0.04955,
+      "needle_peak": 0.0935,
+      "nonlocal_mass_prose": 0.64478
+    },
+    {
+      "layer": 0,
+      "head": 1,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.7555,
+      "prose_peak": 0.7235,
+      "needle_peak": 0.78168,
+      "nonlocal_mass_prose": 0.11759
+    },
+    {
+      "layer": 0,
+      "head": 2,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.04987,
+      "prose_peak": 0.04282,
+      "needle_peak": 0.05564,
+      "nonlocal_mass_prose": 0.15776
+    },
+    {
+      "layer": 0,
+      "head": 3,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.87277,
+      "prose_peak": 0.88189,
+      "needle_peak": 0.86531,
+      "nonlocal_mass_prose": 0.07324
+    },
+    {
+      "layer": 0,
+      "head": 4,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.02667,
+      "prose_peak": 0.02851,
+      "needle_peak": 0.02517,
+      "nonlocal_mass_prose": 0.61257
+    },
+    {
+      "layer": 0,
+      "head": 5,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.03135,
+      "prose_peak": 0.03291,
+      "needle_peak": 0.03007,
+      "nonlocal_mass_prose": 0.12281
+    },
+    {
+      "layer": 0,
+      "head": 6,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.00245,
+      "prose_peak": 0.00254,
+      "needle_peak": 0.00237,
+      "nonlocal_mass_prose": 0.00032
+    },
+    {
+      "layer": 0,
+      "head": 7,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.03705,
+      "prose_peak": 0.03924,
+      "needle_peak": 0.03526,
+      "nonlocal_mass_prose": 0.16835
+    },
+    {
+      "layer": 0,
+      "head": 8,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.04033,
+      "prose_peak": 0.04046,
+      "needle_peak": 0.04022,
+      "nonlocal_mass_prose": 0.06215
+    },
+    {
+      "layer": 0,
+      "head": 9,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.24201,
+      "prose_peak": 0.23615,
+      "needle_peak": 0.2468,
+      "nonlocal_mass_prose": 0.36429
+    },
+    {
+      "layer": 0,
+      "head": 10,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.27081,
+      "prose_peak": 0.22438,
+      "needle_peak": 0.3088,
+      "nonlocal_mass_prose": 0.05236
+    },
+    {
+      "layer": 0,
+      "head": 11,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.01404,
+      "prose_peak": 0.01448,
+      "needle_peak": 0.01367,
+      "nonlocal_mass_prose": 0.06482
+    },
+    {
+      "layer": 1,
+      "head": 0,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.00481,
+      "prose_peak": 0.00479,
+      "needle_peak": 0.00482,
+      "nonlocal_mass_prose": 0.0252
+    },
+    {
+      "layer": 1,
+      "head": 1,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.01484,
+      "prose_peak": 0.01605,
+      "needle_peak": 0.01386,
+      "nonlocal_mass_prose": 0.02905
+    },
+    {
+      "layer": 1,
+      "head": 2,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.03554,
+      "prose_peak": 0.03612,
+      "needle_peak": 0.03507,
+      "nonlocal_mass_prose": 0.27257
+    },
+    {
+      "layer": 1,
+      "head": 3,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.00505,
+      "prose_peak": 0.00478,
+      "needle_peak": 0.00527,
+      "nonlocal_mass_prose": 0.06233
+    },
+    {
+      "layer": 1,
+      "head": 4,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.01215,
+      "prose_peak": 0.01204,
+      "needle_peak": 0.01224,
+      "nonlocal_mass_prose": 0.01204
+    },
+    {
+      "layer": 1,
+      "head": 5,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.0108,
+      "prose_peak": 0.01177,
+      "needle_peak": 0.01001,
+      "nonlocal_mass_prose": 0.87524
+    },
+    {
+      "layer": 1,
+      "head": 6,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.09484,
+      "prose_peak": 0.09577,
+      "needle_peak": 0.09409,
+      "nonlocal_mass_prose": 0.69268
+    },
+    {
+      "layer": 1,
+      "head": 7,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.20332,
+      "prose_peak": 0.21831,
+      "needle_peak": 0.19105,
+      "nonlocal_mass_prose": 0.64251
+    },
+    {
+      "layer": 1,
+      "head": 8,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.03373,
+      "prose_peak": 0.03195,
+      "needle_peak": 0.03519,
+      "nonlocal_mass_prose": 0.72829
+    },
+    {
+      "layer": 1,
+      "head": 9,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.02333,
+      "prose_peak": 0.02357,
+      "needle_peak": 0.02313,
+      "nonlocal_mass_prose": 0.21096
+    },
+    {
+      "layer": 1,
+      "head": 10,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.08025,
+      "prose_peak": 0.0867,
+      "needle_peak": 0.07498,
+      "nonlocal_mass_prose": 0.16107
+    },
+    {
+      "layer": 1,
+      "head": 11,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.02699,
+      "prose_peak": 0.02873,
+      "needle_peak": 0.02556,
+      "nonlocal_mass_prose": 0.23152
+    },
+    {
+      "layer": 2,
+      "head": 0,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.01603,
+      "prose_peak": 0.017,
+      "needle_peak": 0.01523,
+      "nonlocal_mass_prose": 0.06264
+    },
+    {
+      "layer": 2,
+      "head": 1,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.08887,
+      "prose_peak": 0.08953,
+      "needle_peak": 0.08833,
+      "nonlocal_mass_prose": 0.14323
+    },
+    {
+      "layer": 2,
+      "head": 2,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.02189,
+      "prose_peak": 0.01885,
+      "needle_peak": 0.02439,
+      "nonlocal_mass_prose": 0.60584
+    },
+    {
+      "layer": 2,
+      "head": 3,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.61819,
+      "prose_peak": 0.57111,
+      "needle_peak": 0.65671,
+      "nonlocal_mass_prose": 0.48089
+    },
+    {
+      "layer": 2,
+      "head": 4,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.0761,
+      "prose_peak": 0.08224,
+      "needle_peak": 0.07108,
+      "nonlocal_mass_prose": 0.27409
+    },
+    {
+      "layer": 2,
+      "head": 5,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.12433,
+      "prose_peak": 0.10711,
+      "needle_peak": 0.13843,
+      "nonlocal_mass_prose": 0.35551
+    },
+    {
+      "layer": 2,
+      "head": 6,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.06129,
+      "prose_peak": 0.05631,
+      "needle_peak": 0.06536,
+      "nonlocal_mass_prose": 0.30317
+    },
+    {
+      "layer": 2,
+      "head": 7,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.01412,
+      "prose_peak": 0.01488,
+      "needle_peak": 0.01349,
+      "nonlocal_mass_prose": 0.10963
+    },
+    {
+      "layer": 2,
+      "head": 8,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.01774,
+      "prose_peak": 0.01773,
+      "needle_peak": 0.01775,
+      "nonlocal_mass_prose": 0.1097
+    },
+    {
+      "layer": 2,
+      "head": 9,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.09946,
+      "prose_peak": 0.10361,
+      "needle_peak": 0.09606,
+      "nonlocal_mass_prose": 0.29307
+    },
+    {
+      "layer": 2,
+      "head": 10,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.01651,
+      "prose_peak": 0.0155,
+      "needle_peak": 0.01734,
+      "nonlocal_mass_prose": 0.14489
+    },
+    {
+      "layer": 2,
+      "head": 11,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.03319,
+      "prose_peak": 0.04053,
+      "needle_peak": 0.02719,
+      "nonlocal_mass_prose": 0.15687
+    },
+    {
+      "layer": 3,
+      "head": 0,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.01133,
+      "prose_peak": 0.01426,
+      "needle_peak": 0.00893,
+      "nonlocal_mass_prose": 0.03727
+    },
+    {
+      "layer": 3,
+      "head": 1,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.0221,
+      "prose_peak": 0.02377,
+      "needle_peak": 0.02074,
+      "nonlocal_mass_prose": 0.06411
+    },
+    {
+      "layer": 3,
+      "head": 2,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.01668,
+      "prose_peak": 0.01586,
+      "needle_peak": 0.01736,
+      "nonlocal_mass_prose": 0.0374
+    },
+    {
+      "layer": 3,
+      "head": 3,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.0214,
+      "prose_peak": 0.01945,
+      "needle_peak": 0.02299,
+      "nonlocal_mass_prose": 0.05553
+    },
+    {
+      "layer": 3,
+      "head": 4,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.17393,
+      "prose_peak": 0.17632,
+      "needle_peak": 0.17198,
+      "nonlocal_mass_prose": 0.14448
+    },
+    {
+      "layer": 3,
+      "head": 5,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.01657,
+      "prose_peak": 0.015,
+      "needle_peak": 0.01786,
+      "nonlocal_mass_prose": 0.08525
+    },
+    {
+      "layer": 3,
+      "head": 6,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.03232,
+      "prose_peak": 0.03162,
+      "needle_peak": 0.03289,
+      "nonlocal_mass_prose": 0.30824
+    },
+    {
+      "layer": 3,
+      "head": 7,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.05704,
+      "prose_peak": 0.04784,
+      "needle_peak": 0.06458,
+      "nonlocal_mass_prose": 0.41079
+    },
+    {
+      "layer": 3,
+      "head": 8,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.11584,
+      "prose_peak": 0.12107,
+      "needle_peak": 0.11156,
+      "nonlocal_mass_prose": 0.27035
+    },
+    {
+      "layer": 3,
+      "head": 9,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.10466,
+      "prose_peak": 0.10921,
+      "needle_peak": 0.10095,
+      "nonlocal_mass_prose": 0.37915
+    },
+    {
+      "layer": 3,
+      "head": 10,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.05837,
+      "prose_peak": 0.0602,
+      "needle_peak": 0.05687,
+      "nonlocal_mass_prose": 0.12227
+    },
+    {
+      "layer": 3,
+      "head": 11,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.08439,
+      "prose_peak": 0.06437,
+      "needle_peak": 0.10078,
+      "nonlocal_mass_prose": 0.6424
+    },
+    {
+      "layer": 4,
+      "head": 0,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.11352,
+      "prose_peak": 0.0867,
+      "needle_peak": 0.13546,
+      "nonlocal_mass_prose": 0.35063
+    },
+    {
+      "layer": 4,
+      "head": 1,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.12304,
+      "prose_peak": 0.11791,
+      "needle_peak": 0.12725,
+      "nonlocal_mass_prose": 0.45309
+    },
+    {
+      "layer": 4,
+      "head": 2,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.0158,
+      "prose_peak": 0.01972,
+      "needle_peak": 0.01259,
+      "nonlocal_mass_prose": 0.04687
+    },
+    {
+      "layer": 4,
+      "head": 3,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.07798,
+      "prose_peak": 0.08413,
+      "needle_peak": 0.07294,
+      "nonlocal_mass_prose": 0.31678
+    },
+    {
+      "layer": 4,
+      "head": 4,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.19421,
+      "prose_peak": 0.17621,
+      "needle_peak": 0.20894,
+      "nonlocal_mass_prose": 0.45695
+    },
+    {
+      "layer": 4,
+      "head": 5,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.06254,
+      "prose_peak": 0.06326,
+      "needle_peak": 0.06196,
+      "nonlocal_mass_prose": 0.22471
+    },
+    {
+      "layer": 4,
+      "head": 6,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.01225,
+      "prose_peak": 0.01399,
+      "needle_peak": 0.01082,
+      "nonlocal_mass_prose": 0.03253
+    },
+    {
+      "layer": 4,
+      "head": 7,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.00927,
+      "prose_peak": 0.00892,
+      "needle_peak": 0.00955,
+      "nonlocal_mass_prose": 0.02158
+    },
+    {
+      "layer": 4,
+      "head": 8,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.02589,
+      "prose_peak": 0.02706,
+      "needle_peak": 0.02493,
+      "nonlocal_mass_prose": 0.03997
+    },
+    {
+      "layer": 4,
+      "head": 9,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.03281,
+      "prose_peak": 0.03305,
+      "needle_peak": 0.03261,
+      "nonlocal_mass_prose": 0.03467
+    },
+    {
+      "layer": 4,
+      "head": 10,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.38622,
+      "prose_peak": 0.31914,
+      "needle_peak": 0.4411,
+      "nonlocal_mass_prose": 0.43295
+    },
+    {
+      "layer": 4,
+      "head": 11,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.01744,
+      "prose_peak": 0.01753,
+      "needle_peak": 0.01736,
+      "nonlocal_mass_prose": 0.04052
+    },
+    {
+      "layer": 5,
+      "head": 0,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.05374,
+      "prose_peak": 0.03904,
+      "needle_peak": 0.06577,
+      "nonlocal_mass_prose": 0.24151
+    },
+    {
+      "layer": 5,
+      "head": 1,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.0152,
+      "prose_peak": 0.01455,
+      "needle_peak": 0.01573,
+      "nonlocal_mass_prose": 0.04125
+    },
+    {
+      "layer": 5,
+      "head": 2,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.03007,
+      "prose_peak": 0.02938,
+      "needle_peak": 0.03063,
+      "nonlocal_mass_prose": 0.19684
+    },
+    {
+      "layer": 5,
+      "head": 3,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.02545,
+      "prose_peak": 0.02541,
+      "needle_peak": 0.02548,
+      "nonlocal_mass_prose": 0.48052
+    },
+    {
+      "layer": 5,
+      "head": 4,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.12902,
+      "prose_peak": 0.1196,
+      "needle_peak": 0.13673,
+      "nonlocal_mass_prose": 0.66025
+    },
+    {
+      "layer": 5,
+      "head": 5,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.01493,
+      "prose_peak": 0.01411,
+      "needle_peak": 0.0156,
+      "nonlocal_mass_prose": 0.55369
+    },
+    {
+      "layer": 5,
+      "head": 6,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.12974,
+      "prose_peak": 0.14064,
+      "needle_peak": 0.12082,
+      "nonlocal_mass_prose": 0.11888
+    },
+    {
+      "layer": 5,
+      "head": 7,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.06119,
+      "prose_peak": 0.07055,
+      "needle_peak": 0.05353,
+      "nonlocal_mass_prose": 0.04605
+    },
+    {
+      "layer": 5,
+      "head": 8,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.00961,
+      "prose_peak": 0.01228,
+      "needle_peak": 0.00742,
+      "nonlocal_mass_prose": 0.02041
+    },
+    {
+      "layer": 5,
+      "head": 9,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.01537,
+      "prose_peak": 0.02058,
+      "needle_peak": 0.01112,
+      "nonlocal_mass_prose": 0.00889
+    },
+    {
+      "layer": 5,
+      "head": 10,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.12863,
+      "prose_peak": 0.14816,
+      "needle_peak": 0.11266,
+      "nonlocal_mass_prose": 0.02427
+    },
+    {
+      "layer": 5,
+      "head": 11,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.70301,
+      "prose_peak": 0.69431,
+      "needle_peak": 0.71014,
+      "nonlocal_mass_prose": 0.28091
+    },
+    {
+      "layer": 6,
+      "head": 0,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.07811,
+      "prose_peak": 0.06993,
+      "needle_peak": 0.08481,
+      "nonlocal_mass_prose": 0.17879
+    },
+    {
+      "layer": 6,
+      "head": 1,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.41844,
+      "prose_peak": 0.3516,
+      "needle_peak": 0.47314,
+      "nonlocal_mass_prose": 0.20842
+    },
+    {
+      "layer": 6,
+      "head": 2,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.06168,
+      "prose_peak": 0.06729,
+      "needle_peak": 0.0571,
+      "nonlocal_mass_prose": 0.1614
+    },
+    {
+      "layer": 6,
+      "head": 3,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.08038,
+      "prose_peak": 0.07071,
+      "needle_peak": 0.08828,
+      "nonlocal_mass_prose": 0.39068
+    },
+    {
+      "layer": 6,
+      "head": 4,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.0177,
+      "prose_peak": 0.01958,
+      "needle_peak": 0.01617,
+      "nonlocal_mass_prose": 0.0963
+    },
+    {
+      "layer": 6,
+      "head": 5,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.00301,
+      "prose_peak": 0.00281,
+      "needle_peak": 0.00317,
+      "nonlocal_mass_prose": 0.01178
+    },
+    {
+      "layer": 6,
+      "head": 6,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.47924,
+      "prose_peak": 0.46952,
+      "needle_peak": 0.48719,
+      "nonlocal_mass_prose": 0.12302
+    },
+    {
+      "layer": 6,
+      "head": 7,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.79288,
+      "prose_peak": 0.63725,
+      "needle_peak": 0.92021,
+      "nonlocal_mass_prose": 0.38393
+    },
+    {
+      "layer": 6,
+      "head": 8,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.00863,
+      "prose_peak": 0.0099,
+      "needle_peak": 0.00759,
+      "nonlocal_mass_prose": 0.02464
+    },
+    {
+      "layer": 6,
+      "head": 9,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.69849,
+      "prose_peak": 0.46338,
+      "needle_peak": 0.89085,
+      "nonlocal_mass_prose": 0.23149
+    },
+    {
+      "layer": 6,
+      "head": 10,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.01238,
+      "prose_peak": 0.01198,
+      "needle_peak": 0.01271,
+      "nonlocal_mass_prose": 0.0693
+    },
+    {
+      "layer": 6,
+      "head": 11,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.01272,
+      "prose_peak": 0.01333,
+      "needle_peak": 0.01221,
+      "nonlocal_mass_prose": 0.03322
+    },
+    {
+      "layer": 7,
+      "head": 0,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.04742,
+      "prose_peak": 0.04585,
+      "needle_peak": 0.04871,
+      "nonlocal_mass_prose": 0.35903
+    },
+    {
+      "layer": 7,
+      "head": 1,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.03925,
+      "prose_peak": 0.04227,
+      "needle_peak": 0.03677,
+      "nonlocal_mass_prose": 0.0606
+    },
+    {
+      "layer": 7,
+      "head": 2,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.07265,
+      "prose_peak": 0.07936,
+      "needle_peak": 0.06716,
+      "nonlocal_mass_prose": 0.22155
+    },
+    {
+      "layer": 7,
+      "head": 3,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.01197,
+      "prose_peak": 0.0151,
+      "needle_peak": 0.00941,
+      "nonlocal_mass_prose": 0.03787
+    },
+    {
+      "layer": 7,
+      "head": 4,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.1493,
+      "prose_peak": 0.15148,
+      "needle_peak": 0.14751,
+      "nonlocal_mass_prose": 0.45267
+    },
+    {
+      "layer": 7,
+      "head": 5,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.0129,
+      "prose_peak": 0.01459,
+      "needle_peak": 0.01152,
+      "nonlocal_mass_prose": 0.18415
+    },
+    {
+      "layer": 7,
+      "head": 6,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.04924,
+      "prose_peak": 0.04852,
+      "needle_peak": 0.04983,
+      "nonlocal_mass_prose": 0.44174
+    },
+    {
+      "layer": 7,
+      "head": 7,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.01404,
+      "prose_peak": 0.01476,
+      "needle_peak": 0.01345,
+      "nonlocal_mass_prose": 0.04043
+    },
+    {
+      "layer": 7,
+      "head": 8,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.01338,
+      "prose_peak": 0.01548,
+      "needle_peak": 0.01165,
+      "nonlocal_mass_prose": 0.04131
+    },
+    {
+      "layer": 7,
+      "head": 9,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.00566,
+      "prose_peak": 0.00627,
+      "needle_peak": 0.00516,
+      "nonlocal_mass_prose": 0.05457
+    },
+    {
+      "layer": 7,
+      "head": 10,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.02998,
+      "prose_peak": 0.03162,
+      "needle_peak": 0.02864,
+      "nonlocal_mass_prose": 0.10677
+    },
+    {
+      "layer": 7,
+      "head": 11,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.06057,
+      "prose_peak": 0.05804,
+      "needle_peak": 0.06265,
+      "nonlocal_mass_prose": 0.30777
+    },
+    {
+      "layer": 8,
+      "head": 0,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.057,
+      "prose_peak": 0.05991,
+      "needle_peak": 0.05462,
+      "nonlocal_mass_prose": 0.17058
+    },
+    {
+      "layer": 8,
+      "head": 1,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.15567,
+      "prose_peak": 0.17103,
+      "needle_peak": 0.1431,
+      "nonlocal_mass_prose": 0.45347
+    },
+    {
+      "layer": 8,
+      "head": 2,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.12087,
+      "prose_peak": 0.1035,
+      "needle_peak": 0.13508,
+      "nonlocal_mass_prose": 0.43005
+    },
+    {
+      "layer": 8,
+      "head": 3,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.9571,
+      "prose_peak": 0.92241,
+      "needle_peak": 0.98548,
+      "nonlocal_mass_prose": 0.43337
+    },
+    {
+      "layer": 8,
+      "head": 4,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.66788,
+      "prose_peak": 0.63225,
+      "needle_peak": 0.69703,
+      "nonlocal_mass_prose": 0.16521
+    },
+    {
+      "layer": 8,
+      "head": 5,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.06701,
+      "prose_peak": 0.0791,
+      "needle_peak": 0.05713,
+      "nonlocal_mass_prose": 0.04202
+    },
+    {
+      "layer": 8,
+      "head": 6,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.0514,
+      "prose_peak": 0.0702,
+      "needle_peak": 0.03601,
+      "nonlocal_mass_prose": 0.06281
+    },
+    {
+      "layer": 8,
+      "head": 7,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.59186,
+      "prose_peak": 0.42063,
+      "needle_peak": 0.73196,
+      "nonlocal_mass_prose": 0.33472
+    },
+    {
+      "layer": 8,
+      "head": 8,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.02769,
+      "prose_peak": 0.03082,
+      "needle_peak": 0.02512,
+      "nonlocal_mass_prose": 0.07525
+    },
+    {
+      "layer": 8,
+      "head": 9,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.02183,
+      "prose_peak": 0.02378,
+      "needle_peak": 0.02023,
+      "nonlocal_mass_prose": 0.0765
+    },
+    {
+      "layer": 8,
+      "head": 10,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.01264,
+      "prose_peak": 0.01097,
+      "needle_peak": 0.01401,
+      "nonlocal_mass_prose": 0.02905
+    },
+    {
+      "layer": 8,
+      "head": 11,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.00906,
+      "prose_peak": 0.00945,
+      "needle_peak": 0.00873,
+      "nonlocal_mass_prose": 0.0209
+    },
+    {
+      "layer": 9,
+      "head": 0,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.05989,
+      "prose_peak": 0.06305,
+      "needle_peak": 0.0573,
+      "nonlocal_mass_prose": 0.11139
+    },
+    {
+      "layer": 9,
+      "head": 1,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.09673,
+      "prose_peak": 0.10872,
+      "needle_peak": 0.08692,
+      "nonlocal_mass_prose": 0.08393
+    },
+    {
+      "layer": 9,
+      "head": 2,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.0236,
+      "prose_peak": 0.02714,
+      "needle_peak": 0.0207,
+      "nonlocal_mass_prose": 0.03235
+    },
+    {
+      "layer": 9,
+      "head": 3,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.14178,
+      "prose_peak": 0.14058,
+      "needle_peak": 0.14276,
+      "nonlocal_mass_prose": 0.28316
+    },
+    {
+      "layer": 9,
+      "head": 4,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.0598,
+      "prose_peak": 0.07221,
+      "needle_peak": 0.04965,
+      "nonlocal_mass_prose": 0.03861
+    },
+    {
+      "layer": 9,
+      "head": 5,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.05036,
+      "prose_peak": 0.07173,
+      "needle_peak": 0.03288,
+      "nonlocal_mass_prose": 0.06404
+    },
+    {
+      "layer": 9,
+      "head": 6,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.0656,
+      "prose_peak": 0.06014,
+      "needle_peak": 0.07006,
+      "nonlocal_mass_prose": 0.55316
+    },
+    {
+      "layer": 9,
+      "head": 7,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.37687,
+      "prose_peak": 0.37823,
+      "needle_peak": 0.37576,
+      "nonlocal_mass_prose": 0.27267
+    },
+    {
+      "layer": 9,
+      "head": 8,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.33991,
+      "prose_peak": 0.31568,
+      "needle_peak": 0.35973,
+      "nonlocal_mass_prose": 0.57276
+    },
+    {
+      "layer": 9,
+      "head": 9,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.08532,
+      "prose_peak": 0.08835,
+      "needle_peak": 0.08283,
+      "nonlocal_mass_prose": 0.11378
+    },
+    {
+      "layer": 9,
+      "head": 10,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.06619,
+      "prose_peak": 0.06931,
+      "needle_peak": 0.06364,
+      "nonlocal_mass_prose": 0.02637
+    },
+    {
+      "layer": 9,
+      "head": 11,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.02253,
+      "prose_peak": 0.02051,
+      "needle_peak": 0.02418,
+      "nonlocal_mass_prose": 0.03682
+    },
+    {
+      "layer": 10,
+      "head": 0,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.05054,
+      "prose_peak": 0.04695,
+      "needle_peak": 0.05347,
+      "nonlocal_mass_prose": 0.26467
+    },
+    {
+      "layer": 10,
+      "head": 1,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.04081,
+      "prose_peak": 0.04769,
+      "needle_peak": 0.03519,
+      "nonlocal_mass_prose": 0.02307
+    },
+    {
+      "layer": 10,
+      "head": 2,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.10795,
+      "prose_peak": 0.10953,
+      "needle_peak": 0.10665,
+      "nonlocal_mass_prose": 0.27674
+    },
+    {
+      "layer": 10,
+      "head": 3,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.06046,
+      "prose_peak": 0.06753,
+      "needle_peak": 0.05468,
+      "nonlocal_mass_prose": 0.09437
+    },
+    {
+      "layer": 10,
+      "head": 4,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.29016,
+      "prose_peak": 0.21915,
+      "needle_peak": 0.34825,
+      "nonlocal_mass_prose": 0.4715
+    },
+    {
+      "layer": 10,
+      "head": 5,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.02144,
+      "prose_peak": 0.02208,
+      "needle_peak": 0.02092,
+      "nonlocal_mass_prose": 0.05946
+    },
+    {
+      "layer": 10,
+      "head": 6,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.08869,
+      "prose_peak": 0.10567,
+      "needle_peak": 0.07479,
+      "nonlocal_mass_prose": 0.1871
+    },
+    {
+      "layer": 10,
+      "head": 7,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.1868,
+      "prose_peak": 0.19802,
+      "needle_peak": 0.17762,
+      "nonlocal_mass_prose": 0.21821
+    },
+    {
+      "layer": 10,
+      "head": 8,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.0684,
+      "prose_peak": 0.06889,
+      "needle_peak": 0.06801,
+      "nonlocal_mass_prose": 0.16538
+    },
+    {
+      "layer": 10,
+      "head": 9,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.09229,
+      "prose_peak": 0.09027,
+      "needle_peak": 0.09395,
+      "nonlocal_mass_prose": 0.34406
+    },
+    {
+      "layer": 10,
+      "head": 10,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.35817,
+      "prose_peak": 0.3416,
+      "needle_peak": 0.37173,
+      "nonlocal_mass_prose": 0.29892
+    },
+    {
+      "layer": 10,
+      "head": 11,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.15217,
+      "prose_peak": 0.16436,
+      "needle_peak": 0.14219,
+      "nonlocal_mass_prose": 0.22197
+    },
+    {
+      "layer": 11,
+      "head": 0,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.05966,
+      "prose_peak": 0.06403,
+      "needle_peak": 0.05609,
+      "nonlocal_mass_prose": 0.45506
+    },
+    {
+      "layer": 11,
+      "head": 1,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.04252,
+      "prose_peak": 0.04945,
+      "needle_peak": 0.03685,
+      "nonlocal_mass_prose": 0.04416
+    },
+    {
+      "layer": 11,
+      "head": 2,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.15049,
+      "prose_peak": 0.18638,
+      "needle_peak": 0.12112,
+      "nonlocal_mass_prose": 0.02205
+    },
+    {
+      "layer": 11,
+      "head": 3,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.18341,
+      "prose_peak": 0.18123,
+      "needle_peak": 0.1852,
+      "nonlocal_mass_prose": 0.51713
+    },
+    {
+      "layer": 11,
+      "head": 4,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.01118,
+      "prose_peak": 0.0105,
+      "needle_peak": 0.01174,
+      "nonlocal_mass_prose": 0.0136
+    },
+    {
+      "layer": 11,
+      "head": 5,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.11047,
+      "prose_peak": 0.11025,
+      "needle_peak": 0.11065,
+      "nonlocal_mass_prose": 0.20075
+    },
+    {
+      "layer": 11,
+      "head": 6,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.10687,
+      "prose_peak": 0.10397,
+      "needle_peak": 0.10924,
+      "nonlocal_mass_prose": 0.43942
+    },
+    {
+      "layer": 11,
+      "head": 7,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.07866,
+      "prose_peak": 0.07635,
+      "needle_peak": 0.08054,
+      "nonlocal_mass_prose": 0.36429
+    },
+    {
+      "layer": 11,
+      "head": 8,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.02327,
+      "prose_peak": 0.02091,
+      "needle_peak": 0.0252,
+      "nonlocal_mass_prose": 0.04052
+    },
+    {
+      "layer": 11,
+      "head": 9,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.19032,
+      "prose_peak": 0.14579,
+      "needle_peak": 0.22675,
+      "nonlocal_mass_prose": 0.26976
+    },
+    {
+      "layer": 11,
+      "head": 10,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.25215,
+      "prose_peak": 0.18371,
+      "needle_peak": 0.30815,
+      "nonlocal_mass_prose": 0.55641
+    },
+    {
+      "layer": 11,
+      "head": 11,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.05884,
+      "prose_peak": 0.05942,
+      "needle_peak": 0.05836,
+      "nonlocal_mass_prose": 0.05972
+    },
+    {
+      "layer": 12,
+      "head": 0,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.25163,
+      "prose_peak": 0.21974,
+      "needle_peak": 0.27773,
+      "nonlocal_mass_prose": 0.23083
+    },
+    {
+      "layer": 12,
+      "head": 1,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.73564,
+      "prose_peak": 0.61073,
+      "needle_peak": 0.83783,
+      "nonlocal_mass_prose": 0.44963
+    },
+    {
+      "layer": 12,
+      "head": 2,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.20325,
+      "prose_peak": 0.21214,
+      "needle_peak": 0.19597,
+      "nonlocal_mass_prose": 0.24276
+    },
+    {
+      "layer": 12,
+      "head": 3,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.12252,
+      "prose_peak": 0.122,
+      "needle_peak": 0.12295,
+      "nonlocal_mass_prose": 0.46502
+    },
+    {
+      "layer": 12,
+      "head": 4,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.14057,
+      "prose_peak": 0.11706,
+      "needle_peak": 0.15982,
+      "nonlocal_mass_prose": 0.52825
+    },
+    {
+      "layer": 12,
+      "head": 5,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.07879,
+      "prose_peak": 0.09294,
+      "needle_peak": 0.06721,
+      "nonlocal_mass_prose": 0.22271
+    },
+    {
+      "layer": 12,
+      "head": 6,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.40176,
+      "prose_peak": 0.29827,
+      "needle_peak": 0.48645,
+      "nonlocal_mass_prose": 0.31949
+    },
+    {
+      "layer": 12,
+      "head": 7,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.02306,
+      "prose_peak": 0.02783,
+      "needle_peak": 0.01915,
+      "nonlocal_mass_prose": 0.01743
+    },
+    {
+      "layer": 12,
+      "head": 8,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.11719,
+      "prose_peak": 0.13129,
+      "needle_peak": 0.10564,
+      "nonlocal_mass_prose": 0.02662
+    },
+    {
+      "layer": 12,
+      "head": 9,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.08834,
+      "prose_peak": 0.11297,
+      "needle_peak": 0.06819,
+      "nonlocal_mass_prose": 0.07668
+    },
+    {
+      "layer": 12,
+      "head": 10,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.09146,
+      "prose_peak": 0.09387,
+      "needle_peak": 0.08949,
+      "nonlocal_mass_prose": 0.1523
+    },
+    {
+      "layer": 12,
+      "head": 11,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.427,
+      "prose_peak": 0.39073,
+      "needle_peak": 0.45668,
+      "nonlocal_mass_prose": 0.22754
+    },
+    {
+      "layer": 13,
+      "head": 0,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.05,
+      "prose_peak": 0.05562,
+      "needle_peak": 0.04541,
+      "nonlocal_mass_prose": 0.01814
+    },
+    {
+      "layer": 13,
+      "head": 1,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.22256,
+      "prose_peak": 0.21799,
+      "needle_peak": 0.22631,
+      "nonlocal_mass_prose": 0.42571
+    },
+    {
+      "layer": 13,
+      "head": 2,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.01746,
+      "prose_peak": 0.01805,
+      "needle_peak": 0.01697,
+      "nonlocal_mass_prose": 0.01677
+    },
+    {
+      "layer": 13,
+      "head": 3,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.02803,
+      "prose_peak": 0.03011,
+      "needle_peak": 0.02633,
+      "nonlocal_mass_prose": 0.03404
+    },
+    {
+      "layer": 13,
+      "head": 4,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.00808,
+      "prose_peak": 0.009,
+      "needle_peak": 0.00734,
+      "nonlocal_mass_prose": 0.0099
+    },
+    {
+      "layer": 13,
+      "head": 5,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.04551,
+      "prose_peak": 0.04456,
+      "needle_peak": 0.04628,
+      "nonlocal_mass_prose": 0.30054
+    },
+    {
+      "layer": 13,
+      "head": 6,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.08304,
+      "prose_peak": 0.09948,
+      "needle_peak": 0.06959,
+      "nonlocal_mass_prose": 0.07948
+    },
+    {
+      "layer": 13,
+      "head": 7,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.11987,
+      "prose_peak": 0.13621,
+      "needle_peak": 0.1065,
+      "nonlocal_mass_prose": 0.17286
+    },
+    {
+      "layer": 13,
+      "head": 8,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.12336,
+      "prose_peak": 0.14506,
+      "needle_peak": 0.10561,
+      "nonlocal_mass_prose": 0.13117
+    },
+    {
+      "layer": 13,
+      "head": 9,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.102,
+      "prose_peak": 0.10901,
+      "needle_peak": 0.09627,
+      "nonlocal_mass_prose": 0.16282
+    },
+    {
+      "layer": 13,
+      "head": 10,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.10567,
+      "prose_peak": 0.11646,
+      "needle_peak": 0.09684,
+      "nonlocal_mass_prose": 0.14784
+    },
+    {
+      "layer": 13,
+      "head": 11,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.09233,
+      "prose_peak": 0.10604,
+      "needle_peak": 0.08112,
+      "nonlocal_mass_prose": 0.13084
+    },
+    {
+      "layer": 14,
+      "head": 0,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.70089,
+      "prose_peak": 0.60634,
+      "needle_peak": 0.77825,
+      "nonlocal_mass_prose": 0.15119
+    },
+    {
+      "layer": 14,
+      "head": 1,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.48449,
+      "prose_peak": 0.46085,
+      "needle_peak": 0.50382,
+      "nonlocal_mass_prose": 0.27916
+    },
+    {
+      "layer": 14,
+      "head": 2,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.24698,
+      "prose_peak": 0.21953,
+      "needle_peak": 0.26944,
+      "nonlocal_mass_prose": 0.37867
+    },
+    {
+      "layer": 14,
+      "head": 3,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.96011,
+      "prose_peak": 0.9225,
+      "needle_peak": 0.99088,
+      "nonlocal_mass_prose": 0.45113
+    },
+    {
+      "layer": 14,
+      "head": 4,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.82687,
+      "prose_peak": 0.69737,
+      "needle_peak": 0.93282,
+      "nonlocal_mass_prose": 0.20963
+    },
+    {
+      "layer": 14,
+      "head": 5,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.63333,
+      "prose_peak": 0.49927,
+      "needle_peak": 0.74302,
+      "nonlocal_mass_prose": 0.13196
+    },
+    {
+      "layer": 14,
+      "head": 6,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.33734,
+      "prose_peak": 0.24599,
+      "needle_peak": 0.41207,
+      "nonlocal_mass_prose": 0.32199
+    },
+    {
+      "layer": 14,
+      "head": 7,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.05636,
+      "prose_peak": 0.0648,
+      "needle_peak": 0.04946,
+      "nonlocal_mass_prose": 0.04428
+    },
+    {
+      "layer": 14,
+      "head": 8,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.06883,
+      "prose_peak": 0.07833,
+      "needle_peak": 0.06106,
+      "nonlocal_mass_prose": 0.03673
+    },
+    {
+      "layer": 14,
+      "head": 9,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.03101,
+      "prose_peak": 0.0362,
+      "needle_peak": 0.02676,
+      "nonlocal_mass_prose": 0.04473
+    },
+    {
+      "layer": 14,
+      "head": 10,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.11062,
+      "prose_peak": 0.09946,
+      "needle_peak": 0.11975,
+      "nonlocal_mass_prose": 0.22885
+    },
+    {
+      "layer": 14,
+      "head": 11,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.19194,
+      "prose_peak": 0.18786,
+      "needle_peak": 0.19527,
+      "nonlocal_mass_prose": 0.25655
+    },
+    {
+      "layer": 15,
+      "head": 0,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.10394,
+      "prose_peak": 0.10319,
+      "needle_peak": 0.10455,
+      "nonlocal_mass_prose": 0.13605
+    },
+    {
+      "layer": 15,
+      "head": 1,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.11899,
+      "prose_peak": 0.10887,
+      "needle_peak": 0.12726,
+      "nonlocal_mass_prose": 0.32578
+    },
+    {
+      "layer": 15,
+      "head": 2,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.11282,
+      "prose_peak": 0.10322,
+      "needle_peak": 0.12068,
+      "nonlocal_mass_prose": 0.33617
+    },
+    {
+      "layer": 15,
+      "head": 3,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.05816,
+      "prose_peak": 0.06133,
+      "needle_peak": 0.05557,
+      "nonlocal_mass_prose": 0.43378
+    },
+    {
+      "layer": 15,
+      "head": 4,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.08017,
+      "prose_peak": 0.07043,
+      "needle_peak": 0.08814,
+      "nonlocal_mass_prose": 0.20661
+    },
+    {
+      "layer": 15,
+      "head": 5,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.01881,
+      "prose_peak": 0.02229,
+      "needle_peak": 0.01596,
+      "nonlocal_mass_prose": 0.03362
+    },
+    {
+      "layer": 15,
+      "head": 6,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.09641,
+      "prose_peak": 0.09729,
+      "needle_peak": 0.09569,
+      "nonlocal_mass_prose": 0.57779
+    },
+    {
+      "layer": 15,
+      "head": 7,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.00022,
+      "prose_peak": 5e-05,
+      "needle_peak": 0.00035,
+      "nonlocal_mass_prose": 0.0
+    },
+    {
+      "layer": 15,
+      "head": 8,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.08483,
+      "prose_peak": 0.06625,
+      "needle_peak": 0.10004,
+      "nonlocal_mass_prose": 0.34959
+    },
+    {
+      "layer": 15,
+      "head": 9,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.02064,
+      "prose_peak": 0.02105,
+      "needle_peak": 0.02029,
+      "nonlocal_mass_prose": 0.02102
+    },
+    {
+      "layer": 15,
+      "head": 10,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.05491,
+      "prose_peak": 0.05804,
+      "needle_peak": 0.05235,
+      "nonlocal_mass_prose": 0.13999
+    },
+    {
+      "layer": 15,
+      "head": 11,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.09117,
+      "prose_peak": 0.09618,
+      "needle_peak": 0.08707,
+      "nonlocal_mass_prose": 0.10089
+    },
+    {
+      "layer": 16,
+      "head": 0,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.47023,
+      "prose_peak": 0.42877,
+      "needle_peak": 0.50415,
+      "nonlocal_mass_prose": 0.37096
+    },
+    {
+      "layer": 16,
+      "head": 1,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.21602,
+      "prose_peak": 0.19085,
+      "needle_peak": 0.23661,
+      "nonlocal_mass_prose": 0.37264
+    },
+    {
+      "layer": 16,
+      "head": 2,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.61942,
+      "prose_peak": 0.57139,
+      "needle_peak": 0.65871,
+      "nonlocal_mass_prose": 0.58092
+    },
+    {
+      "layer": 16,
+      "head": 3,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.19674,
+      "prose_peak": 0.17487,
+      "needle_peak": 0.21463,
+      "nonlocal_mass_prose": 0.51565
+    },
+    {
+      "layer": 16,
+      "head": 4,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.36399,
+      "prose_peak": 0.36561,
+      "needle_peak": 0.36266,
+      "nonlocal_mass_prose": 0.41968
+    },
+    {
+      "layer": 16,
+      "head": 5,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.4096,
+      "prose_peak": 0.36937,
+      "needle_peak": 0.4425,
+      "nonlocal_mass_prose": 0.47791
+    },
+    {
+      "layer": 16,
+      "head": 6,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.0614,
+      "prose_peak": 0.06094,
+      "needle_peak": 0.06178,
+      "nonlocal_mass_prose": 0.29888
+    },
+    {
+      "layer": 16,
+      "head": 7,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.19473,
+      "prose_peak": 0.19366,
+      "needle_peak": 0.19561,
+      "nonlocal_mass_prose": 0.33555
+    },
+    {
+      "layer": 16,
+      "head": 8,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.05073,
+      "prose_peak": 0.05118,
+      "needle_peak": 0.05036,
+      "nonlocal_mass_prose": 0.08108
+    },
+    {
+      "layer": 16,
+      "head": 9,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.10575,
+      "prose_peak": 0.07308,
+      "needle_peak": 0.13248,
+      "nonlocal_mass_prose": 0.64799
+    },
+    {
+      "layer": 16,
+      "head": 10,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.22081,
+      "prose_peak": 0.18204,
+      "needle_peak": 0.25253,
+      "nonlocal_mass_prose": 0.27539
+    },
+    {
+      "layer": 16,
+      "head": 11,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.47407,
+      "prose_peak": 0.38897,
+      "needle_peak": 0.54369,
+      "nonlocal_mass_prose": 0.50656
+    },
+    {
+      "layer": 17,
+      "head": 0,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.06015,
+      "prose_peak": 0.06659,
+      "needle_peak": 0.05487,
+      "nonlocal_mass_prose": 0.03605
+    },
+    {
+      "layer": 17,
+      "head": 1,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.2006,
+      "prose_peak": 0.22812,
+      "needle_peak": 0.17809,
+      "nonlocal_mass_prose": 0.24216
+    },
+    {
+      "layer": 17,
+      "head": 2,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.54276,
+      "prose_peak": 0.50004,
+      "needle_peak": 0.57772,
+      "nonlocal_mass_prose": 0.36961
+    },
+    {
+      "layer": 17,
+      "head": 3,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.0687,
+      "prose_peak": 0.06901,
+      "needle_peak": 0.06844,
+      "nonlocal_mass_prose": 0.19312
+    },
+    {
+      "layer": 17,
+      "head": 4,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.13283,
+      "prose_peak": 0.15141,
+      "needle_peak": 0.11762,
+      "nonlocal_mass_prose": 0.09905
+    },
+    {
+      "layer": 17,
+      "head": 5,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.09273,
+      "prose_peak": 0.10104,
+      "needle_peak": 0.08593,
+      "nonlocal_mass_prose": 0.15372
+    },
+    {
+      "layer": 17,
+      "head": 6,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.2326,
+      "prose_peak": 0.187,
+      "needle_peak": 0.26991,
+      "nonlocal_mass_prose": 0.58774
+    },
+    {
+      "layer": 17,
+      "head": 7,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.0272,
+      "prose_peak": 0.01836,
+      "needle_peak": 0.03443,
+      "nonlocal_mass_prose": 0.65058
+    },
+    {
+      "layer": 17,
+      "head": 8,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.06392,
+      "prose_peak": 0.06355,
+      "needle_peak": 0.06423,
+      "nonlocal_mass_prose": 0.05743
+    },
+    {
+      "layer": 17,
+      "head": 9,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.28056,
+      "prose_peak": 0.24862,
+      "needle_peak": 0.30669,
+      "nonlocal_mass_prose": 0.67192
+    },
+    {
+      "layer": 17,
+      "head": 10,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.05529,
+      "prose_peak": 0.05924,
+      "needle_peak": 0.05207,
+      "nonlocal_mass_prose": 0.59903
+    },
+    {
+      "layer": 17,
+      "head": 11,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.10096,
+      "prose_peak": 0.10444,
+      "needle_peak": 0.0981,
+      "nonlocal_mass_prose": 0.6984
+    },
+    {
+      "layer": 18,
+      "head": 0,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.07407,
+      "prose_peak": 0.06404,
+      "needle_peak": 0.08227,
+      "nonlocal_mass_prose": 0.0874
+    },
+    {
+      "layer": 18,
+      "head": 1,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.21986,
+      "prose_peak": 0.24047,
+      "needle_peak": 0.20299,
+      "nonlocal_mass_prose": 0.50905
+    },
+    {
+      "layer": 18,
+      "head": 2,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.04874,
+      "prose_peak": 0.05491,
+      "needle_peak": 0.04369,
+      "nonlocal_mass_prose": 0.03517
+    },
+    {
+      "layer": 18,
+      "head": 3,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.2154,
+      "prose_peak": 0.23741,
+      "needle_peak": 0.19739,
+      "nonlocal_mass_prose": 0.49181
+    },
+    {
+      "layer": 18,
+      "head": 4,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.06028,
+      "prose_peak": 0.05998,
+      "needle_peak": 0.06053,
+      "nonlocal_mass_prose": 0.02503
+    },
+    {
+      "layer": 18,
+      "head": 5,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.0447,
+      "prose_peak": 0.04666,
+      "needle_peak": 0.0431,
+      "nonlocal_mass_prose": 0.18907
+    },
+    {
+      "layer": 18,
+      "head": 6,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.04048,
+      "prose_peak": 0.03323,
+      "needle_peak": 0.04641,
+      "nonlocal_mass_prose": 0.5199
+    },
+    {
+      "layer": 18,
+      "head": 7,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.09229,
+      "prose_peak": 0.10426,
+      "needle_peak": 0.0825,
+      "nonlocal_mass_prose": 0.12782
+    },
+    {
+      "layer": 18,
+      "head": 8,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.00955,
+      "prose_peak": 0.00854,
+      "needle_peak": 0.01037,
+      "nonlocal_mass_prose": 0.01183
+    },
+    {
+      "layer": 18,
+      "head": 9,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.18521,
+      "prose_peak": 0.1843,
+      "needle_peak": 0.18595,
+      "nonlocal_mass_prose": 0.18017
+    },
+    {
+      "layer": 18,
+      "head": 10,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.03216,
+      "prose_peak": 0.03396,
+      "needle_peak": 0.0307,
+      "nonlocal_mass_prose": 0.03084
+    },
+    {
+      "layer": 18,
+      "head": 11,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.01994,
+      "prose_peak": 0.02078,
+      "needle_peak": 0.01925,
+      "nonlocal_mass_prose": 0.03871
+    },
+    {
+      "layer": 19,
+      "head": 0,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.38571,
+      "prose_peak": 0.36103,
+      "needle_peak": 0.40591,
+      "nonlocal_mass_prose": 0.33235
+    },
+    {
+      "layer": 19,
+      "head": 1,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.74251,
+      "prose_peak": 0.59268,
+      "needle_peak": 0.8651,
+      "nonlocal_mass_prose": 0.31198
+    },
+    {
+      "layer": 19,
+      "head": 2,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.36317,
+      "prose_peak": 0.33627,
+      "needle_peak": 0.38517,
+      "nonlocal_mass_prose": 0.5638
+    },
+    {
+      "layer": 19,
+      "head": 3,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.89039,
+      "prose_peak": 0.80219,
+      "needle_peak": 0.96255,
+      "nonlocal_mass_prose": 0.31463
+    },
+    {
+      "layer": 19,
+      "head": 4,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.45847,
+      "prose_peak": 0.29201,
+      "needle_peak": 0.59467,
+      "nonlocal_mass_prose": 0.47103
+    },
+    {
+      "layer": 19,
+      "head": 5,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.77437,
+      "prose_peak": 0.62227,
+      "needle_peak": 0.89881,
+      "nonlocal_mass_prose": 0.30929
+    },
+    {
+      "layer": 19,
+      "head": 6,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.01295,
+      "prose_peak": 0.01389,
+      "needle_peak": 0.01218,
+      "nonlocal_mass_prose": 0.03794
+    },
+    {
+      "layer": 19,
+      "head": 7,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.01771,
+      "prose_peak": 0.01846,
+      "needle_peak": 0.0171,
+      "nonlocal_mass_prose": 0.02445
+    },
+    {
+      "layer": 19,
+      "head": 8,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.06878,
+      "prose_peak": 0.07117,
+      "needle_peak": 0.06683,
+      "nonlocal_mass_prose": 0.04235
+    },
+    {
+      "layer": 19,
+      "head": 9,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.08665,
+      "prose_peak": 0.09661,
+      "needle_peak": 0.0785,
+      "nonlocal_mass_prose": 0.21859
+    },
+    {
+      "layer": 19,
+      "head": 10,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.14033,
+      "prose_peak": 0.14086,
+      "needle_peak": 0.13989,
+      "nonlocal_mass_prose": 0.05544
+    },
+    {
+      "layer": 19,
+      "head": 11,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.02288,
+      "prose_peak": 0.02538,
+      "needle_peak": 0.02083,
+      "nonlocal_mass_prose": 0.01233
+    },
+    {
+      "layer": 20,
+      "head": 0,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.10553,
+      "prose_peak": 0.10033,
+      "needle_peak": 0.10979,
+      "nonlocal_mass_prose": 0.19835
+    },
+    {
+      "layer": 20,
+      "head": 1,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.2322,
+      "prose_peak": 0.21604,
+      "needle_peak": 0.24542,
+      "nonlocal_mass_prose": 0.3341
+    },
+    {
+      "layer": 20,
+      "head": 2,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.2613,
+      "prose_peak": 0.18895,
+      "needle_peak": 0.32049,
+      "nonlocal_mass_prose": 0.22288
+    },
+    {
+      "layer": 20,
+      "head": 3,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.39928,
+      "prose_peak": 0.32967,
+      "needle_peak": 0.45623,
+      "nonlocal_mass_prose": 0.3189
+    },
+    {
+      "layer": 20,
+      "head": 4,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.17366,
+      "prose_peak": 0.16488,
+      "needle_peak": 0.18085,
+      "nonlocal_mass_prose": 0.26835
+    },
+    {
+      "layer": 20,
+      "head": 5,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.25647,
+      "prose_peak": 0.2642,
+      "needle_peak": 0.25015,
+      "nonlocal_mass_prose": 0.31181
+    },
+    {
+      "layer": 20,
+      "head": 6,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.16358,
+      "prose_peak": 0.15689,
+      "needle_peak": 0.16906,
+      "nonlocal_mass_prose": 0.3175
+    },
+    {
+      "layer": 20,
+      "head": 7,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.03615,
+      "prose_peak": 0.03483,
+      "needle_peak": 0.03723,
+      "nonlocal_mass_prose": 0.20406
+    },
+    {
+      "layer": 20,
+      "head": 8,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.07151,
+      "prose_peak": 0.06328,
+      "needle_peak": 0.07824,
+      "nonlocal_mass_prose": 0.07926
+    },
+    {
+      "layer": 20,
+      "head": 9,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.43405,
+      "prose_peak": 0.42663,
+      "needle_peak": 0.44012,
+      "nonlocal_mass_prose": 0.51676
+    },
+    {
+      "layer": 20,
+      "head": 10,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.12112,
+      "prose_peak": 0.10394,
+      "needle_peak": 0.13518,
+      "nonlocal_mass_prose": 0.25902
+    },
+    {
+      "layer": 20,
+      "head": 11,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.19766,
+      "prose_peak": 0.19224,
+      "needle_peak": 0.2021,
+      "nonlocal_mass_prose": 0.31295
+    },
+    {
+      "layer": 21,
+      "head": 0,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.1176,
+      "prose_peak": 0.11072,
+      "needle_peak": 0.12324,
+      "nonlocal_mass_prose": 0.27254
+    },
+    {
+      "layer": 21,
+      "head": 1,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.0846,
+      "prose_peak": 0.09423,
+      "needle_peak": 0.07673,
+      "nonlocal_mass_prose": 0.30062
+    },
+    {
+      "layer": 21,
+      "head": 2,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.14274,
+      "prose_peak": 0.12869,
+      "needle_peak": 0.15424,
+      "nonlocal_mass_prose": 0.44017
+    },
+    {
+      "layer": 21,
+      "head": 3,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.06801,
+      "prose_peak": 0.06498,
+      "needle_peak": 0.0705,
+      "nonlocal_mass_prose": 0.07577
+    },
+    {
+      "layer": 21,
+      "head": 4,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.1314,
+      "prose_peak": 0.11147,
+      "needle_peak": 0.14771,
+      "nonlocal_mass_prose": 0.22287
+    },
+    {
+      "layer": 21,
+      "head": 5,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.23577,
+      "prose_peak": 0.23273,
+      "needle_peak": 0.23826,
+      "nonlocal_mass_prose": 0.53292
+    },
+    {
+      "layer": 21,
+      "head": 6,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.15485,
+      "prose_peak": 0.1452,
+      "needle_peak": 0.16274,
+      "nonlocal_mass_prose": 0.46747
+    },
+    {
+      "layer": 21,
+      "head": 7,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.07576,
+      "prose_peak": 0.08389,
+      "needle_peak": 0.0691,
+      "nonlocal_mass_prose": 0.17148
+    },
+    {
+      "layer": 21,
+      "head": 8,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.15242,
+      "prose_peak": 0.1488,
+      "needle_peak": 0.15539,
+      "nonlocal_mass_prose": 0.22141
+    },
+    {
+      "layer": 21,
+      "head": 9,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.20456,
+      "prose_peak": 0.21906,
+      "needle_peak": 0.1927,
+      "nonlocal_mass_prose": 0.3583
+    },
+    {
+      "layer": 21,
+      "head": 10,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.09478,
+      "prose_peak": 0.10377,
+      "needle_peak": 0.08743,
+      "nonlocal_mass_prose": 0.19357
+    },
+    {
+      "layer": 21,
+      "head": 11,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.46166,
+      "prose_peak": 0.49987,
+      "needle_peak": 0.4304,
+      "nonlocal_mass_prose": 0.45403
+    },
+    {
+      "layer": 22,
+      "head": 0,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.01908,
+      "prose_peak": 0.01837,
+      "needle_peak": 0.01966,
+      "nonlocal_mass_prose": 0.01632
+    },
+    {
+      "layer": 22,
+      "head": 1,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.02684,
+      "prose_peak": 0.02826,
+      "needle_peak": 0.02567,
+      "nonlocal_mass_prose": 0.05701
+    },
+    {
+      "layer": 22,
+      "head": 2,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.01805,
+      "prose_peak": 0.01529,
+      "needle_peak": 0.0203,
+      "nonlocal_mass_prose": 0.02126
+    },
+    {
+      "layer": 22,
+      "head": 3,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.02972,
+      "prose_peak": 0.03196,
+      "needle_peak": 0.02788,
+      "nonlocal_mass_prose": 0.10478
+    },
+    {
+      "layer": 22,
+      "head": 4,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.40789,
+      "prose_peak": 0.36562,
+      "needle_peak": 0.44247,
+      "nonlocal_mass_prose": 0.23006
+    },
+    {
+      "layer": 22,
+      "head": 5,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.12076,
+      "prose_peak": 0.10682,
+      "needle_peak": 0.13217,
+      "nonlocal_mass_prose": 0.29663
+    },
+    {
+      "layer": 22,
+      "head": 6,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.1614,
+      "prose_peak": 0.14404,
+      "needle_peak": 0.17561,
+      "nonlocal_mass_prose": 0.3608
+    },
+    {
+      "layer": 22,
+      "head": 7,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.67233,
+      "prose_peak": 0.53853,
+      "needle_peak": 0.7818,
+      "nonlocal_mass_prose": 0.38974
+    },
+    {
+      "layer": 22,
+      "head": 8,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.20485,
+      "prose_peak": 0.14257,
+      "needle_peak": 0.2558,
+      "nonlocal_mass_prose": 0.1029
+    },
+    {
+      "layer": 22,
+      "head": 9,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.14471,
+      "prose_peak": 0.15594,
+      "needle_peak": 0.13553,
+      "nonlocal_mass_prose": 0.16003
+    },
+    {
+      "layer": 22,
+      "head": 10,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.43015,
+      "prose_peak": 0.21861,
+      "needle_peak": 0.60322,
+      "nonlocal_mass_prose": 0.29604
+    },
+    {
+      "layer": 22,
+      "head": 11,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.25893,
+      "prose_peak": 0.2058,
+      "needle_peak": 0.30241,
+      "nonlocal_mass_prose": 0.31283
+    },
+    {
+      "layer": 23,
+      "head": 0,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.5288,
+      "prose_peak": 0.33919,
+      "needle_peak": 0.68394,
+      "nonlocal_mass_prose": 0.38538
+    },
+    {
+      "layer": 23,
+      "head": 1,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.62205,
+      "prose_peak": 0.49042,
+      "needle_peak": 0.72976,
+      "nonlocal_mass_prose": 0.41296
+    },
+    {
+      "layer": 23,
+      "head": 2,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.8029,
+      "prose_peak": 0.61581,
+      "needle_peak": 0.95597,
+      "nonlocal_mass_prose": 0.3909
+    },
+    {
+      "layer": 23,
+      "head": 3,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.30596,
+      "prose_peak": 0.22343,
+      "needle_peak": 0.37349,
+      "nonlocal_mass_prose": 0.34328
+    },
+    {
+      "layer": 23,
+      "head": 4,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.57885,
+      "prose_peak": 0.31984,
+      "needle_peak": 0.79076,
+      "nonlocal_mass_prose": 0.42905
+    },
+    {
+      "layer": 23,
+      "head": 5,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.16328,
+      "prose_peak": 0.17681,
+      "needle_peak": 0.1522,
+      "nonlocal_mass_prose": 0.27054
+    },
+    {
+      "layer": 23,
+      "head": 6,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.18477,
+      "prose_peak": 0.1991,
+      "needle_peak": 0.17305,
+      "nonlocal_mass_prose": 0.0964
+    },
+    {
+      "layer": 23,
+      "head": 7,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.02314,
+      "prose_peak": 0.02328,
+      "needle_peak": 0.02302,
+      "nonlocal_mass_prose": 0.38559
+    },
+    {
+      "layer": 23,
+      "head": 8,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.43984,
+      "prose_peak": 0.44379,
+      "needle_peak": 0.43661,
+      "nonlocal_mass_prose": 0.45586
+    },
+    {
+      "layer": 23,
+      "head": 9,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.01528,
+      "prose_peak": 0.01338,
+      "needle_peak": 0.01683,
+      "nonlocal_mass_prose": 0.03679
+    },
+    {
+      "layer": 23,
+      "head": 10,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.01856,
+      "prose_peak": 0.02035,
+      "needle_peak": 0.0171,
+      "nonlocal_mass_prose": 0.03509
+    },
+    {
+      "layer": 23,
+      "head": 11,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.08943,
+      "prose_peak": 0.08169,
+      "needle_peak": 0.09576,
+      "nonlocal_mass_prose": 0.07456
+    },
+    {
+      "layer": 24,
+      "head": 0,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.04967,
+      "prose_peak": 0.04147,
+      "needle_peak": 0.05637,
+      "nonlocal_mass_prose": 0.03067
+    },
+    {
+      "layer": 24,
+      "head": 1,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.0664,
+      "prose_peak": 0.07038,
+      "needle_peak": 0.06314,
+      "nonlocal_mass_prose": 0.05889
+    },
+    {
+      "layer": 24,
+      "head": 2,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.08301,
+      "prose_peak": 0.07924,
+      "needle_peak": 0.08609,
+      "nonlocal_mass_prose": 0.17918
+    },
+    {
+      "layer": 24,
+      "head": 3,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.06335,
+      "prose_peak": 0.06304,
+      "needle_peak": 0.06361,
+      "nonlocal_mass_prose": 0.08666
+    },
+    {
+      "layer": 24,
+      "head": 4,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.06529,
+      "prose_peak": 0.04954,
+      "needle_peak": 0.07818,
+      "nonlocal_mass_prose": 0.04394
+    },
+    {
+      "layer": 24,
+      "head": 5,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.0889,
+      "prose_peak": 0.09078,
+      "needle_peak": 0.08736,
+      "nonlocal_mass_prose": 0.16079
+    },
+    {
+      "layer": 24,
+      "head": 6,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.16168,
+      "prose_peak": 0.15435,
+      "needle_peak": 0.16767,
+      "nonlocal_mass_prose": 0.32038
+    },
+    {
+      "layer": 24,
+      "head": 7,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.0158,
+      "prose_peak": 0.01817,
+      "needle_peak": 0.01386,
+      "nonlocal_mass_prose": 0.06899
+    },
+    {
+      "layer": 24,
+      "head": 8,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.0698,
+      "prose_peak": 0.07042,
+      "needle_peak": 0.06929,
+      "nonlocal_mass_prose": 0.33603
+    },
+    {
+      "layer": 24,
+      "head": 9,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.15368,
+      "prose_peak": 0.14245,
+      "needle_peak": 0.16286,
+      "nonlocal_mass_prose": 0.32701
+    },
+    {
+      "layer": 24,
+      "head": 10,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.23537,
+      "prose_peak": 0.19724,
+      "needle_peak": 0.26656,
+      "nonlocal_mass_prose": 0.37487
+    },
+    {
+      "layer": 24,
+      "head": 11,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.15796,
+      "prose_peak": 0.15683,
+      "needle_peak": 0.15889,
+      "nonlocal_mass_prose": 0.3029
+    },
+    {
+      "layer": 25,
+      "head": 0,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.04542,
+      "prose_peak": 0.04807,
+      "needle_peak": 0.04324,
+      "nonlocal_mass_prose": 0.27214
+    },
+    {
+      "layer": 25,
+      "head": 1,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.03937,
+      "prose_peak": 0.0433,
+      "needle_peak": 0.03615,
+      "nonlocal_mass_prose": 0.15646
+    },
+    {
+      "layer": 25,
+      "head": 2,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.01872,
+      "prose_peak": 0.02184,
+      "needle_peak": 0.01617,
+      "nonlocal_mass_prose": 0.09371
+    },
+    {
+      "layer": 25,
+      "head": 3,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.01979,
+      "prose_peak": 0.02216,
+      "needle_peak": 0.01786,
+      "nonlocal_mass_prose": 0.11555
+    },
+    {
+      "layer": 25,
+      "head": 4,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.30221,
+      "prose_peak": 0.25538,
+      "needle_peak": 0.34053,
+      "nonlocal_mass_prose": 0.47591
+    },
+    {
+      "layer": 25,
+      "head": 5,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.10402,
+      "prose_peak": 0.09251,
+      "needle_peak": 0.11344,
+      "nonlocal_mass_prose": 0.37772
+    },
+    {
+      "layer": 25,
+      "head": 6,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.1727,
+      "prose_peak": 0.1605,
+      "needle_peak": 0.18269,
+      "nonlocal_mass_prose": 0.40535
+    },
+    {
+      "layer": 25,
+      "head": 7,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.18239,
+      "prose_peak": 0.18205,
+      "needle_peak": 0.18267,
+      "nonlocal_mass_prose": 0.52139
+    },
+    {
+      "layer": 25,
+      "head": 8,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.25095,
+      "prose_peak": 0.25608,
+      "needle_peak": 0.24675,
+      "nonlocal_mass_prose": 0.55326
+    },
+    {
+      "layer": 25,
+      "head": 9,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.18314,
+      "prose_peak": 0.19336,
+      "needle_peak": 0.17478,
+      "nonlocal_mass_prose": 0.40198
+    },
+    {
+      "layer": 25,
+      "head": 10,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.17507,
+      "prose_peak": 0.19353,
+      "needle_peak": 0.15997,
+      "nonlocal_mass_prose": 0.53279
+    },
+    {
+      "layer": 25,
+      "head": 11,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.29428,
+      "prose_peak": 0.32321,
+      "needle_peak": 0.27061,
+      "nonlocal_mass_prose": 0.58915
+    },
+    {
+      "layer": 26,
+      "head": 0,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.03153,
+      "prose_peak": 0.03411,
+      "needle_peak": 0.02943,
+      "nonlocal_mass_prose": 0.3306
+    },
+    {
+      "layer": 26,
+      "head": 1,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.10346,
+      "prose_peak": 0.10147,
+      "needle_peak": 0.1051,
+      "nonlocal_mass_prose": 0.43386
+    },
+    {
+      "layer": 26,
+      "head": 2,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.17315,
+      "prose_peak": 0.15159,
+      "needle_peak": 0.1908,
+      "nonlocal_mass_prose": 0.43907
+    },
+    {
+      "layer": 26,
+      "head": 3,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.16258,
+      "prose_peak": 0.1252,
+      "needle_peak": 0.19317,
+      "nonlocal_mass_prose": 0.43212
+    },
+    {
+      "layer": 26,
+      "head": 4,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.20792,
+      "prose_peak": 0.19621,
+      "needle_peak": 0.2175,
+      "nonlocal_mass_prose": 0.44782
+    },
+    {
+      "layer": 26,
+      "head": 5,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.03075,
+      "prose_peak": 0.03187,
+      "needle_peak": 0.02983,
+      "nonlocal_mass_prose": 0.21856
+    },
+    {
+      "layer": 26,
+      "head": 6,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.15069,
+      "prose_peak": 0.11969,
+      "needle_peak": 0.17604,
+      "nonlocal_mass_prose": 0.40915
+    },
+    {
+      "layer": 26,
+      "head": 7,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.12346,
+      "prose_peak": 0.1137,
+      "needle_peak": 0.13144,
+      "nonlocal_mass_prose": 0.46246
+    },
+    {
+      "layer": 26,
+      "head": 8,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.18433,
+      "prose_peak": 0.18206,
+      "needle_peak": 0.18618,
+      "nonlocal_mass_prose": 0.42073
+    },
+    {
+      "layer": 26,
+      "head": 9,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.15774,
+      "prose_peak": 0.12767,
+      "needle_peak": 0.18234,
+      "nonlocal_mass_prose": 0.3867
+    },
+    {
+      "layer": 26,
+      "head": 10,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.03029,
+      "prose_peak": 0.03083,
+      "needle_peak": 0.02985,
+      "nonlocal_mass_prose": 0.33547
+    },
+    {
+      "layer": 26,
+      "head": 11,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.10346,
+      "prose_peak": 0.10679,
+      "needle_peak": 0.10074,
+      "nonlocal_mass_prose": 0.40936
+    },
+    {
+      "layer": 27,
+      "head": 0,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.22487,
+      "prose_peak": 0.1959,
+      "needle_peak": 0.24858,
+      "nonlocal_mass_prose": 0.72635
+    },
+    {
+      "layer": 27,
+      "head": 1,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.17826,
+      "prose_peak": 0.1731,
+      "needle_peak": 0.18248,
+      "nonlocal_mass_prose": 0.71524
+    },
+    {
+      "layer": 27,
+      "head": 2,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.18879,
+      "prose_peak": 0.16021,
+      "needle_peak": 0.21217,
+      "nonlocal_mass_prose": 0.69858
+    },
+    {
+      "layer": 27,
+      "head": 3,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.20087,
+      "prose_peak": 0.1946,
+      "needle_peak": 0.206,
+      "nonlocal_mass_prose": 0.71658
+    },
+    {
+      "layer": 27,
+      "head": 4,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.18275,
+      "prose_peak": 0.19499,
+      "needle_peak": 0.17273,
+      "nonlocal_mass_prose": 0.71626
+    },
+    {
+      "layer": 27,
+      "head": 5,
+      "kv_group": 0,
+      "retrieval_mass_synth": 0.20241,
+      "prose_peak": 0.19206,
+      "needle_peak": 0.21088,
+      "nonlocal_mass_prose": 0.72147
+    },
+    {
+      "layer": 27,
+      "head": 6,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.14563,
+      "prose_peak": 0.15419,
+      "needle_peak": 0.13863,
+      "nonlocal_mass_prose": 0.7266
+    },
+    {
+      "layer": 27,
+      "head": 7,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.21979,
+      "prose_peak": 0.21885,
+      "needle_peak": 0.22057,
+      "nonlocal_mass_prose": 0.7423
+    },
+    {
+      "layer": 27,
+      "head": 8,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.18671,
+      "prose_peak": 0.16608,
+      "needle_peak": 0.20358,
+      "nonlocal_mass_prose": 0.74078
+    },
+    {
+      "layer": 27,
+      "head": 9,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.04932,
+      "prose_peak": 0.0532,
+      "needle_peak": 0.04613,
+      "nonlocal_mass_prose": 0.37883
+    },
+    {
+      "layer": 27,
+      "head": 10,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.04089,
+      "prose_peak": 0.04516,
+      "needle_peak": 0.0374,
+      "nonlocal_mass_prose": 0.30554
+    },
+    {
+      "layer": 27,
+      "head": 11,
+      "kv_group": 1,
+      "retrieval_mass_synth": 0.15867,
+      "prose_peak": 0.16368,
+      "needle_peak": 0.15457,
+      "nonlocal_mass_prose": 0.73116
+    }
+  ]
+}

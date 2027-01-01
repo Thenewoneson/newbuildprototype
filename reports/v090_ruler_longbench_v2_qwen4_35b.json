@@ -1,0 +1,1704 @@
+{
+  "benchmark": "horizonkv_ruler_longbench_v2",
+  "version": "0.9.0",
+  "git_sha": "847dcc0",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.5",
+  "native": {
+    "loaded": true,
+    "backend": "zig",
+    "version": 600,
+    "simd": true,
+    "aead": true,
+    "radix": true,
+    "radix_abi": 1,
+    "wht": true,
+    "wht_abi": 1,
+    "eps": true,
+    "eps_abi": 1
+  },
+  "source_fingerprints": {
+    "scripts/58_bench_ruler_longbench_v2.py": "f96c1472b68ccb34",
+    "horizonkv/attach.py": "e98fab0c1be6da1e",
+    "horizonkv/gqa_cache.py": "3e7bb641a141b66c",
+    "horizonkv/mla.py": "de9835039529df5d",
+    "palimpsest/mlx_x0/l4_archive.py": "cdb5cc468a8ab3a6",
+    "palimpsest/mlx_x0/qwen4_hkv.py": "c574982ce094db86"
+  },
+  "suite": "both",
+  "ruler_lengths": [
+    32768,
+    65536
+  ],
+  "ruler_tasks": [
+    "niah_multikey_2",
+    "niah_multivalue",
+    "niah_multiquery",
+    "vt",
+    "cwe"
+  ],
+  "ruler_samples_per_task": 2,
+  "lb2_samples_per_domain": 2,
+  "models": [
+    {
+      "model_id": "mlx-community/Qwen4-35B-A3B-4bit-text",
+      "family": "qwen4",
+      "arms": {
+        "stock_full_kv": {
+          "config": {
+            "q_chunk": 1024
+          },
+          "ruler": [
+            {
+              "task": "niah_multikey_2",
+              "target_tokens": 32768,
+              "sample_idx": 0,
+              "depths": [
+                0.1
+              ],
+              "gold": [
+                "5897725"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 32285,
+              "gen_tokens": 25,
+              "prefill_s": 10.7,
+              "prefill_tps": 3017.4,
+              "decode_tps": 69.31,
+              "peak_gpu_gib": 31.577,
+              "prediction": "The special magic number for **desert-glacier-71** is **5897725**.",
+              "gpu_kv_mib": 793.75,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "task": "niah_multikey_2",
+              "target_tokens": 32768,
+              "sample_idx": 1,
+              "depths": [
+                0.35
+              ],
+              "gold": [
+                "3245225"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 32264,
+              "gen_tokens": 8,
+              "prefill_s": 11.299,
+              "prefill_tps": 2855.4,
+              "decode_tps": 71.97,
+              "peak_gpu_gib": 31.577,
+              "prediction": "3245225",
+              "gpu_kv_mib": 793.75,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "task": "niah_multivalue",
+              "target_tokens": 32768,
+              "sample_idx": 0,
+              "depths": [
+                0.12,
+                0.37,
+                0.62,
+                0.87
+              ],
+              "gold": [
+                "9332725",
+                "9436016",
+                "8311452",
+                "9763781"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 32777,
+              "gen_tokens": 59,
+              "prefill_s": 11.766,
+              "prefill_tps": 2785.7,
+              "decode_tps": 68.82,
+              "peak_gpu_gib": 31.616,
+              "prediction": "The special magic numbers for **jovial-helmet-42** mentioned in the text are:\n\n**9332725, 9436016, 8311452, 9763781**",
+              "gpu_kv_mib": 806.25,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "task": "niah_multivalue",
+              "target_tokens": 32768,
+              "sample_idx": 1,
+              "depths": [
+                0.12,
+                0.37,
+                0.62,
+                0.87
+              ],
+              "gold": [
+                "7767824",
+                "3899331",
+                "9666100",
+                "7245085"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 32763,
+              "gen_tokens": 58,
+              "prefill_s": 11.643,
+              "prefill_tps": 2814.0,
+              "decode_tps": 68.0,
+              "peak_gpu_gib": 31.634,
+              "prediction": "The special magic numbers for **rustic-journal-95** mentioned in the text are:\n\n**7767824, 3899331, 9666100, 7245085**",
+              "gpu_kv_mib": 806.25,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "task": "niah_multiquery",
+              "target_tokens": 32768,
+              "sample_idx": 0,
+              "depths": [
+                0.15,
+                0.4,
+                0.65,
+                0.88
+              ],
+              "gold": [
+                "6747858",
+                "2151471",
+                "7263556",
+                "1486631"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 32776,
+              "gen_tokens": 35,
+              "prefill_s": 11.716,
+              "prefill_tps": 2797.5,
+              "decode_tps": 68.08,
+              "peak_gpu_gib": 31.616,
+              "prediction": "6747858, 2151471, 7263556, 1486631",
+              "gpu_kv_mib": 806.25,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "task": "niah_multiquery",
+              "target_tokens": 32768,
+              "sample_idx": 1,
+              "depths": [
+                0.15,
+                0.4,
+                0.65,
+                0.88
+              ],
+              "gold": [
+                "7359936",
+                "7257520",
+                "2812964",
+                "5984556"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 32773,
+              "gen_tokens": 35,
+              "prefill_s": 11.87,
+              "prefill_tps": 2761.0,
+              "decode_tps": 67.96,
+              "peak_gpu_gib": 31.616,
+              "prediction": "7359936, 7257520, 2812964, 5984556",
+              "gpu_kv_mib": 806.25,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "task": "vt",
+              "target_tokens": 32768,
+              "sample_idx": 0,
+              "depths": [
+                0.1,
+                0.34,
+                0.6,
+                0.84
+              ],
+              "gold": [
+                "JMMZZ",
+                "CQDVL",
+                "BSFMY",
+                "LSNKF"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 32775,
+              "gen_tokens": 17,
+              "prefill_s": 11.815,
+              "prefill_tps": 2773.9,
+              "decode_tps": 68.24,
+              "peak_gpu_gib": 31.616,
+              "prediction": "JMMZZ, CQDVL, BSFMY, LSNKF",
+              "gpu_kv_mib": 806.25,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "task": "vt",
+              "target_tokens": 32768,
+              "sample_idx": 1,
+              "depths": [
+                0.1,
+                0.34,
+                0.6,
+                0.84
+              ],
+              "gold": [
+                "TDVMG",
+                "TCQCK",
+                "FVMCR",
+                "RQWHT"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 32764,
+              "gen_tokens": 53,
+              "prefill_s": 11.955,
+              "prefill_tps": 2740.6,
+              "decode_tps": 67.12,
+              "peak_gpu_gib": 31.62,
+              "prediction": "**TCQCK, FVMCR, RQWHT**\n\nChain: TDVMG = 86088 \u2192 TCQCK = TDVMG \u2192 FVMCR = TCQCK \u2192 RQWHT = FVMCR",
+              "gpu_kv_mib": 806.25,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "task": "cwe",
+              "target_tokens": 32768,
+              "sample_idx": 0,
+              "depths": [],
+              "gold": [
+                "cw0_junction",
+                "cw0_falcon",
+                "cw0_signal",
+                "cw0_zenith",
+                "cw0_summit",
+                "cw0_beacon",
+                "cw0_keystone",
+                "cw0_pillar",
+                "cw0_bridge",
+                "cw0_needle"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 32926,
+              "gen_tokens": 61,
+              "prefill_s": 12.073,
+              "prefill_tps": 2727.1,
+              "decode_tps": 67.86,
+              "peak_gpu_gib": 31.616,
+              "prediction": "**cw0_signal**, **cw0_falcon**, **cw0_junction**, **cw0_pillar**, **cw0_needle**, **cw0_beacon**, **cw0_bridge**, **cw0_keystone**, **cw0_zenith**, **cw0_summit**",
+              "gpu_kv_mib": 806.25,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "task": "cwe",
+              "target_tokens": 32768,
+              "sample_idx": 1,
+              "depths": [],
+              "gold": [
+                "cw1_quarry",
+                "cw1_magnet",
+                "cw1_dynamo",
+                "cw1_oracle",
+                "cw1_horizon",
+                "cw1_turbine",
+                "cw1_glacier",
+                "cw1_island",
+                "cw1_journal",
+                "cw1_nebula"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 32956,
+              "gen_tokens": 62,
+              "prefill_s": 12.116,
+              "prefill_tps": 2720.0,
+              "decode_tps": 66.19,
+              "peak_gpu_gib": 31.616,
+              "prediction": "**cw1_magnet**, **cw1_nebula**, **cw1_oracle**, **cw1_quarry**, **cw1_horizon**, **cw1_glacier**, **cw1_turbine**, **cw1_journal**, **cw1_dynamo**, **cw1_island**",
+              "gpu_kv_mib": 806.25,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "task": "niah_multikey_2",
+              "target_tokens": 65536,
+              "sample_idx": 0,
+              "depths": [
+                0.1
+              ],
+              "gold": [
+                "6612324"
+              ],
+              "score": 0.0,
+              "prompt_tokens": 62240,
+              "gen_tokens": 8,
+              "prefill_s": 24.575,
+              "prefill_tps": 2532.7,
+              "decode_tps": 68.3,
+              "peak_gpu_gib": 32.337,
+              "prediction": "7904612",
+              "gpu_kv_mib": 1525.0,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "task": "niah_multikey_2",
+              "target_tokens": 65536,
+              "sample_idx": 1,
+              "depths": [
+                0.35
+              ],
+              "gold": [
+                "8954966"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 67164,
+              "gen_tokens": 8,
+              "prefill_s": 27.335,
+              "prefill_tps": 2457.1,
+              "decode_tps": 67.71,
+              "peak_gpu_gib": 32.509,
+              "prediction": "8954966",
+              "gpu_kv_mib": 1643.75,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "task": "niah_multivalue",
+              "target_tokens": 65536,
+              "sample_idx": 0,
+              "depths": [
+                0.12,
+                0.37,
+                0.62,
+                0.87
+              ],
+              "gold": [
+                "9791258",
+                "3331279",
+                "4081469",
+                "4729732"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 65529,
+              "gen_tokens": 59,
+              "prefill_s": 26.548,
+              "prefill_tps": 2468.3,
+              "decode_tps": 63.71,
+              "peak_gpu_gib": 32.817,
+              "prediction": "The special magic numbers for **frosty-falcon-42** mentioned in the text are:\n\n**9791258, 3331279, 4081469, 4729732**",
+              "gpu_kv_mib": 1606.25,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "task": "niah_multivalue",
+              "target_tokens": 65536,
+              "sample_idx": 1,
+              "depths": [
+                0.12,
+                0.37,
+                0.62,
+                0.87
+              ],
+              "gold": [
+                "6086536",
+                "4081561",
+                "9815453",
+                "2081552"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 65535,
+              "gen_tokens": 58,
+              "prefill_s": 27.406,
+              "prefill_tps": 2391.3,
+              "decode_tps": 64.49,
+              "peak_gpu_gib": 32.82,
+              "prediction": "The special magic numbers for **marble-signal-59** mentioned in the text are:\n\n**6086536, 4081561, 9815453, 2081552**",
+              "gpu_kv_mib": 1606.25,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "task": "niah_multiquery",
+              "target_tokens": 65536,
+              "sample_idx": 0,
+              "depths": [
+                0.15,
+                0.4,
+                0.65,
+                0.88
+              ],
+              "gold": [
+                "7850772",
+                "3938728",
+                "4814126",
+                "2036290"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 65536,
+              "gen_tokens": 35,
+              "prefill_s": 27.98,
+              "prefill_tps": 2342.3,
+              "decode_tps": 62.07,
+              "peak_gpu_gib": 32.82,
+              "prediction": "7850772, 3938728, 4814126, 2036290",
+              "gpu_kv_mib": 1606.25,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "task": "niah_multiquery",
+              "target_tokens": 65536,
+              "sample_idx": 1,
+              "depths": [
+                0.15,
+                0.4,
+                0.65,
+                0.88
+              ],
+              "gold": [
+                "9896570",
+                "7376106",
+                "8513650",
+                "8039814"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 65527,
+              "gen_tokens": 35,
+              "prefill_s": 28.474,
+              "prefill_tps": 2301.3,
+              "decode_tps": 62.12,
+              "peak_gpu_gib": 32.816,
+              "prediction": "9896570, 7376106, 8513650, 8039814",
+              "gpu_kv_mib": 1606.25,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "task": "vt",
+              "target_tokens": 65536,
+              "sample_idx": 0,
+              "depths": [
+                0.1,
+                0.34,
+                0.6,
+                0.84
+              ],
+              "gold": [
+                "GWJUD",
+                "WYFSQ",
+                "FGJCT",
+                "PPGFJ"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 65534,
+              "gen_tokens": 18,
+              "prefill_s": 28.75,
+              "prefill_tps": 2279.4,
+              "decode_tps": 59.97,
+              "peak_gpu_gib": 32.82,
+              "prediction": "GWJUD, WYFSQ, FGJCT, PPGFJ",
+              "gpu_kv_mib": 1606.25,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "task": "vt",
+              "target_tokens": 65536,
+              "sample_idx": 1,
+              "depths": [
+                0.1,
+                0.34,
+                0.6,
+                0.84
+              ],
+              "gold": [
+                "GNBRK",
+                "RXXGE",
+                "NQEPD",
+                "KFLYH"
+              ],
+              "score": 0.75,
+              "prompt_tokens": 65543,
+              "gen_tokens": 19,
+              "prefill_s": 29.052,
+              "prefill_tps": 2256.1,
+              "decode_tps": 64.18,
+              "peak_gpu_gib": 32.461,
+              "prediction": "RXXGE, NQEPD, KFLYH, JATZK",
+              "gpu_kv_mib": 1606.25,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "task": "cwe",
+              "target_tokens": 65536,
+              "sample_idx": 0,
+              "depths": [],
+              "gold": [
+                "cw0_bridge",
+                "cw0_keystone",
+                "cw0_helmet",
+                "cw0_dynamo",
+                "cw0_summit",
+                "cw0_falcon",
+                "cw0_needle",
+                "cw0_canyon",
+                "cw0_galleon",
+                "cw0_turbine"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 68250,
+              "gen_tokens": 94,
+              "prefill_s": 34.131,
+              "prefill_tps": 1999.7,
+              "decode_tps": 60.25,
+              "peak_gpu_gib": 32.545,
+              "prediction": "**cw0_falcon, cw0_needle, cw0_galleon, cw0_canyon, cw0_summit, cw0_dynamo, cw0_turbine, cw0_helmet, cw0_bridge, cw0_keystone**\n\n(Each of these \"cw0_\" words appears roughly 25\u201330 times, far more often than any other repeated item, while the \"rw0_\" entries are almost all unique.)",
+              "gpu_kv_mib": 1668.75,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "task": "cwe",
+              "target_tokens": 65536,
+              "sample_idx": 1,
+              "depths": [],
+              "gold": [
+                "cw1_galleon",
+                "cw1_prism",
+                "cw1_zenith",
+                "cw1_summit",
+                "cw1_needle",
+                "cw1_orchard",
+                "cw1_delta",
+                "cw1_quiver",
+                "cw1_dynamo",
+                "cw1_quarry"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 68280,
+              "gen_tokens": 54,
+              "prefill_s": 31.357,
+              "prefill_tps": 2177.5,
+              "decode_tps": 63.44,
+              "peak_gpu_gib": 32.545,
+              "prediction": "**cw1_needle, cw1_orchard, cw1_prism, cw1_quarry, cw1_quiver, cw1_summit, cw1_zenith, cw1_delta, cw1_dynamo, cw1_galleon**",
+              "gpu_kv_mib": 1668.75,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            }
+          ],
+          "ruler_summary": {
+            "32768": {
+              "overall_pct": 100.0,
+              "by_task_pct": {
+                "niah_multikey_2": 100.0,
+                "niah_multivalue": 100.0,
+                "niah_multiquery": 100.0,
+                "vt": 100.0,
+                "cwe": 100.0
+              },
+              "mean_gpu_kv_mib": 803.75,
+              "mean_l4_host_mib": 0.0,
+              "mean_l4_nvme_mib": 0.0,
+              "mean_prefill_tps": 2799.3,
+              "mean_decode_tps": 68.35,
+              "max_peak_gpu_gib": 31.634
+            },
+            "65536": {
+              "overall_pct": 87.5,
+              "by_task_pct": {
+                "niah_multikey_2": 50.0,
+                "niah_multivalue": 100.0,
+                "niah_multiquery": 100.0,
+                "vt": 87.5,
+                "cwe": 100.0
+              },
+              "mean_gpu_kv_mib": 1614.38,
+              "mean_l4_host_mib": 0.0,
+              "mean_l4_nvme_mib": 0.0,
+              "mean_prefill_tps": 2320.6,
+              "mean_decode_tps": 63.62,
+              "max_peak_gpu_gib": 32.82
+            }
+          },
+          "longbench_v2": [
+            {
+              "_id": "6708a096bb02136c067d1789",
+              "domain": "Code Repository Understanding",
+              "difficulty": "easy",
+              "gold": "D",
+              "extracted": "B",
+              "correct": false,
+              "prompt_tokens": 26847,
+              "gen_tokens": 8,
+              "prefill_s": 12.116,
+              "prefill_tps": 2215.8,
+              "decode_tps": 69.14,
+              "peak_gpu_gib": 31.471,
+              "prediction": "The correct answer is (B)",
+              "gpu_kv_mib": 656.25,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "_id": "66fcfb5fbb02136c067c93ae",
+              "domain": "Code Repository Understanding",
+              "difficulty": "hard",
+              "gold": "D",
+              "extracted": "D",
+              "correct": true,
+              "prompt_tokens": 32239,
+              "gen_tokens": 8,
+              "prefill_s": 13.766,
+              "prefill_tps": 2341.9,
+              "decode_tps": 68.47,
+              "peak_gpu_gib": 31.577,
+              "prediction": "The correct answer is (D)",
+              "gpu_kv_mib": 787.5,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "_id": "66f9625fbb02136c067c5456",
+              "domain": "Long In-context Learning",
+              "difficulty": "easy",
+              "gold": "B",
+              "extracted": "B",
+              "correct": true,
+              "prompt_tokens": 13247,
+              "gen_tokens": 8,
+              "prefill_s": 5.397,
+              "prefill_tps": 2454.5,
+              "decode_tps": 69.14,
+              "peak_gpu_gib": 31.163,
+              "prediction": "The correct answer is (B)",
+              "gpu_kv_mib": 325.0,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "_id": "66f2aac2821e116aacb2a9de",
+              "domain": "Long In-context Learning",
+              "difficulty": "hard",
+              "gold": "B",
+              "extracted": "B",
+              "correct": true,
+              "prompt_tokens": 16926,
+              "gen_tokens": 8,
+              "prefill_s": 7.045,
+              "prefill_tps": 2402.7,
+              "decode_tps": 69.85,
+              "peak_gpu_gib": 31.205,
+              "prediction": "The correct answer is (B)",
+              "gpu_kv_mib": 418.75,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "_id": "66ed2c87821e116aacb1f149",
+              "domain": "Long Structured Data Understanding",
+              "difficulty": "easy",
+              "gold": "A",
+              "extracted": "D",
+              "correct": false,
+              "prompt_tokens": 19514,
+              "gen_tokens": 8,
+              "prefill_s": 8.155,
+              "prefill_tps": 2392.9,
+              "decode_tps": 69.29,
+              "peak_gpu_gib": 31.298,
+              "prediction": "The correct answer is (D)",
+              "gpu_kv_mib": 481.25,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "_id": "671b08c8bb02136c067d4e19",
+              "domain": "Long-dialogue History Understanding",
+              "difficulty": "easy",
+              "gold": "C",
+              "extracted": "C",
+              "correct": true,
+              "prompt_tokens": 29003,
+              "gen_tokens": 8,
+              "prefill_s": 12.035,
+              "prefill_tps": 2409.9,
+              "decode_tps": 67.7,
+              "peak_gpu_gib": 31.509,
+              "prediction": "The correct answer is (C)",
+              "gpu_kv_mib": 712.5,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "_id": "6719bc01bb02136c067d43fa",
+              "domain": "Long-dialogue History Understanding",
+              "difficulty": "hard",
+              "gold": "D",
+              "extracted": null,
+              "correct": false,
+              "prompt_tokens": 27576,
+              "gen_tokens": 128,
+              "prefill_s": 11.311,
+              "prefill_tps": 2438.0,
+              "decode_tps": 68.11,
+              "peak_gpu_gib": 31.551,
+              "prediction": "Based on the provided data, we calculate the total golds (utility) won by each player over the 20 rounds:\n\n*   **player_0**: 10+0+9+0+8+0+7+12+0+8+9+0+8+0+7+9+0+6+8+9 = **100**\n*   **player_3**: 5+0+8+0+7+0+6+10+0+9+11+0+8+0+7+10+0+",
+              "gpu_kv_mib": 681.25,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "_id": "66f37eb9821e116aacb2d295",
+              "domain": "Multi-Document QA",
+              "difficulty": "easy",
+              "gold": "B",
+              "extracted": "B",
+              "correct": true,
+              "prompt_tokens": 10343,
+              "gen_tokens": 8,
+              "prefill_s": 4.196,
+              "prefill_tps": 2465.0,
+              "decode_tps": 70.72,
+              "peak_gpu_gib": 31.084,
+              "prediction": "The correct answer is (B)",
+              "gpu_kv_mib": 256.25,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "_id": "66f2e0bc821e116aacb2bf37",
+              "domain": "Multi-Document QA",
+              "difficulty": "hard",
+              "gold": "D",
+              "extracted": "D",
+              "correct": true,
+              "prompt_tokens": 10944,
+              "gen_tokens": 8,
+              "prefill_s": 4.363,
+              "prefill_tps": 2508.5,
+              "decode_tps": 70.01,
+              "peak_gpu_gib": 31.084,
+              "prediction": "The correct answer is (D)",
+              "gpu_kv_mib": 268.75,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "_id": "66ec25a5821e116aacb1b5d1",
+              "domain": "Single-Document QA",
+              "difficulty": "easy",
+              "gold": "C",
+              "extracted": "A",
+              "correct": false,
+              "prompt_tokens": 14822,
+              "gen_tokens": 8,
+              "prefill_s": 6.024,
+              "prefill_tps": 2460.4,
+              "decode_tps": 70.07,
+              "peak_gpu_gib": 31.205,
+              "prediction": "The correct answer is (A)",
+              "gpu_kv_mib": 362.5,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            },
+            {
+              "_id": "66f91f2cbb02136c067c4b1e",
+              "domain": "Single-Document QA",
+              "difficulty": "hard",
+              "gold": "B",
+              "extracted": "D",
+              "correct": false,
+              "prompt_tokens": 12895,
+              "gen_tokens": 8,
+              "prefill_s": 5.145,
+              "prefill_tps": 2506.1,
+              "decode_tps": 70.08,
+              "peak_gpu_gib": 31.131,
+              "prediction": "The correct answer is (D)",
+              "gpu_kv_mib": 318.75,
+              "l4_host_mib": 0.0,
+              "l4_nvme_mib": 0.0
+            }
+          ],
+          "longbench_v2_summary": {
+            "correct": 6,
+            "total": 11,
+            "acc_pct": 54.55,
+            "by_domain": {
+              "Code Repository Understanding": {
+                "correct": 1,
+                "total": 2,
+                "acc_pct": 50.0
+              },
+              "Long In-context Learning": {
+                "correct": 2,
+                "total": 2,
+                "acc_pct": 100.0
+              },
+              "Long Structured Data Understanding": {
+                "correct": 0,
+                "total": 1,
+                "acc_pct": 0.0
+              },
+              "Long-dialogue History Understanding": {
+                "correct": 1,
+                "total": 2,
+                "acc_pct": 50.0
+              },
+              "Multi-Document QA": {
+                "correct": 2,
+                "total": 2,
+                "acc_pct": 100.0
+              },
+              "Single-Document QA": {
+                "correct": 0,
+                "total": 2,
+                "acc_pct": 0.0
+              }
+            },
+            "mean_prompt_tokens": 19486.9,
+            "mean_gpu_kv_mib": 478.98,
+            "mean_l4_host_mib": 0.0,
+            "mean_l4_nvme_mib": 0.0,
+            "mean_prefill_tps": 2417.8,
+            "mean_decode_tps": 69.33
+          }
+        },
+        "hkv_qwen4_l4": {
+          "config": {
+            "l4_frac": 1.0,
+            "hot_window": 512,
+            "refresh_interval": 16,
+            "cold_quant": "int8",
+            "value_residual": false,
+            "prefill_mode": "layerwise"
+          },
+          "ruler": [
+            {
+              "task": "niah_multikey_2",
+              "target_tokens": 32768,
+              "sample_idx": 0,
+              "depths": [
+                0.1
+              ],
+              "gold": [
+                "5897725"
+              ],
+              "score": 0.0,
+              "prompt_tokens": 32285,
+              "gen_tokens": 32,
+              "prefill_s": 12.567,
+              "prefill_tps": 2569.1,
+              "decode_tps": 58.98,
+              "peak_gpu_gib": 31.112,
+              "prediction": "The special magic number for **desert-glacier-71** is: **5892790**... wait, let me check that",
+              "gpu_kv_mib": 52.05,
+              "l4_host_mib": 0.0178,
+              "l4_nvme_mib": 337.77
+            },
+            {
+              "task": "niah_multikey_2",
+              "target_tokens": 32768,
+              "sample_idx": 1,
+              "depths": [
+                0.35
+              ],
+              "gold": [
+                "3245225"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 32264,
+              "gen_tokens": 8,
+              "prefill_s": 13.059,
+              "prefill_tps": 2470.7,
+              "decode_tps": 31.65,
+              "peak_gpu_gib": 31.112,
+              "prediction": "3245225",
+              "gpu_kv_mib": 50.99,
+              "l4_host_mib": 0.0051,
+              "l4_nvme_mib": 337.55
+            },
+            {
+              "task": "niah_multivalue",
+              "target_tokens": 32768,
+              "sample_idx": 0,
+              "depths": [
+                0.12,
+                0.37,
+                0.62,
+                0.87
+              ],
+              "gold": [
+                "9332725",
+                "9436016",
+                "8311452",
+                "9763781"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 32777,
+              "gen_tokens": 59,
+              "prefill_s": 13.029,
+              "prefill_tps": 2515.8,
+              "decode_tps": 69.4,
+              "peak_gpu_gib": 31.151,
+              "prediction": "The special magic numbers for **jovial-helmet-42** mentioned in the text are:\n\n**9332725, 9436016, 8311452, 9763781**",
+              "gpu_kv_mib": 52.02,
+              "l4_host_mib": 0.0151,
+              "l4_nvme_mib": 343.08
+            },
+            {
+              "task": "niah_multivalue",
+              "target_tokens": 32768,
+              "sample_idx": 1,
+              "depths": [
+                0.12,
+                0.37,
+                0.62,
+                0.87
+              ],
+              "gold": [
+                "7767824",
+                "3899331",
+                "9666100",
+                "7245085"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 32763,
+              "gen_tokens": 58,
+              "prefill_s": 13.126,
+              "prefill_tps": 2496.0,
+              "decode_tps": 68.97,
+              "peak_gpu_gib": 31.171,
+              "prediction": "The special magic numbers for **rustic-journal-95** mentioned in the text are:\n\n**7767824, 3899331, 9666100, 7245085**",
+              "gpu_kv_mib": 51.54,
+              "l4_host_mib": 0.0249,
+              "l4_nvme_mib": 342.98
+            },
+            {
+              "task": "niah_multiquery",
+              "target_tokens": 32768,
+              "sample_idx": 0,
+              "depths": [
+                0.15,
+                0.4,
+                0.65,
+                0.88
+              ],
+              "gold": [
+                "6747858",
+                "2151471",
+                "7263556",
+                "1486631"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 32776,
+              "gen_tokens": 35,
+              "prefill_s": 13.104,
+              "prefill_tps": 2501.2,
+              "decode_tps": 62.38,
+              "peak_gpu_gib": 31.151,
+              "prediction": "6747858, 2151471, 7263556, 1486631",
+              "gpu_kv_mib": 50.86,
+              "l4_host_mib": 0.0117,
+              "l4_nvme_mib": 343.02
+            },
+            {
+              "task": "niah_multiquery",
+              "target_tokens": 32768,
+              "sample_idx": 1,
+              "depths": [
+                0.15,
+                0.4,
+                0.65,
+                0.88
+              ],
+              "gold": [
+                "7359936",
+                "7257520",
+                "2812964",
+                "5984556"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 32773,
+              "gen_tokens": 35,
+              "prefill_s": 13.13,
+              "prefill_tps": 2496.1,
+              "decode_tps": 61.94,
+              "peak_gpu_gib": 31.151,
+              "prediction": "7359936, 7257520, 2812964, 5984556",
+              "gpu_kv_mib": 50.96,
+              "l4_host_mib": 0.0093,
+              "l4_nvme_mib": 342.98
+            },
+            {
+              "task": "vt",
+              "target_tokens": 32768,
+              "sample_idx": 0,
+              "depths": [
+                0.1,
+                0.34,
+                0.6,
+                0.84
+              ],
+              "gold": [
+                "JMMZZ",
+                "CQDVL",
+                "BSFMY",
+                "LSNKF"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 32775,
+              "gen_tokens": 17,
+              "prefill_s": 13.018,
+              "prefill_tps": 2517.7,
+              "decode_tps": 48.16,
+              "peak_gpu_gib": 31.151,
+              "prediction": "JMMZZ, CQDVL, BSFMY, LSNKF",
+              "gpu_kv_mib": 50.94,
+              "l4_host_mib": 0.0049,
+              "l4_nvme_mib": 342.9
+            },
+            {
+              "task": "vt",
+              "target_tokens": 32768,
+              "sample_idx": 1,
+              "depths": [
+                0.1,
+                0.34,
+                0.6,
+                0.84
+              ],
+              "gold": [
+                "TDVMG",
+                "TCQCK",
+                "FVMCR",
+                "RQWHT"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 32764,
+              "gen_tokens": 53,
+              "prefill_s": 12.956,
+              "prefill_tps": 2528.9,
+              "decode_tps": 68.85,
+              "peak_gpu_gib": 31.164,
+              "prediction": "**TCQCK, FVMCR, RQWHT**\n\nChain: TDVMG = 86088 \u2192 TCQCK = TDVMG \u2192 FVMCR = TCQCK \u2192 RQWHT = FVMCR",
+              "gpu_kv_mib": 51.23,
+              "l4_host_mib": 0.011,
+              "l4_nvme_mib": 343.01
+            },
+            {
+              "task": "cwe",
+              "target_tokens": 32768,
+              "sample_idx": 0,
+              "depths": [],
+              "gold": [
+                "cw0_junction",
+                "cw0_falcon",
+                "cw0_signal",
+                "cw0_zenith",
+                "cw0_summit",
+                "cw0_beacon",
+                "cw0_keystone",
+                "cw0_pillar",
+                "cw0_bridge",
+                "cw0_needle"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 32926,
+              "gen_tokens": 52,
+              "prefill_s": 13.193,
+              "prefill_tps": 2495.6,
+              "decode_tps": 66.86,
+              "peak_gpu_gib": 31.154,
+              "prediction": "**cw0_zenith, cw0_beacon, cw0_falcon, cw0_junction, cw0_keystone, cw0_needle, cw0_pillar, cw0_signal, cw0_summit, cw0_bridge**",
+              "gpu_kv_mib": 52.46,
+              "l4_host_mib": 0.1094,
+              "l4_nvme_mib": 344.69
+            },
+            {
+              "task": "cwe",
+              "target_tokens": 32768,
+              "sample_idx": 1,
+              "depths": [],
+              "gold": [
+                "cw1_quarry",
+                "cw1_magnet",
+                "cw1_dynamo",
+                "cw1_oracle",
+                "cw1_horizon",
+                "cw1_turbine",
+                "cw1_glacier",
+                "cw1_island",
+                "cw1_journal",
+                "cw1_nebula"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 32956,
+              "gen_tokens": 62,
+              "prefill_s": 13.163,
+              "prefill_tps": 2503.7,
+              "decode_tps": 68.5,
+              "peak_gpu_gib": 31.154,
+              "prediction": "**cw1_magnet**, **cw1_quarry**, **cw1_nebula**, **cw1_oracle**, **cw1_horizon**, **cw1_glacier**, **cw1_turbine**, **cw1_journal**, **cw1_island**, **cw1_dynamo**",
+              "gpu_kv_mib": 52.17,
+              "l4_host_mib": 0.1282,
+              "l4_nvme_mib": 345.01
+            },
+            {
+              "task": "niah_multikey_2",
+              "target_tokens": 65536,
+              "sample_idx": 0,
+              "depths": [
+                0.1
+              ],
+              "gold": [
+                "6612324"
+              ],
+              "score": 0.0,
+              "prompt_tokens": 62240,
+              "gen_tokens": 8,
+              "prefill_s": 26.223,
+              "prefill_tps": 2373.5,
+              "decode_tps": 30.18,
+              "peak_gpu_gib": 32.48,
+              "prediction": "7904612",
+              "gpu_kv_mib": 51.0,
+              "l4_host_mib": 0.0198,
+              "l4_nvme_mib": 651.16
+            },
+            {
+              "task": "niah_multikey_2",
+              "target_tokens": 65536,
+              "sample_idx": 1,
+              "depths": [
+                0.35
+              ],
+              "gold": [
+                "8954966"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 67164,
+              "gen_tokens": 8,
+              "prefill_s": 28.523,
+              "prefill_tps": 2354.8,
+              "decode_tps": 28.73,
+              "peak_gpu_gib": 32.682,
+              "prediction": "8954966",
+              "gpu_kv_mib": 51.23,
+              "l4_host_mib": 0.0564,
+              "l4_nvme_mib": 702.67
+            },
+            {
+              "task": "niah_multivalue",
+              "target_tokens": 65536,
+              "sample_idx": 0,
+              "depths": [
+                0.12,
+                0.37,
+                0.62,
+                0.87
+              ],
+              "gold": [
+                "9791258",
+                "3331279",
+                "4081469",
+                "4729732"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 65529,
+              "gen_tokens": 59,
+              "prefill_s": 27.697,
+              "prefill_tps": 2365.9,
+              "decode_tps": 68.11,
+              "peak_gpu_gib": 32.614,
+              "prediction": "The special magic numbers for **frosty-falcon-42** mentioned in the text are:\n\n**9791258, 3331279, 4081469, 4729732**",
+              "gpu_kv_mib": 51.57,
+              "l4_host_mib": 0.0251,
+              "l4_nvme_mib": 685.8
+            },
+            {
+              "task": "niah_multivalue",
+              "target_tokens": 65536,
+              "sample_idx": 1,
+              "depths": [
+                0.12,
+                0.37,
+                0.62,
+                0.87
+              ],
+              "gold": [
+                "6086536",
+                "4081561",
+                "9815453",
+                "2081552"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 65535,
+              "gen_tokens": 58,
+              "prefill_s": 27.604,
+              "prefill_tps": 2374.1,
+              "decode_tps": 67.94,
+              "peak_gpu_gib": 32.644,
+              "prediction": "The special magic numbers for **marble-signal-59** mentioned in the text are:\n\n**6086536, 4081561, 9815453, 2081552**",
+              "gpu_kv_mib": 51.63,
+              "l4_host_mib": 0.011,
+              "l4_nvme_mib": 685.82
+            },
+            {
+              "task": "niah_multiquery",
+              "target_tokens": 65536,
+              "sample_idx": 0,
+              "depths": [
+                0.15,
+                0.4,
+                0.65,
+                0.88
+              ],
+              "gold": [
+                "7850772",
+                "3938728",
+                "4814126",
+                "2036290"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 65536,
+              "gen_tokens": 35,
+              "prefill_s": 27.604,
+              "prefill_tps": 2374.1,
+              "decode_tps": 60.71,
+              "peak_gpu_gib": 32.613,
+              "prediction": "7850772, 3938728, 4814126, 2036290",
+              "gpu_kv_mib": 50.99,
+              "l4_host_mib": 0.0071,
+              "l4_nvme_mib": 685.76
+            },
+            {
+              "task": "niah_multiquery",
+              "target_tokens": 65536,
+              "sample_idx": 1,
+              "depths": [
+                0.15,
+                0.4,
+                0.65,
+                0.88
+              ],
+              "gold": [
+                "9896570",
+                "7376106",
+                "8513650",
+                "8039814"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 65527,
+              "gen_tokens": 35,
+              "prefill_s": 27.55,
+              "prefill_tps": 2378.5,
+              "decode_tps": 59.89,
+              "peak_gpu_gib": 32.608,
+              "prediction": "9896570, 7376106, 8513650, 8039814",
+              "gpu_kv_mib": 51.15,
+              "l4_host_mib": 0.064,
+              "l4_nvme_mib": 685.66
+            },
+            {
+              "task": "vt",
+              "target_tokens": 65536,
+              "sample_idx": 0,
+              "depths": [
+                0.1,
+                0.34,
+                0.6,
+                0.84
+              ],
+              "gold": [
+                "GWJUD",
+                "WYFSQ",
+                "FGJCT",
+                "PPGFJ"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 65534,
+              "gen_tokens": 18,
+              "prefill_s": 27.43,
+              "prefill_tps": 2389.1,
+              "decode_tps": 46.72,
+              "peak_gpu_gib": 32.615,
+              "prediction": "GWJUD, WYFSQ, FGJCT, PPGFJ",
+              "gpu_kv_mib": 51.04,
+              "l4_host_mib": 0.0938,
+              "l4_nvme_mib": 685.63
+            },
+            {
+              "task": "vt",
+              "target_tokens": 65536,
+              "sample_idx": 1,
+              "depths": [
+                0.1,
+                0.34,
+                0.6,
+                0.84
+              ],
+              "gold": [
+                "GNBRK",
+                "RXXGE",
+                "NQEPD",
+                "KFLYH"
+              ],
+              "score": 0.75,
+              "prompt_tokens": 65543,
+              "gen_tokens": 19,
+              "prefill_s": 27.356,
+              "prefill_tps": 2395.9,
+              "decode_tps": 49.04,
+              "peak_gpu_gib": 32.609,
+              "prediction": "RXXGE, NQEPD, KFLYH, JATZK",
+              "gpu_kv_mib": 51.07,
+              "l4_host_mib": 0.0061,
+              "l4_nvme_mib": 685.74
+            },
+            {
+              "task": "cwe",
+              "target_tokens": 65536,
+              "sample_idx": 0,
+              "depths": [],
+              "gold": [
+                "cw0_bridge",
+                "cw0_keystone",
+                "cw0_helmet",
+                "cw0_dynamo",
+                "cw0_summit",
+                "cw0_falcon",
+                "cw0_needle",
+                "cw0_canyon",
+                "cw0_galleon",
+                "cw0_turbine"
+              ],
+              "score": 0.9,
+              "prompt_tokens": 68250,
+              "gen_tokens": 120,
+              "prefill_s": 29.108,
+              "prefill_tps": 2344.7,
+              "decode_tps": 72.51,
+              "peak_gpu_gib": 32.73,
+              "prediction": "**The 10 most common words are:**\n\nrw0_01991, cw0_falcon, cw0_galleon, cw0_canyon, cw0_needle, cw0_turbine, cw0_summit, cw0_dynamo, cw0_helmet, cw0_bridge\n\n*(Note: the list is dominated by the `rw0_0xxxx` numeric identifiers, which are all essentially unique; the words that actually repeat are the `cw0_\u2026` tokens \u2014 falcon, galleon, canyon, needle, turbine, summit",
+              "gpu_kv_mib": 51.44,
+              "l4_host_mib": 0.0696,
+              "l4_nvme_mib": 714.95
+            },
+            {
+              "task": "cwe",
+              "target_tokens": 65536,
+              "sample_idx": 1,
+              "depths": [],
+              "gold": [
+                "cw1_galleon",
+                "cw1_prism",
+                "cw1_zenith",
+                "cw1_summit",
+                "cw1_needle",
+                "cw1_orchard",
+                "cw1_delta",
+                "cw1_quiver",
+                "cw1_dynamo",
+                "cw1_quarry"
+              ],
+              "score": 1.0,
+              "prompt_tokens": 68280,
+              "gen_tokens": 97,
+              "prefill_s": 28.943,
+              "prefill_tps": 2359.1,
+              "decode_tps": 70.5,
+              "peak_gpu_gib": 32.731,
+              "prediction": "**cw1_zenith, cw1_orchard, cw1_quarry, cw1_needle, cw1_delta, cw1_galleon, cw1_summit, cw1_dynamo, cw1_prism, cw1_quiver**\n\n(Each of these ten \"cw1_\" words appears 10 times, far more often than any other word in the list; the remaining entries are \"rw1_\" identifiers, each occurring only once.)",
+              "gpu_kv_mib": 51.92,
+              "l4_host_mib": 0.0461,
+              "l4_nvme_mib": 715.08
+            }
+          ],
+          "ruler_summary": {
+            "32768": {
+              "overall_pct": 90.0,
+              "by_task_pct": {
+                "niah_multikey_2": 50.0,
+                "niah_multivalue": 100.0,
+                "niah_multiquery": 100.0,
+                "vt": 100.0,
+                "cwe": 100.0
+              },
+              "mean_gpu_kv_mib": 51.52,
+              "mean_l4_host_mib": 0.0337,
+              "mean_l4_nvme_mib": 342.3,
+              "mean_prefill_tps": 2509.5,
+              "mean_decode_tps": 60.57,
+              "max_peak_gpu_gib": 31.171
+            },
+            "65536": {
+              "overall_pct": 86.5,
+              "by_task_pct": {
+                "niah_multikey_2": 50.0,
+                "niah_multivalue": 100.0,
+                "niah_multiquery": 100.0,
+                "vt": 87.5,
+                "cwe": 95.0
+              },
+              "mean_gpu_kv_mib": 51.3,
+              "mean_l4_host_mib": 0.0399,
+              "mean_l4_nvme_mib": 689.83,
+              "mean_prefill_tps": 2371.0,
+              "mean_decode_tps": 55.43,
+              "max_peak_gpu_gib": 32.731
+            }
+          },
+          "longbench_v2": [
+            {
+              "_id": "6708a096bb02136c067d1789",
+              "domain": "Code Repository Understanding",
+              "difficulty": "easy",
+              "gold": "D",
+              "extracted": "B",
+              "correct": false,
+              "prompt_tokens": 26847,
+              "gen_tokens": 8,
+              "prefill_s": 11.15,
+              "prefill_tps": 2407.9,
+              "decode_tps": 31.54,
+              "peak_gpu_gib": 30.885,
+              "prediction": "The correct answer is (B)",
+              "gpu_kv_mib": 50.47,
+              "l4_host_mib": 0.135,
+              "l4_nvme_mib": 280.85
+            },
+            {
+              "_id": "66fcfb5fbb02136c067c93ae",
+              "domain": "Code Repository Understanding",
+              "difficulty": "hard",
+              "gold": "D",
+              "extracted": "D",
+              "correct": true,
+              "prompt_tokens": 32239,
+              "gen_tokens": 8,
+              "prefill_s": 13.147,
+              "prefill_tps": 2452.2,
+              "decode_tps": 31.18,
+              "peak_gpu_gib": 31.11,
+              "prediction": "The correct answer is (D)",
+              "gpu_kv_mib": 50.36,
+              "l4_host_mib": 0.144,
+              "l4_nvme_mib": 337.25
+            },
+            {
+              "_id": "66f9625fbb02136c067c5456",
+              "domain": "Long In-context Learning",
+              "difficulty": "easy",
+              "gold": "B",
+              "extracted": "B",
+              "correct": true,
+              "prompt_tokens": 13247,
+              "gen_tokens": 8,
+              "prefill_s": 5.31,
+              "prefill_tps": 2494.8,
+              "decode_tps": 32.65,
+              "peak_gpu_gib": 30.197,
+              "prediction": "The correct answer is (B)",
+              "gpu_kv_mib": 50.31,
+              "l4_host_mib": 0.1155,
+              "l4_nvme_mib": 138.57
+            },
+            {
+              "_id": "66f2aac2821e116aacb2a9de",
+              "domain": "Long In-context Learning",
+              "difficulty": "hard",
+              "gold": "B",
+              "extracted": "B",
+              "correct": true,
+              "prompt_tokens": 16926,
+              "gen_tokens": 8,
+              "prefill_s": 6.765,
+              "prefill_tps": 2502.1,
+              "decode_tps": 31.94,
+              "peak_gpu_gib": 30.37,
+              "prediction": "The correct answer is (B)",
+              "gpu_kv_mib": 50.28,
+              "l4_host_mib": 0.0178,
+              "l4_nvme_mib": 177.07
+            },
+            {
+              "_id": "66ed2c87821e116aacb1f149",
+              "domain": "Long Structured Data Understanding",
+              "difficulty": "easy",
+              "gold": "A",
+              "extracted": "D",
+              "correct": false,
+              "prompt_tokens": 19514,
+              "gen_tokens": 8,
+              "prefill_s": 7.788,
+              "prefill_tps": 2505.7,
+              "decode_tps": 31.56,
+              "peak_gpu_gib": 30.514,
+              "prediction": "The correct answer is (D)",
+              "gpu_kv_mib": 50.31,
+              "l4_host_mib": 0.0347,
+              "l4_nvme_mib": 204.14
+            },
+            {
+              "_id": "671b08c8bb02136c067d4e19",
+              "domain": "Long-dialogue History Understanding",
+              "difficulty": "easy",
+              "gold": "C",
+              "extracted": "C",
+              "correct": true,
+              "prompt_tokens": 29003,
+              "gen_tokens": 8,
+              "prefill_s": 11.504,
+              "prefill_tps": 2521.1,
+              "decode_tps": 32.2,
+              "peak_gpu_gib": 30.956,
+              "prediction": "The correct answer is (C)",
+              "gpu_kv_mib": 50.34,
+              "l4_host_mib": 0.0447,
+              "l4_nvme_mib": 303.41
+            },
+            {
+              "_id": "6719bc01bb02136c067d43fa",
+              "domain": "Long-dialogue History Understanding",
+              "difficulty": "hard",
+              "gold": "D",
+              "extracted": null,
+              "correct": false,
+              "prompt_tokens": 27576,
+              "gen_tokens": 128,
+              "prefill_s": 10.918,
+              "prefill_tps": 2525.8,
+              "decode_tps": 76.79,
+              "peak_gpu_gib": 30.9,
+              "prediction": "Based on the provided data, we calculate the total golds (utility) won by each of the specified players over the 20 rounds:\n\n*   **player_0**: 10 + 0 + 9 + 0 + 8 + 0 + 7 + 12 + 0 + 8 + 9 + 0 + 8 + 0 + 7 + 9 + 0 + 6 + 8 + 9 = **110**\n*   **player_3**: 5 + 0 + 8 + 0 + 7 +",
+              "gpu_kv_mib": 51.59,
+              "l4_host_mib": 0.011,
+              "l4_nvme_mib": 289.44
+            },
+            {
+              "_id": "66f37eb9821e116aacb2d295",
+              "domain": "Multi-Document QA",
+              "difficulty": "easy",
+              "gold": "B",
+              "extracted": "B",
+              "correct": true,
+              "prompt_tokens": 10343,
+              "gen_tokens": 8,
+              "prefill_s": 4.3,
+              "prefill_tps": 2405.5,
+              "decode_tps": 34.85,
+              "peak_gpu_gib": 30.07,
+              "prediction": "The correct answer is (B)",
+              "gpu_kv_mib": 50.35,
+              "l4_host_mib": 0.061,
+              "l4_nvme_mib": 108.18
+            },
+            {
+              "_id": "66f2e0bc821e116aacb2bf37",
+              "domain": "Multi-Document QA",
+              "difficulty": "hard",
+              "gold": "D",
+              "extracted": "D",
+              "correct": true,
+              "prompt_tokens": 10944,
+              "gen_tokens": 8,
+              "prefill_s": 4.337,
+              "prefill_tps": 2523.5,
+              "decode_tps": 32.6,
+              "peak_gpu_gib": 30.083,
+              "prediction": "The correct answer is (D)",
+              "gpu_kv_mib": 50.27,
+              "l4_host_mib": 0.1174,
+              "l4_nvme_mib": 114.5
+            },
+            {
+              "_id": "66ec25a5821e116aacb1b5d1",
+              "domain": "Single-Document QA",
+              "difficulty": "easy",
+              "gold": "C",
+              "extracted": "A",
+              "correct": false,
+              "prompt_tokens": 14822,
+              "gen_tokens": 8,
+              "prefill_s": 6.012,
+              "prefill_tps": 2465.5,
+              "decode_tps": 33.16,
+              "peak_gpu_gib": 30.271,
+              "prediction": "The correct answer is (A)",
+              "gpu_kv_mib": 50.38,
+              "l4_host_mib": 0.1392,
+              "l4_nvme_mib": 155.04
+            },
+            {
+              "_id": "66f91f2cbb02136c067c4b1e",
+              "domain": "Single-Document QA",
+              "difficulty": "hard",
+              "gold": "B",
+              "extracted": "D",
+              "correct": false,
+              "prompt_tokens": 12895,
+              "gen_tokens": 8,
+              "prefill_s": 5.086,
+              "prefill_tps": 2535.4,
+              "decode_tps": 31.82,
+              "peak_gpu_gib": 30.178,
+              "prediction": "The correct answer is (D)",
+              "gpu_kv_mib": 50.44,
+              "l4_host_mib": 0.0569,
+              "l4_nvme_mib": 134.89
+            }
+          ],
+          "longbench_v2_summary": {
+            "correct": 6,
+            "total": 11,
+            "acc_pct": 54.55,
+            "by_domain": {
+              "Code Repository Understanding": {
+                "correct": 1,
+                "total": 2,
+                "acc_pct": 50.0
+              },
+              "Long In-context Learning": {
+                "correct": 2,
+                "total": 2,
+                "acc_pct": 100.0
+              },
+              "Long Structured Data Understanding": {
+                "correct": 0,
+                "total": 1,
+                "acc_pct": 0.0
+              },
+              "Long-dialogue History Understanding": {
+                "correct": 1,
+                "total": 2,
+                "acc_pct": 50.0
+              },
+              "Multi-Document QA": {
+                "correct": 2,
+                "total": 2,
+                "acc_pct": 100.0
+              },
+              "Single-Document QA": {
+                "correct": 0,
+                "total": 2,
+                "acc_pct": 0.0
+              }
+            },
+            "mean_prompt_tokens": 19486.9,
+            "mean_gpu_kv_mib": 50.46,
+            "mean_l4_host_mib": 0.0797,
+            "mean_l4_nvme_mib": 203.94,
+            "mean_prefill_tps": 2485.4,
+            "mean_decode_tps": 36.39
+          }
+        }
+      }
+    }
+  ],
+  "total_wall_s": 1038.78
+}

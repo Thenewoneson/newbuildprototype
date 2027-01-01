@@ -1,0 +1,368 @@
+{
+  "model": "Qwen/Qwen2.5-7B",
+  "architecture": "PALIMPSEST-X3 (L2_ep + L2_hh + L1_med + Metal FlashDecode, 28.2MiB flat state)",
+  "memory_and_speed": {
+    "teacher_bf16_fullkv": {
+      "32768": {
+        "sessions": 1,
+        "peak_mib": 17665.3,
+        "active_mib": 16321.6,
+        "kv_state_mib": 1793.75,
+        "prefill_s_per_session": 26.13,
+        "prefill_tok_s": 1254.2,
+        "decode_tok_s": 17.1
+      },
+      "65536": {
+        "sessions": 1,
+        "peak_mib": 19457.4,
+        "active_mib": 18113.7,
+        "kv_state_mib": 3585.75,
+        "prefill_s_per_session": 69.58,
+        "prefill_tok_s": 941.9,
+        "decode_tok_s": 13.5
+      },
+      "131072": {
+        "sessions": 1,
+        "peak_mib": 23013.6,
+        "active_mib": 21697.9,
+        "kv_state_mib": 7169.75,
+        "prefill_s_per_session": 357.55,
+        "prefill_tok_s": 366.6,
+        "decode_tok_s": 4.8
+      },
+      "131072_B5": {
+        "sessions": 5,
+        "peak_mib": 50977.6,
+        "active_mib": 50383.9,
+        "kv_state_mib": 35842.19,
+        "prefill_s_per_session": 253.15,
+        "prefill_tok_s": 517.8,
+        "decode_tok_s": 2.9
+      }
+    },
+    "x3_bf16": {
+      "32768": {
+        "sessions": 1,
+        "peak_mib": 14841.5,
+        "active_mib": 14593.5,
+        "kv_state_mib": 28.23,
+        "prefill_s_per_session": 19.77,
+        "prefill_tok_s": 1657.1,
+        "decode_tok_s": 30.4
+      },
+      "65536": {
+        "sessions": 1,
+        "peak_mib": 14841.7,
+        "active_mib": 14593.7,
+        "kv_state_mib": 28.23,
+        "prefill_s_per_session": 38.26,
+        "prefill_tok_s": 1713.1,
+        "decode_tok_s": 30.4
+      },
+      "131072": {
+        "sessions": 1,
+        "peak_mib": 14842.1,
+        "active_mib": 14593.9,
+        "kv_state_mib": 28.23,
+        "prefill_s_per_session": 77.23,
+        "prefill_tok_s": 1697.2,
+        "decode_tok_s": 29.9
+      },
+      "131072_B5": {
+        "sessions": 5,
+        "peak_mib": 14842.2,
+        "active_mib": 14727.1,
+        "kv_state_mib": 141.15,
+        "prefill_s_per_session": 80.7,
+        "prefill_tok_s": 1624.3,
+        "decode_tok_s": 27.3
+      }
+    },
+    "x3_int4": {
+      "32768": {
+        "sessions": 1,
+        "peak_mib": 4915.1,
+        "active_mib": 4676.7,
+        "kv_state_mib": 28.23,
+        "prefill_s_per_session": 20.39,
+        "prefill_tok_s": 1607.2,
+        "decode_tok_s": 62.8
+      },
+      "65536": {
+        "sessions": 1,
+        "peak_mib": 4914.7,
+        "active_mib": 4676.8,
+        "kv_state_mib": 28.23,
+        "prefill_s_per_session": 41.34,
+        "prefill_tok_s": 1585.3,
+        "decode_tok_s": 61.8
+      },
+      "131072": {
+        "sessions": 1,
+        "peak_mib": 4915.0,
+        "active_mib": 4677.0,
+        "kv_state_mib": 28.23,
+        "prefill_s_per_session": 83.57,
+        "prefill_tok_s": 1568.4,
+        "decode_tok_s": 61.8
+      },
+      "131072_B5": {
+        "sessions": 5,
+        "peak_mib": 4915.3,
+        "active_mib": 4810.2,
+        "kv_state_mib": 141.15,
+        "prefill_s_per_session": 83.6,
+        "prefill_tok_s": 1567.8,
+        "decode_tok_s": 55.9
+      }
+    }
+  },
+  "prose": {
+    "2304": {
+      "PALIMPSEST-X3 bf16 (28.2MiB)": {
+        "mean_delta_pct": 3.68,
+        "mean_kl": 0.0432,
+        "per_doc_pct": [
+          3.35,
+          6.46,
+          1.25
+        ],
+        "state_mib": 28.23
+      },
+      "PALIMPSEST-X3 int4 (28.2MiB)": {
+        "mean_delta_pct": 5.65,
+        "mean_kl": 0.0793,
+        "per_doc_pct": [
+          5.97,
+          8.55,
+          2.43
+        ],
+        "state_mib": 28.23
+      }
+    },
+    "8192": {
+      "PALIMPSEST-X3 bf16 (28.2MiB)": {
+        "mean_delta_pct": 6.54,
+        "mean_kl": 0.1126,
+        "per_doc_pct": [
+          7.54,
+          5.23,
+          6.85
+        ],
+        "state_mib": 28.23
+      },
+      "PALIMPSEST-X3 int4 (28.2MiB)": {
+        "mean_delta_pct": 8.03,
+        "mean_kl": 0.1476,
+        "per_doc_pct": [
+          7.88,
+          7.25,
+          8.95
+        ],
+        "state_mib": 28.23
+      }
+    },
+    "32768": {
+      "PALIMPSEST-X3 bf16 (28.2MiB)": {
+        "mean_delta_pct": 6.1,
+        "mean_kl": 0.1033,
+        "per_doc_pct": [
+          10.13,
+          2.08
+        ],
+        "state_mib": 28.23
+      },
+      "PALIMPSEST-X3 int4 (28.2MiB)": {
+        "mean_delta_pct": 7.57,
+        "mean_kl": 0.1364,
+        "per_doc_pct": [
+          11.81,
+          3.33
+        ],
+        "state_mib": 28.23
+      }
+    }
+  },
+  "ruler": {
+    "16384": {
+      "Teacher full-KV (bf16)": {
+        "tasks_pct": {
+          "S-NIAH": 100.0,
+          "MK-NIAH": 100.0,
+          "MV-NIAH": 83.3,
+          "VT": 50.0,
+          "MT-T1": 100.0,
+          "MT-T2": 100.0
+        },
+        "overall_pct": 88.9,
+        "elapsed_s": 122.5
+      },
+      "PALIMPSEST-X3 bf16 (28.2MiB O(1))": {
+        "tasks_pct": {
+          "S-NIAH": 80.0,
+          "MK-NIAH": 100.0,
+          "MV-NIAH": 66.7,
+          "VT": 50.0,
+          "MT-T1": 100.0,
+          "MT-T2": 100.0
+        },
+        "overall_pct": 82.8,
+        "elapsed_s": 147.6
+      },
+      "PALIMPSEST-X3 int4 (28.2MiB O(1))": {
+        "tasks_pct": {
+          "S-NIAH": 100.0,
+          "MK-NIAH": 100.0,
+          "MV-NIAH": 66.7,
+          "VT": 0.0,
+          "MT-T1": 50.0,
+          "MT-T2": 100.0
+        },
+        "overall_pct": 69.5,
+        "elapsed_s": 153.4
+      },
+      "PALIMPSEST-X3+L4 int4 (28.2MiB GPU)": {
+        "tasks_pct": {
+          "S-NIAH": 100.0,
+          "MK-NIAH": 100.0,
+          "MV-NIAH": 33.3,
+          "VT": 50.0,
+          "MT-T1": 100.0,
+          "MT-T2": 100.0
+        },
+        "overall_pct": 80.5,
+        "elapsed_s": 129.7
+      }
+    },
+    "32768": {
+      "Teacher full-KV (bf16)": {
+        "tasks_pct": {
+          "S-NIAH": 100.0,
+          "MK-NIAH": 100.0,
+          "MV-NIAH": 50.0,
+          "VT": 0.0,
+          "MT-T1": 100.0,
+          "MT-T2": 100.0
+        },
+        "overall_pct": 75.0,
+        "elapsed_s": 327.5
+      },
+      "PALIMPSEST-X3 bf16 (28.2MiB O(1))": {
+        "tasks_pct": {
+          "S-NIAH": 80.0,
+          "MK-NIAH": 66.7,
+          "MV-NIAH": 33.3,
+          "VT": 100.0,
+          "MT-T1": 50.0,
+          "MT-T2": 100.0
+        },
+        "overall_pct": 71.7,
+        "elapsed_s": 274.3
+      },
+      "PALIMPSEST-X3 int4 (28.2MiB O(1))": {
+        "tasks_pct": {
+          "S-NIAH": 40.0,
+          "MK-NIAH": 33.3,
+          "MV-NIAH": 83.3,
+          "VT": 50.0,
+          "MT-T1": 100.0,
+          "MT-T2": 100.0
+        },
+        "overall_pct": 67.8,
+        "elapsed_s": 290.7
+      },
+      "PALIMPSEST-X3+L4 int4 (28.2MiB GPU)": {
+        "tasks_pct": {
+          "S-NIAH": 100.0,
+          "MK-NIAH": 100.0,
+          "MV-NIAH": 33.3,
+          "VT": 0.0,
+          "MT-T1": 100.0,
+          "MT-T2": 100.0
+        },
+        "overall_pct": 72.2,
+        "elapsed_s": 286.6
+      }
+    },
+    "65536": {
+      "Teacher full-KV (bf16)": {
+        "tasks_pct": {
+          "S-NIAH": 100.0,
+          "MK-NIAH": 100.0,
+          "MT-T1": 100.0,
+          "MT-T2": 100.0
+        },
+        "overall_pct": 100.0,
+        "elapsed_s": 636.6
+      },
+      "PALIMPSEST-X3 bf16 (28.2MiB O(1))": {
+        "tasks_pct": {
+          "S-NIAH": 80.0,
+          "MK-NIAH": 0.0,
+          "MT-T1": 100.0,
+          "MT-T2": 100.0
+        },
+        "overall_pct": 70.0,
+        "elapsed_s": 359.1
+      },
+      "PALIMPSEST-X3 int4 (28.2MiB O(1))": {
+        "tasks_pct": {
+          "S-NIAH": 100.0,
+          "MK-NIAH": 50.0,
+          "MT-T1": 100.0,
+          "MT-T2": 100.0
+        },
+        "overall_pct": 87.5,
+        "elapsed_s": 371.4
+      },
+      "PALIMPSEST-X3+L4 int4 (28.2MiB GPU)": {
+        "tasks_pct": {
+          "S-NIAH": 100.0,
+          "MK-NIAH": 50.0,
+          "MT-T1": 100.0,
+          "MT-T2": 100.0
+        },
+        "overall_pct": 87.5,
+        "elapsed_s": 487.4
+      }
+    },
+    "131072": {
+      "Teacher full-KV (bf16)": {
+        "tasks_pct": {
+          "S-NIAH": 33.3,
+          "MT-T1": 0.0,
+          "MT-T2": 100.0
+        },
+        "overall_pct": 44.4,
+        "elapsed_s": 815.5
+      },
+      "PALIMPSEST-X3 bf16 (28.2MiB O(1))": {
+        "tasks_pct": {
+          "S-NIAH": 20.0,
+          "MT-T1": 0.0,
+          "MT-T2": 0.0
+        },
+        "overall_pct": 6.7,
+        "elapsed_s": 463.3
+      },
+      "PALIMPSEST-X3 int4 (28.2MiB O(1))": {
+        "tasks_pct": {
+          "S-NIAH": 60.0,
+          "MT-T1": 0.0,
+          "MT-T2": 100.0
+        },
+        "overall_pct": 53.3,
+        "elapsed_s": 485.4
+      },
+      "PALIMPSEST-X3+L4 int4 (28.2MiB GPU)": {
+        "tasks_pct": {
+          "S-NIAH": 40.0,
+          "MT-T1": 0.0,
+          "MT-T2": 0.0
+        },
+        "overall_pct": 13.3,
+        "elapsed_s": 981.4
+      }
+    }
+  }
+}
