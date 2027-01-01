@@ -191,6 +191,32 @@ storage layout, cold open, and retrieval plumbing on real NVIDIA hardware,
 not end-to-end LLM accuracy or serving latency. On `v0.4.0+`, `--sbox-size 8`
 is enabled by default to cut cold `.mla.box` scan I/O.
 
+## Running the local LLM retrieval-agent benchmark
+
+The confidence-gated retrieval agent can use a local causal Hugging Face model
+for both embeddings and query refinement, without loading separate embedding
+and generation models. The library is local-only by default. To explicitly
+download the public Qwen2.5-3B-Instruct model and run the Windows CPU
+comparison:
+
+```powershell
+python -m pip install numpy transformers
+python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+python scripts/bench_local_llm_agent.py `
+  --model Qwen/Qwen2.5-3B-Instruct `
+  --download-model `
+  --repetitions 3 `
+  --output agent-benchmark.json
+```
+
+The benchmark verifies that a confident retrieval does not call the LLM,
+compares its median latency against a forced one-call refinement control, and
+checks that the top result is unchanged. For a repeatable GitHub-hosted Windows
+run, manually dispatch [`.github/workflows/windows-agent-benchmark.yml`](.github/workflows/windows-agent-benchmark.yml);
+the JSON report is uploaded as a workflow artifact. Results are hardware- and
+model-specific and must not be generalized to ambiguous queries that do invoke
+the LLM.
+
 ## Windows-specific implementation notes
 
 The NVMe `L4` path in `horizonkv/torch_mla.py` needed three Windows-specific

@@ -50,6 +50,7 @@ from horizonkv.handoff import (
 from horizonkv.intelligent_retrieval import (
     IntelligentRetrievalIndex,
     IntelligentRetrievalResult,
+    LocalHuggingFaceAgent,
     LocalHuggingFaceEmbedder,
     RetrievalHit,
     RetrievalTrace,
@@ -177,6 +178,7 @@ __all__: list[str] = [
     "compare_session_handoff",
     "IntelligentRetrievalIndex",
     "IntelligentRetrievalResult",
+    "LocalHuggingFaceAgent",
     "LocalHuggingFaceEmbedder",
     "RetrievalHit",
     "RetrievalTrace",

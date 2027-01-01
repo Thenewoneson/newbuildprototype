@@ -229,6 +229,23 @@ def test_local_huggingface_embedder_reports_missing_optional_runtime(monkeypatch
         LocalHuggingFaceEmbedder("local-model")
 
 
+def test_local_huggingface_agent_reports_missing_optional_runtime(monkeypatch) -> None:
+    import builtins
+
+    from horizonkv import LocalHuggingFaceAgent
+
+    real_import = builtins.__import__
+
+    def without_torch(name, *args, **kwargs):
+        if name == "torch":
+            raise ModuleNotFoundError("torch unavailable")
+        return real_import(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", without_torch)
+    with pytest.raises(ImportError, match="requires PyTorch and Transformers"):
+        LocalHuggingFaceAgent("local-model")
+
+
 def test_graph_expansion_adds_related_evidence_with_path(tmp_path) -> None:
     with IntelligentRetrievalIndex(tmp_path / "graph.sqlite", embedding_dim=2) as index:
         index.add_document("seed", "seed fact", [1.0, 0.0])
