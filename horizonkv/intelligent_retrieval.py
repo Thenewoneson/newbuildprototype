@@ -392,6 +392,7 @@ class LocalHuggingFaceAgent:
         if isinstance(dimension, bool) or not isinstance(dimension, int) or dimension <= 0:
             raise ValueError("The local causal LLM config has no valid hidden size.")
         self.embedding_dim = dimension
+        self._embedding_batch_size = 4
         self._model_lock = threading.RLock()
 
     @property
@@ -408,22 +409,28 @@ class LocalHuggingFaceAgent:
         values = [_required_text(text, "text") for text in texts]
         if not values:
             return np.empty((0, self.embedding_dim), dtype=np.float32)
-        tokens = self._tokenizer(
-            values,
-            padding=True,
-            truncation=True,
-            max_length=self._max_length,
-            return_tensors="pt",
-        )
-        tokens = {name: tensor.to(self._device) for name, tensor in tokens.items()}
-        with self._model_lock, self._torch.inference_mode():
-            hidden = self._encoder(**tokens).last_hidden_state
-            mask = tokens["attention_mask"].unsqueeze(-1).to(hidden.dtype)
-            pooled = (hidden * mask).sum(dim=1) / mask.sum(dim=1).clamp_min(1.0)
-            norms = self._torch.linalg.vector_norm(pooled, dim=1, keepdim=True)
-            if not bool(self._torch.isfinite(pooled).all()) or bool((norms <= 0).any()):
-                raise ValueError("The local LLM produced a non-finite or zero embedding.")
-            return (pooled / norms).float().cpu().numpy().astype(np.float32, copy=False)
+        vectors: list[np.ndarray] = []
+        for start in range(0, len(values), self._embedding_batch_size):
+            batch = values[start : start + self._embedding_batch_size]
+            tokens = self._tokenizer(
+                batch,
+                padding=True,
+                truncation=True,
+                max_length=self._max_length,
+                return_tensors="pt",
+            )
+            tokens = {name: tensor.to(self._device) for name, tensor in tokens.items()}
+            with self._model_lock, self._torch.inference_mode():
+                hidden = self._encoder(**tokens).last_hidden_state
+                mask = tokens["attention_mask"].unsqueeze(-1).to(hidden.dtype)
+                pooled = (hidden * mask).sum(dim=1) / mask.sum(dim=1).clamp_min(1.0)
+                norms = self._torch.linalg.vector_norm(pooled, dim=1, keepdim=True)
+                if not bool(self._torch.isfinite(pooled).all()) or bool((norms <= 0).any()):
+                    raise ValueError("The local LLM produced a non-finite or zero embedding.")
+                vectors.append(
+                    (pooled / norms).float().cpu().numpy().astype(np.float32, copy=False)
+                )
+        return np.concatenate(vectors, axis=0)
 
     def planner_for(
         self, query_text: str
@@ -523,7 +530,7 @@ class LocalHuggingFaceAgent:
         if not hits:
             raise ValueError("At least one retrieved passage is required to answer.")
         passages = "\n\n".join(
-            f"[{position}] {hit.text[:1800]}"
+            f"[{position}] {hit.text[:500]}"
             for position, hit in enumerate(hits[:5], start=1)
         )
         messages = [
@@ -540,7 +547,7 @@ class LocalHuggingFaceAgent:
             {
                 "role": "user",
                 "content": (
-                    f"Question: {query[:2000]}\n\n"
+                    f"Question: {query[:1000]}\n\n"
                     f"Local reference passages:\n{passages}\n\n"
                     "Answer:"
                 ),
