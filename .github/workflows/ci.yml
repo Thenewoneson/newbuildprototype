@@ -12,6 +12,11 @@ on:
         type: boolean
         required: false
         default: false
+      build_windows_installer:
+        description: Build a Windows installer for the HorizonKV Local Agent desktop app
+        type: boolean
+        required: false
+        default: false
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -130,6 +135,111 @@ jobs:
         with:
           name: windows-local-llm-agent-benchmark
           path: agent-benchmark.json
+
+      - name: Build standalone Windows desktop app
+        if: ${{ inputs.build_windows_installer }}
+        shell: pwsh
+        run: |
+          $modelDir = "models/Qwen2.5-3B-Instruct"
+          New-Item -ItemType Directory -Path $modelDir -Force | Out-Null
+          @'
+          from huggingface_hub import snapshot_download
+          snapshot_download(
+              repo_id="Qwen/Qwen2.5-3B-Instruct",
+              local_dir="models/Qwen2.5-3B-Instruct",
+          )
+          '@ | python -
+          if (-not (Test-Path "$modelDir/config.json") -or
+              -not (Test-Path "$modelDir/tokenizer.json") -or
+              -not (Get-ChildItem "$modelDir" -Filter "*.safetensors" -File)) {
+            throw "The complete default model snapshot was not downloaded."
+          }
+          python -m pip install "pyinstaller>=6.15,<7"
+          pyinstaller `
+            --noconfirm `
+            --clean `
+            --windowed `
+            --onedir `
+            --name HorizonKVAgent `
+            --collect-all torch `
+            --collect-all transformers `
+            --collect-all tokenizers `
+            --collect-all safetensors `
+            --collect-all huggingface_hub `
+            --collect-all numpy `
+            scripts/horizonkv_agent_ui.py
+          if (-not (Test-Path "dist/HorizonKVAgent/HorizonKVAgent.exe")) {
+            throw "PyInstaller did not produce the HorizonKVAgent executable."
+          }
+          $modelTarget = "dist/HorizonKVAgent/models/Qwen2.5-3B-Instruct"
+          New-Item -ItemType Directory -Path $modelTarget -Force | Out-Null
+          Copy-Item -Path "$modelDir/*" -Destination $modelTarget -Recurse -Force
+          & "dist/HorizonKVAgent/HorizonKVAgent.exe" --smoke-test
+          if ($LASTEXITCODE -ne 0) {
+            throw "The packaged app failed its runtime smoke test."
+          }
+
+      - name: Build per-user Windows installer
+        if: ${{ inputs.build_windows_installer }}
+        shell: pwsh
+        run: |
+          $compilerCandidates = @(
+            "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
+            "$env:ProgramFiles\Inno Setup 6\ISCC.exe"
+          )
+          $compiler = $compilerCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $compiler) {
+            choco install innosetup --yes --no-progress
+            $compiler = $compilerCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          }
+          if (-not $compiler) {
+            throw "Inno Setup compiler (ISCC.exe) is not available."
+          }
+          & $compiler /DAppVersion=0.9.0 packaging/horizonkv-agent.iss
+          if ($LASTEXITCODE -ne 0) {
+            throw "Inno Setup failed with exit code $LASTEXITCODE."
+          }
+          if (-not (Test-Path "dist/HorizonKV-Local-Agent-Setup.exe")) {
+            throw "The Windows setup executable was not created."
+          }
+
+      - name: Verify install and uninstall
+        if: ${{ inputs.build_windows_installer }}
+        shell: pwsh
+        run: |
+          $installDir = Join-Path $env:LOCALAPPDATA "Programs\HorizonKV Local Agent CI"
+          $installer = Start-Process `
+            -FilePath "dist/HorizonKV-Local-Agent-Setup.exe" `
+            -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/DIR=`"$installDir`"" `
+            -Wait -PassThru
+          if ($installer.ExitCode -ne 0) {
+            throw "Installer exited with code $($installer.ExitCode)."
+          }
+          if (-not (Test-Path (Join-Path $installDir "HorizonKVAgent.exe"))) {
+            throw "Installed application executable is missing."
+          }
+          if (-not (Test-Path (Join-Path $installDir "models\Qwen2.5-3B-Instruct\config.json")) -or
+              -not (Get-ChildItem (Join-Path $installDir "models\Qwen2.5-3B-Instruct") -Filter "*.safetensors" -File)) {
+            throw "The installer did not include the complete bundled model."
+          }
+          $uninstaller = Join-Path $installDir "unins000.exe"
+          if (-not (Test-Path $uninstaller)) {
+            throw "The installer did not register an uninstaller."
+          }
+          $uninstall = Start-Process -FilePath $uninstaller -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART" -Wait -PassThru
+          if ($uninstall.ExitCode -ne 0) {
+            throw "Uninstaller exited with code $($uninstall.ExitCode)."
+          }
+          if (Test-Path $installDir) {
+            throw "The silent uninstaller left the application directory behind."
+          }
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.build_windows_installer }}
+        with:
+          name: horizonkv-local-agent-windows-installer
+          path: dist/HorizonKV-Local-Agent-Setup.exe
+          compression-level: 0
 
   test-macos:
     name: macOS (ARM64) pytest

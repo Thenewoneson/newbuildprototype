@@ -13,7 +13,11 @@ from tkinter import BooleanVar, StringVar, TclError, Tk, filedialog, messagebox,
 from tkinter.scrolledtext import ScrolledText
 from typing import Callable, TypeVar
 
-sys_path_root = Path(__file__).resolve().parents[1]
+sys_path_root = (
+    Path(sys._MEIPASS)
+    if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS")
+    else Path(__file__).resolve().parents[1]
+)
 if str(sys_path_root) not in sys.path:
     sys.path.insert(0, str(sys_path_root))
 
@@ -33,6 +37,18 @@ _SUPPORTED_SUFFIXES = {
     ".yml",
     ".toml",
 }
+
+
+def _default_model_path() -> str:
+    if getattr(sys, "frozen", False):
+        bundled = (
+            Path(sys.executable).resolve().parent
+            / "models"
+            / "Qwen2.5-3B-Instruct"
+        )
+        if bundled.is_dir():
+            return str(bundled)
+    return "Qwen/Qwen2.5-3B-Instruct"
 
 
 def _chunks(text: str) -> list[str]:
@@ -81,7 +97,7 @@ class HorizonKVAgentUI:
         self.agent: LocalHuggingFaceAgent | None = None
         self.index: IntelligentRetrievalIndex | None = None
 
-        self.model_var = StringVar(value="Qwen/Qwen2.5-3B-Instruct")
+        self.model_var = StringVar(value=_default_model_path())
         self.download_var = BooleanVar(value=False)
         self.status_var = StringVar(
             value="Choose a local model, or enable download, then load it."
@@ -344,11 +360,21 @@ class HorizonKVAgentUI:
         self.root.destroy()
 
 
-def main() -> None:
+def main() -> int:
+    if "--smoke-test" in sys.argv:
+        import torch
+        from transformers import AutoModelForCausalLM, AutoTokenizer
+
+        if not callable(torch.inference_mode) or not callable(AutoModelForCausalLM.from_pretrained) or not callable(
+            AutoTokenizer.from_pretrained
+        ):
+            raise RuntimeError("The bundled PyTorch or Transformers runtime is unavailable.")
+        return 0
     root = Tk()
     HorizonKVAgentUI(root)
     root.mainloop()
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

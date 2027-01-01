@@ -236,6 +236,19 @@ cached. Add local `.md`, `.py`, `.rst`, `.txt`, `.json`, `.yaml`, `.yml`, or
 `.toml` files, then ask a question. The SQLite retrieval index is stored in
 `%LOCALAPPDATA%\HorizonKV\agent-ui`; the model, files, and prompts stay local.
 
+## Building the Windows installer
+
+The Windows CI workflow can create an installable per-user setup program. From
+the repository's Actions page, dispatch `.github/workflows/ci.yml` with
+`build_windows_installer=true`. After the run succeeds, download the
+`horizonkv-local-agent-windows-installer` artifact and run
+`HorizonKV-Local-Agent-Setup.exe`. The installer includes the app, Python,
+PyTorch and Transformers runtime, and the Qwen2.5-3B-Instruct model weights.
+It creates Start Menu and optional desktop shortcuts and registers an
+uninstaller. The default installation can run offline; choosing another model
+may require selecting a local model directory or opting in to a Hugging Face
+download.
+
 ## Windows-specific implementation notes
 
 The NVMe `L4` path in `horizonkv/torch_mla.py` needed three Windows-specific

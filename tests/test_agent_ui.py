@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import runpy
+import sys
 from pathlib import Path
 
 
@@ -30,3 +31,13 @@ def test_agent_ui_keeps_model_indexes_separate_and_under_local_app_data(
     path = _UI["_index_directory"]("model-key")
 
     assert path == tmp_path / "HorizonKV" / "agent-ui" / "model-key" / "retrieval.sqlite"
+
+
+def test_frozen_agent_ui_defaults_to_its_bundled_model(tmp_path, monkeypatch) -> None:
+    executable_dir = tmp_path / "installed"
+    model_dir = executable_dir / "models" / "Qwen2.5-3B-Instruct"
+    model_dir.mkdir(parents=True)
+    monkeypatch.setattr(sys, "frozen", True, raising=False)
+    monkeypatch.setattr(sys, "executable", str(executable_dir / "HorizonKVAgent.exe"))
+
+    assert _UI["_default_model_path"]() == str(model_dir)
