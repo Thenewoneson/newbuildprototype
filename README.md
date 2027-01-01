@@ -141,6 +141,44 @@ pip install -c constraints-apple-silicon.txt -e ".[dev,crypto]"
 pip install -e ".[cuda]"
 ```
 
+### Android on-device chat (experimental)
+
+The [`android/`](android/) app runs CPU inference with llama.cpp and embeds the
+repository's `horizonkv` Python package through Chaquopy. It uses the existing
+`RadixColdStore` implementation to persist serialized llama.cpp prompt-context
+states in verified `.hkvnode` records, isolated by model identity and cache
+schema. On a matching prompt, the app restores that KV state and skips prompt
+prefill before continuing generation. The Android adapter is in
+[`horizonkv/android_runtime.py`](horizonkv/android_runtime.py); it does not
+implement a second radix format. To bound mobile memory use, persisted states
+are capped at 32 MiB; larger states still generate normally but are not cached.
+
+Inference and cache data stay on-device, and the app requests no network
+permission. Use a small instruction-tuned GGUF that fits the phone's available
+memory. The app uses a 2,048-token context, supports `arm64-v8a` phones and
+`x86_64` emulators, and lets you choose a local model through Android's
+document picker without copying the model into app storage. Some cloud
+document providers expose non-seekable streams and cannot be used; select a
+local file instead. Apple MLX and NVIDIA CUDA engines are hardware-specific
+and are not available on Android; this target uses the portable Python radix
+store and CPU llama.cpp backend.
+
+Build the debug APK with Android Studio or from a terminal with JDK 17,
+Android SDK Platform 35, NDK `27.3.13750724`, and CMake `3.31.5`:
+
+```bash
+cd android
+./gradlew assembleDebug
+```
+
+On Windows, run `gradlew.bat assembleDebug` from PowerShell. The first native
+build fetches the llama.cpp source pinned by commit in
+[`android/app/src/main/cpp/CMakeLists.txt`](android/app/src/main/cpp/CMakeLists.txt).
+GitHub Actions builds an APK for ARM64 and x86_64 on Android-related changes
+using the runner's preinstalled Android SDK and a non-Google Maven mirror.
+The generated APK is at
+`android/app/build/outputs/apk/debug/app-debug.apk`.
+
 ### Python API
 
 `import horizonkv` automatically registers Qwen4 `MODEL_REMAPPING` aliases (`horizonkv.register_qwen4()`) when `mlx-lm` is installed, so Qwen4, Qwen3.5, GQA, and MLA models all attach through the same API:
