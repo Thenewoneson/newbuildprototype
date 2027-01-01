@@ -448,6 +448,16 @@ def test_agentic_planner_is_skipped_when_confidence_is_sufficient(tmp_path) -> N
         assert result.trace.planner_calls == 0
 
 
+def test_synthetic_agentic_benchmark_compares_gated_and_forced_planners() -> None:
+    from scripts.bench_intelligent_retrieval import run_benchmark
+
+    results = run_benchmark()["results"]
+    gated = results["agentic_gated"]
+    forced = results["agentic_forced"]
+    assert gated["planner_calls"] < gated["query_count"]
+    assert forced["planner_calls"] == forced["query_count"]
+
+
 def test_invalid_vectors_and_graph_edges_are_rejected(tmp_path) -> None:
     with IntelligentRetrievalIndex(tmp_path / "invalid.sqlite", embedding_dim=2) as index:
         with pytest.raises(ValueError, match="non-zero norm"):

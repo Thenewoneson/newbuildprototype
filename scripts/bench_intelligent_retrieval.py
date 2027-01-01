@@ -74,7 +74,7 @@ def _measure_mode(
                 max_graph_nodes=max(16, top_k * 4),
                 vector_pool=1,
             )
-        elif mode == "agentic":
+        elif mode in ("agentic_gated", "agentic_forced"):
             def planner(
                 query: np.ndarray,
                 current_hits: tuple[RetrievalHit, ...],
@@ -82,6 +82,7 @@ def _measure_mode(
             ) -> np.ndarray:
                 return target_vector
 
+            options = {"confidence_threshold": 1.0} if mode == "agentic_forced" else {}
             result = index.retrieve(
                 query_vector,
                 query_text=query_text,
@@ -90,7 +91,7 @@ def _measure_mode(
                 max_refinements=1,
                 graph_hops=0,
                 vector_pool=candidate_pool,
-                confidence_threshold=1.0,
+                **options,
             )
             hits = result.hits
             if result.trace is not None:
@@ -152,7 +153,11 @@ def run_benchmark(
                 relevant_count = max(1, docs_per_topic // 2)
                 relevant_docs.append(set(ids[:relevant_count]))
                 for doc, item_id in enumerate(ids):
-                    noise_scale = 0.06 if doc < relevant_count else 0.32
+                    noise_scale = (
+                        (0.0 if doc == 0 else 0.22)
+                        if doc < relevant_count
+                        else 0.32
+                    )
                     noise = rng.standard_normal(dimension).astype(np.float32) * np.float32(noise_scale)
                     text = f"topickeyword{topic} record {doc} evidence for retrieval"
                     metadata = {"links": [ids[doc + 1]]} if doc + 1 < len(ids) else None
@@ -186,7 +191,13 @@ def run_benchmark(
                     top_k=top_k,
                     candidate_pool=candidate_pool,
                 )
-                for mode in ("vector", "hybrid", "graph", "agentic")
+                for mode in (
+                    "vector",
+                    "hybrid",
+                    "graph",
+                    "agentic_gated",
+                    "agentic_forced",
+                )
             }
             index_bytes = sum(
                 path.stat().st_size
