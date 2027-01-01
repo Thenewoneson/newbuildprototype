@@ -13,8 +13,8 @@ AppPublisher=Thenewoneson
 DefaultDirName={localappdata}\Programs\HorizonKV Local Agent
 DefaultGroupName={#AppName}
 UninstallDisplayIcon={app}\{#AppExeName}
-LicenseFile=LICENSE
-OutputDir=dist
+LicenseFile=..\LICENSE
+OutputDir=..\dist
 OutputBaseFilename=HorizonKV-Local-Agent-Setup
 ArchitecturesAllowed=x64
 ArchitecturesInstallIn64BitMode=x64
@@ -30,8 +30,8 @@ Uninstallable=yes
 Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription: "Additional shortcuts:"
 
 [Files]
-Source: "dist\HorizonKVAgent\*"; DestDir: "{app}"; Excludes: "models\Qwen2.5-3B-Instruct\*"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "dist\HorizonKVAgent\models\Qwen2.5-3B-Instruct\*"; DestDir: "{app}\models\Qwen2.5-3B-Instruct"; Flags: ignoreversion recursesubdirs createallsubdirs nocompression
+Source: "..\dist\HorizonKVAgent\*"; DestDir: "{app}"; Excludes: "models\Qwen2.5-3B-Instruct\*"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\dist\HorizonKVAgent\models\Qwen2.5-3B-Instruct\*"; DestDir: "{app}\models\Qwen2.5-3B-Instruct"; Flags: ignoreversion recursesubdirs createallsubdirs nocompression
 
 [Icons]
 Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExeName}"
