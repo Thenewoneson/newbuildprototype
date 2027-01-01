@@ -6,6 +6,12 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      run_local_llm_agent_benchmark:
+        description: Download the Qwen2.5-3B model and benchmark retrieval on Windows
+        type: boolean
+        required: false
+        default: false
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -106,6 +112,24 @@ jobs:
       - name: Run Windows CLI smoke check
         shell: pwsh
         run: hkv info
+
+      - name: Run optional local LLM retrieval-agent benchmark
+        if: ${{ inputs.run_local_llm_agent_benchmark }}
+        shell: pwsh
+        env:
+          HF_HUB_DISABLE_TELEMETRY: "1"
+        run: |
+          python scripts/bench_local_llm_agent.py `
+            --model Qwen/Qwen2.5-3B-Instruct `
+            --download-model `
+            --repetitions 3 `
+            --output agent-benchmark.json
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.run_local_llm_agent_benchmark }}
+        with:
+          name: windows-local-llm-agent-benchmark
+          path: agent-benchmark.json
 
   test-macos:
     name: macOS (ARM64) pytest

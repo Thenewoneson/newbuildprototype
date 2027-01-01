@@ -212,10 +212,10 @@ python scripts/bench_local_llm_agent.py `
 The benchmark verifies that a confident retrieval does not call the LLM,
 compares its median latency against a forced one-call refinement control, and
 checks that the top result is unchanged. For a repeatable GitHub-hosted Windows
-run, manually dispatch [`.github/workflows/windows-agent-benchmark.yml`](.github/workflows/windows-agent-benchmark.yml);
-the JSON report is uploaded as a workflow artifact. Results are hardware- and
-model-specific and must not be generalized to ambiguous queries that do invoke
-the LLM.
+run, manually dispatch [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
+with `run_local_llm_agent_benchmark=true`; the JSON report is uploaded as a
+workflow artifact. Results are hardware- and model-specific and must not be
+generalized to ambiguous queries that do invoke the LLM.
 
 ## Windows-specific implementation notes
 
