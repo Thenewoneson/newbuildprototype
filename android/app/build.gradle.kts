@@ -34,14 +34,6 @@ android {
         }
     }
 
-    sourceSets {
-        getByName("main") {
-            python {
-                srcDirs(layout.buildDirectory.dir("generated/chaquopy/python"))
-            }
-        }
-    }
-
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -58,21 +50,6 @@ android {
                 install("numpy==2.2.4")
             }
         }
-
-        val horizonKvRepositoryRoot = rootProject.layout.projectDirectory.dir("..")
-        val horizonKvPythonSources = layout.buildDirectory.dir("generated/chaquopy/python")
-
-        tasks.register<Sync>("syncHorizonKvPythonSources") {
-            from(horizonKvRepositoryRoot) {
-                include("horizonkv/**/*.py")
-                exclude("**/__pycache__/**")
-            }
-            into(horizonKvPythonSources)
-        }
-
-        tasks.named("preBuild") {
-            dependsOn("syncHorizonKvPythonSources")
-        }
     }
 
     packaging {
@@ -80,4 +57,19 @@ android {
             useLegacyPackaging = true
         }
     }
+}
+
+val horizonKvRepositoryRoot = rootProject.layout.projectDirectory.dir("..")
+val horizonKvPythonSources = layout.projectDirectory.dir("src/main/python")
+
+tasks.register<Sync>("syncHorizonKvPythonSources") {
+    from(horizonKvRepositoryRoot) {
+        include("horizonkv/**/*.py")
+        exclude("**/__pycache__/**")
+    }
+    into(horizonKvPythonSources)
+}
+
+tasks.named("preBuild") {
+    dependsOn("syncHorizonKvPythonSources")
 }
