@@ -213,12 +213,15 @@ jobs:
           if (-not (Test-Path "dist/HorizonKV-Local-Agent-Setup.exe")) {
             throw "The Windows setup executable was not created."
           }
+          if (-not (Get-ChildItem "dist" -Filter "HorizonKV-Local-Agent-Setup-*.bin")) {
+            throw "The Windows installer data files were not created."
+          }
 
       - uses: actions/upload-artifact@v4
         if: ${{ inputs.build_windows_installer }}
         with:
           name: horizonkv-local-agent-windows-installer
-          path: dist/HorizonKV-Local-Agent-Setup.exe
+          path: dist/HorizonKV-Local-Agent-Setup*
           compression-level: 0
 
   test-macos:

@@ -241,8 +241,10 @@ cached. Add local `.md`, `.py`, `.rst`, `.txt`, `.json`, `.yaml`, `.yml`, or
 The Windows CI workflow can create an installable per-user setup program. From
 the repository's Actions page, dispatch `.github/workflows/ci.yml` with
 `build_windows_installer=true`. After the run succeeds, download the
-`horizonkv-local-agent-windows-installer` artifact and run
-`HorizonKV-Local-Agent-Setup.exe`. The installer includes the app, Python,
+`horizonkv-local-agent-windows-installer` artifact, extract all of its files
+into the same directory, and run `HorizonKV-Local-Agent-Setup.exe`. The setup
+executable uses adjacent data parts because the complete offline bundle exceeds
+Windows' single-executable size limit. The installer includes the app, Python,
 PyTorch and Transformers runtime, and the Qwen2.5-3B-Instruct model weights.
 It creates Start Menu and optional desktop shortcuts and registers an
 uninstaller. The default installation can run offline; choosing another model

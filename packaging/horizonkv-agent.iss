@@ -22,6 +22,7 @@ PrivilegesRequired=lowest
 WizardStyle=modern
 Compression=lzma2/fast
 SolidCompression=yes
+DiskSpanning=yes
 CloseApplications=yes
 RestartApplications=no
 Uninstallable=yes
