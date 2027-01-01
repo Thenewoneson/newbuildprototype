@@ -338,16 +338,57 @@ def test_agentic_retrieval_has_bounded_refinements(tmp_path) -> None:
             return np.array([0.0, 1.0], dtype=np.float32)
 
         hits = index.agentic_search(
-            [1.0, 0.0],
+            [0.8, 0.6],
             planner,
             top_k=1,
             max_refinements=1,
             graph_hops=0,
+            confidence_threshold=1.0,
             ambiguity_threshold=0.6,
         )
         assert calls == [1]
         assert hits[0].item_id == "blue"
         assert hits[0].source == "agentic"
+
+
+def test_agentic_planner_requires_low_confidence_and_ambiguity(tmp_path) -> None:
+    calls = []
+
+    def planner(query, current_hits, remaining):
+        calls.append(remaining)
+        return [0.0, 1.0]
+
+    with IntelligentRetrievalIndex(
+        tmp_path / "ambiguous-only.sqlite", embedding_dim=2
+    ) as index:
+        index.add_document("red", "red topic", [1.0, 0.0])
+        index.add_document("blue", "blue topic", [0.0, 1.0])
+        result = index.retrieve(
+            [1.0, 0.0],
+            top_k=1,
+            graph_hops=0,
+            planner=planner,
+            max_refinements=1,
+            ambiguity_threshold=0.6,
+        )
+        assert calls == []
+        assert result.trace is not None
+        assert result.trace.stop_reason == "confidence_sufficient"
+
+    with IntelligentRetrievalIndex(
+        tmp_path / "low-confidence-only.sqlite", embedding_dim=2
+    ) as index:
+        index.add_document("orthogonal", "orthogonal topic", [0.0, 1.0])
+        result = index.retrieve(
+            [1.0, 0.0],
+            top_k=1,
+            graph_hops=0,
+            planner=planner,
+            max_refinements=1,
+        )
+        assert calls == []
+        assert result.trace is not None
+        assert result.trace.stop_reason == "results_not_ambiguous"
 
 
 def test_semantic_cache_context_requires_exact_radix_prefix_to_resolve(tmp_path) -> None:
@@ -391,13 +432,15 @@ def test_retrieve_coordinates_graph_agent_and_exact_cache_lookup(tmp_path) -> No
                 return [0.0, 1.0]
 
             result = index.retrieve(
-                [1.0, 0.0],
+                [0.8, 0.6],
                 top_k=4,
                 graph_hops=1,
                 cache_store=store,
                 token_ids=[10, 11, 12],
                 planner=planner,
                 max_refinements=1,
+                confidence_threshold=1.0,
+                ambiguity_threshold=0.05,
                 vector_pool=1,
             )
             assert isinstance(result, IntelligentRetrievalResult)

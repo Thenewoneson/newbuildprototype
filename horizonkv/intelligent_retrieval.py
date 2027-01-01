@@ -1680,17 +1680,16 @@ class IntelligentRetrievalIndex:
             )
             low_confidence = confidence < float(confidence_threshold)
             ambiguous = len(hits) > 1 and margin < float(ambiguity_threshold)
-            if low_confidence and ambiguous:
-                reason = "low_confidence_and_ambiguous"
-            elif low_confidence:
-                reason = "low_confidence"
-            elif ambiguous:
-                reason = "ambiguous_results"
-            else:
+            if not (low_confidence and ambiguous):
+                reason = (
+                    "confidence_sufficient"
+                    if not low_confidence
+                    else "results_not_ambiguous"
+                )
                 events.append(
                     RetrievalTraceEvent(
                         step,
-                        "confidence_sufficient",
+                        reason,
                         confidence,
                         margin,
                         len(hits),
@@ -1699,8 +1698,9 @@ class IntelligentRetrievalIndex:
                         False,
                     )
                 )
-                stop_reason = "confidence_sufficient"
+                stop_reason = reason
                 break
+            reason = "low_confidence_and_ambiguous"
             if step >= int(max_refinements):
                 events.append(
                     RetrievalTraceEvent(

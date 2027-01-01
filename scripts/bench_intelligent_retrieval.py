@@ -82,7 +82,11 @@ def _measure_mode(
             ) -> np.ndarray:
                 return target_vector
 
-            options = {"confidence_threshold": 1.0} if mode == "agentic_forced" else {}
+            options = (
+                {"confidence_threshold": 1.0, "ambiguity_threshold": 1.0}
+                if mode == "agentic_forced"
+                else {}
+            )
             result = index.retrieve(
                 query_vector,
                 query_text=query_text,
