@@ -45,7 +45,7 @@ android {
 
     chaquopy {
         defaultConfig {
-            version = "3.11"
+            version = "3.10"
             pip {
                 install("numpy==1.24.3")
             }
