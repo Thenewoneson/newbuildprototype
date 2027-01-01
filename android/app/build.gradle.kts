@@ -20,13 +20,6 @@ android {
             abiFilters += setOf("arm64-v8a", "x86_64")
         }
 
-        python {
-            version = "3.8"
-            pip {
-                install("numpy==1.24.3")
-            }
-        }
-
         externalNativeBuild {
             cmake {
                 cppFlags += listOf("-std=c++17", "-fexceptions", "-frtti")
@@ -53,6 +46,15 @@ android {
     packaging {
         jniLibs {
             useLegacyPackaging = true
+        }
+    }
+}
+
+chaquopy {
+    defaultConfig {
+        version = "3.8"
+        pip {
+            install("numpy==1.24.3")
         }
     }
 }
