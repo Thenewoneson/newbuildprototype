@@ -1,6 +1,12 @@
 name: Windows local LLM agent benchmark
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/windows-agent-benchmark.yml
+      - horizonkv/intelligent_retrieval.py
+      - scripts/bench_local_llm_agent.py
   workflow_dispatch:
     inputs:
       model:
