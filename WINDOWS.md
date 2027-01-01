@@ -216,6 +216,10 @@ run, manually dispatch [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
 with `run_local_llm_agent_benchmark=true`; the JSON report is uploaded as a
 workflow artifact. Results are hardware- and model-specific and must not be
 generalized to ambiguous queries that do invoke the LLM.
+The benchmark uses the real local LLM for query embedding and refinement, with
+orthogonal synthetic distractors to keep the confidence-gate comparison
+repeatable; it is a retrieval latency test, not an end-to-end answer-quality
+benchmark.
 
 ## Windows-specific implementation notes
 

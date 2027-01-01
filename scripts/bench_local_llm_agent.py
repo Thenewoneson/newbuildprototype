@@ -12,6 +12,8 @@ import time
 from pathlib import Path
 from typing import Callable
 
+import numpy as np
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from horizonkv import IntelligentRetrievalIndex, LocalHuggingFaceAgent
@@ -67,9 +69,17 @@ def run_benchmark(
         model,
         device=device,
         local_files_only=not download_model,
+        max_new_tokens=16,
     )
-    document_embeddings = agent.embed_many([text for _, text in _DOCUMENTS])
     query_embedding = agent.embed(_QUERY)
+    distractor = np.zeros_like(query_embedding)
+    distractor[0] = 1.0
+    distractor -= query_embedding * query_embedding[0]
+    if float(np.linalg.norm(distractor)) < 1e-6:
+        distractor = np.zeros_like(query_embedding)
+        distractor[1] = 1.0
+        distractor -= query_embedding * query_embedding[1]
+    distractor /= np.linalg.norm(distractor)
     planner = agent.planner_for(_QUERY)
 
     with tempfile.TemporaryDirectory(prefix="hkv-local-agent-") as directory:
@@ -77,7 +87,8 @@ def run_benchmark(
         with IntelligentRetrievalIndex(database, embedding_dim=agent.embedding_dim) as index:
             if not index.fts5_available:
                 raise RuntimeError("The benchmark requires SQLite built with FTS5.")
-            for (item_id, text), embedding in zip(_DOCUMENTS, document_embeddings):
+            embeddings = (query_embedding, distractor, distractor, distractor)
+            for (item_id, text), embedding in zip(_DOCUMENTS, embeddings):
                 index.add_document(item_id, text, embedding)
 
             def retrieve(**options):
@@ -137,6 +148,7 @@ def run_benchmark(
     return {
         "model": model,
         "device": agent.device,
+        "embedding_fixture": "LLM query vector with orthogonal synthetic distractors",
         "repetitions": repetitions,
         "planner_calls_per_query": {
             "confidence_gated": 0,
